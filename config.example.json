@@ -1,0 +1,59 @@
+{
+  "os": 1,
+  "server": {
+    "name": "TUTIEN2D_BEAR_SV1",
+    "host": "0.0.0.0",
+    "port": 41740,
+    "debug": false,
+    "max-players": 5000,
+    "zones-per-map": 3,
+    "max-players-per-zone": 35,
+    "client-dir": "wwwroot",
+    "game-data-path": "RES/game-data.json",
+    "auto-save-sec": 20,
+    "allow-guest": true,
+    "enable-captcha": false,
+    "jwt-secret": "CHANGE_ME_TO_A_STRONG_SECRET_KEY"
+  },
+  "database": {
+    "mysql": {
+      "host": "127.0.0.1",
+      "port": 3306,
+      "user": "root",
+      "password": "YOUR_MYSQL_PASSWORD",
+      "database": {
+        "data": "tutien2d",
+        "account": "tutien2d"
+      }
+    }
+  },
+  "socket": {
+    "max-connect": 5000,
+    "max-sessions-per-ip": 30,
+    "max-connect-per-second": 20,
+    "whitelist-ips": [
+      "127.0.0.1",
+      "::1"
+    ]
+  },
+  "exp-up": 1,
+  "stone-up": 1,
+  "version": {
+    "protocol": 28,
+    "data": 1
+  },
+  "website": {
+    "brandName": "Tu Tiên Origin",
+    "brandTagline": "ONLINE MMORPG PIXEL",
+    "domain": "tutienorigin.site",
+    "noticeBanner": "Tu Tiên Origin — Máy chủ vận hành bởi BEAR DEV. Chúc đạo hữu tu luyện thuận lợi, vui lòng không sử dụng tool/auto gian lận.",
+    "fanpageUrl": "https://www.facebook.com/tutienorigin",
+    "communityGroupUrl": "https://www.facebook.com/groups/tutienorigin",
+    "discordUrl": "https://discord.gg/tutienorigin",
+    "zaloBoxes": [
+      { "name": "Box 1", "url": "https://zalo.me/g/box1" },
+      { "name": "Box 2", "url": "https://zalo.me/g/box2" },
+      { "name": "Box 3", "url": "https://zalo.me/g/box3" }
+    ]
+  }
+}

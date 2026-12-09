@@ -1,0 +1,1046 @@
+/* ============================================================================
+   Tu Tiên Origin — Premium HUD, Avatar, Resource Bars,
+   Game-Grade Lightweight Movement/Sprint/Attack Controls,
+   Hành Trang (#bag) & Inspect (#inspect) Redesign (PC + Mobile)
+   ============================================================================ */
+
+/* ---------------------------------------------------------------------------
+   1. KHUNG NHÂN VẬT DẠNG NGANG HIỆN ĐẠI (#hud-left) + AVATAR TRÒN MẠ VÀNG
+      + THANH CHỈ SỐ TINH GỌN + QUEST TRACKER ĐỒNG BỘ
+   --------------------------------------------------------------------------- */
+/* Chống zoom lỗi trên mobile/iOS Safari + giữ canvas phẳng, không ép GPU layer xung đột với #hud zoom */
+html, body, #app {
+  touch-action: manipulation;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+}
+
+#hud, #touch-ui, #hud button, #touch-ui button, .hotbar, .phu-bar {
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+}
+
+#game-canvas {
+  transform: none !important;
+  will-change: auto;
+  touch-action: none !important;
+}
+
+#joystick, #dpad, #btn-attack, #btn-sprint {
+  touch-action: none !important;
+}
+
+#hud {
+  --hud-col-w: 332px;
+}
+
+#hud-left {
+  display: grid !important;
+  grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1fr) !important;
+  grid-template-rows: auto auto auto auto auto !important;
+  column-gap: 8px !important;
+  row-gap: 4px !important;
+  align-items: center !important;
+  padding: 9px 11px 8px !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(235, 198, 122, 0.65) !important;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 112' preserveAspectRatio='none'%3E%3Cpath d='M12 2h38M2 12v22M328 2h-38M338 12v22M12 110h38M2 100v-22M328 110h-38M338 100v-22' stroke='%23ffe6a6' stroke-opacity='0.34' stroke-width='1.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") center/100% 100% no-repeat,
+    radial-gradient(95% 85% at 14% 12%, rgba(212, 166, 78, 0.18), transparent 62%),
+    linear-gradient(165deg, rgba(28, 22, 16, 0.93) 0%, rgba(15, 12, 9, 0.96) 100%) !important;
+  box-shadow:
+    0 0 0 1px rgba(8, 5, 3, 0.9),
+    0 10px 28px rgba(0, 0, 0, 0.56),
+    inset 0 1px 0 rgba(255, 242, 204, 0.26),
+    inset 0 -10px 18px rgba(0, 0, 0, 0.34) !important;
+}
+
+/* Tắt các dấu ngoặc vuông thô của hud_skin cũ */
+#hud-left::before,
+#hud-left::after,
+#quest-tracker::before,
+#quest-tracker::after {
+  display: none !important;
+}
+
+/* Cho phép Avatar, Tên/Cảnh giới và Linh Thạch nằm trực tiếp trên Grid ngang */
+#hud-left .hud-id {
+  display: contents !important;
+  border: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Avatar tròn viền vàng Tu Tiên trải dài cột trái */
+#hud-left .face-frame {
+  grid-column: 1 / 2 !important;
+  grid-row: 1 / 5 !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 64px !important;
+  height: 64px !important;
+  border-radius: 50% !important;
+  overflow: hidden;
+  position: relative;
+  align-self: center;
+  justify-self: center;
+  background:
+    radial-gradient(circle at 50% 34%, rgba(138, 108, 62, 0.55), rgba(16, 13, 10, 0.96) 76%);
+  border: 2px solid rgba(244, 208, 130, 0.9) !important;
+  box-shadow:
+    0 0 0 2px rgba(12, 8, 4, 0.88),
+    0 0 0 3.5px rgba(235, 196, 114, 0.32),
+    0 5px 14px rgba(0, 0, 0, 0.55),
+    inset 0 2px 6px rgba(255, 242, 196, 0.32) !important;
+}
+
+#hud-left #hud-face {
+  display: block !important;
+  width: 96% !important;
+  height: 96% !important;
+  image-rendering: pixelated;
+  object-fit: cover;
+  transform: translateY(2px);
+}
+
+/* Tên + Cảnh giới gọn trên hàng 1 bên phải avatar */
+#hud-left .hud-info {
+  grid-column: 2 / 3 !important;
+  grid-row: 1 / 2 !important;
+  min-width: 0;
+  display: flex !important;
+  flex-direction: column;
+  gap: 1px;
+  padding-bottom: 2px;
+}
+
+#hud-left #hud-name {
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+  color: #f8de96 !important;
+  line-height: 1.18 !important;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.92) !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#hud-left #hud-realm {
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  color: #cbe2c2 !important;
+  line-height: 1.15 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Ví Linh Thạch gọn sang góc phải hàng 1 */
+#hud-left .hud-wallet {
+  grid-column: 3 / 4 !important;
+  grid-row: 1 / 2 !important;
+  justify-self: end !important;
+  align-self: center !important;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px !important;
+  min-height: 21px;
+  border-radius: 999px !important;
+  background: linear-gradient(180deg, rgba(16, 34, 40, 0.92), rgba(10, 20, 24, 0.95)) !important;
+  border: 1px solid rgba(130, 214, 236, 0.48) !important;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.12), 0 2px 6px rgba(0, 0, 0, 0.35) !important;
+  color: #d8f6ff !important;
+  font-size: 11px !important;
+  font-weight: 700;
+}
+
+/* Vị trí các thanh trên Grid ngang */
+#hud-left #row-hp {
+  grid-column: 2 / 4 !important;
+  grid-row: 2 / 3 !important;
+  height: 15px !important;
+  margin-top: 0 !important;
+}
+
+#hud-left #row-mp {
+  grid-column: 2 / 4 !important;
+  grid-row: 3 / 4 !important;
+  height: 14px !important;
+  margin-top: 0 !important;
+}
+
+#hud-left #row-sp {
+  grid-column: 2 / 3 !important;
+  grid-row: 4 / 5 !important;
+  height: 14px !important;
+  margin-top: 0 !important;
+}
+
+#hud-left #row-bp {
+  grid-column: 3 / 4 !important;
+  grid-row: 4 / 5 !important;
+  height: 14px !important;
+  margin-top: 0 !important;
+}
+
+#hud-left #row-xp.thin {
+  grid-column: 1 / 4 !important;
+  grid-row: 5 / 6 !important;
+  height: 10px !important;
+  margin-top: 3px !important;
+  border-color: rgba(114, 222, 168, 0.36) !important;
+  background: rgba(9, 17, 13, 0.94) !important;
+}
+
+/* Thanh chỉ số mượt mà dạng ống pha lê */
+#hud-left .bar {
+  position: relative;
+  border: 1px solid rgba(232, 194, 118, 0.3) !important;
+  border-radius: 999px !important;
+  background: linear-gradient(180deg, rgba(12, 9, 6, 0.96), rgba(24, 18, 12, 0.92)) !important;
+  box-shadow:
+    inset 0 1.5px 3px rgba(0, 0, 0, 0.78),
+    0 1px 0 rgba(255, 238, 192, 0.08) !important;
+  overflow: hidden !important;
+  image-rendering: auto !important;
+}
+
+#hud-left .bar::before {
+  display: none !important;
+}
+
+#hud-left .bar .fill {
+  border-radius: 999px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+
+#hud-left .bar .fill::after {
+  content: '' !important;
+  display: block !important;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 46%;
+  border-radius: 999px 999px 4px 4px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.02));
+  pointer-events: none;
+}
+
+#hud-left .fill.hp {
+  background: linear-gradient(90deg, #b31926 0%, #e53f43 56%, #ff7b72 100%) !important;
+}
+
+#hud-left .fill.mp {
+  background: linear-gradient(90deg, #1354a8 0%, #2a8ee6 56%, #74daff 100%) !important;
+}
+
+#hud-left .fill.sp {
+  background: linear-gradient(90deg, #5e20a3 0%, #964eeb 56%, #cfa0ff 100%) !important;
+}
+
+#hud-left .fill.bp {
+  background: linear-gradient(90deg, #9a560b 0%, #de9925 56%, #ffdc76 100%) !important;
+}
+
+#hud-left .resource-bar .resource-icon {
+  position: absolute !important;
+  top: 50% !important;
+  left: 4px !important;
+  transform: translateY(-50%) !important;
+  width: 11px !important;
+  height: 11px !important;
+  background-size: 11px 11px !important;
+  z-index: 3;
+}
+
+#hud-left .resource-bar .bar-label,
+#hud-left .resource-bar .bar-value,
+#hud-left #row-xp > span {
+  font-family: var(--font-ui) !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.94) !important;
+  z-index: 3;
+}
+
+#hud-left .resource-bar .bar-label {
+  left: 19px !important;
+  right: 68px !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  font-size: 9.5px !important;
+  line-height: 13px !important;
+  text-align: left !important;
+  color: rgba(255, 249, 236, 0.94) !important;
+  letter-spacing: 0.02em;
+}
+
+#hud-left #row-hp .bar-label,
+#hud-left #row-hp .bar-value {
+  line-height: 14px !important;
+}
+
+#hud-left .resource-bar .bar-value {
+  right: 7px !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  font-size: 9.5px !important;
+  line-height: 13px !important;
+  color: #fffbf2 !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 2 thanh Thần Thức & Giáp nằm cạnh nhau -> gọn gàng chỉ hiện icon + chỉ số rõ ràng */
+#hud-left #row-sp .bar-label,
+#hud-left #row-bp .bar-label {
+  display: none !important;
+}
+
+#hud-left #row-sp .bar-value,
+#hud-left #row-bp .bar-value {
+  left: 18px !important;
+  right: 6px !important;
+  text-align: center !important;
+  font-size: 9.5px !important;
+}
+
+#hud-left #row-xp .fill.xp {
+  background: linear-gradient(90deg, #0b7a50 0%, #1ec486 60%, #7ef7c8 100%) !important;
+  background-image: linear-gradient(90deg, #0b7a50 0%, #1ec486 60%, #7ef7c8 100%) !important;
+}
+
+#hud-left #row-xp > span {
+  top: 0 !important;
+  bottom: 0 !important;
+  font-size: 9px !important;
+  line-height: 9px !important;
+  color: #ebfff5 !important;
+}
+
+/* Hàng nút dưới HUD (#hud-btns) gọn thanh thoát khớp bề rộng mới */
+#hud-btns {
+  gap: 6px !important;
+}
+
+#hud-btns button {
+  height: 32px !important;
+  min-height: 32px !important;
+  border-radius: 9px !important;
+  border: 1px solid rgba(230, 192, 116, 0.52) !important;
+  background: linear-gradient(180deg, rgba(42, 31, 20, 0.9), rgba(18, 13, 9, 0.94)) !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 240, 194, 0.2) !important;
+  transition: transform 0.12s ease, border-color 0.14s ease, filter 0.14s ease;
+}
+
+#hud-btns button:hover {
+  border-color: #f6d78a !important;
+  filter: brightness(1.1);
+}
+
+#hud-btns button:active {
+  transform: scale(0.95);
+}
+
+/* Bảng nhiệm vụ (#quest-tracker) đồng bộ phong cách gọn đẹp */
+#quest-tracker {
+  border-radius: 12px !important;
+  border: 1px solid rgba(226, 188, 112, 0.5) !important;
+  background: linear-gradient(180deg, rgba(26, 20, 15, 0.9), rgba(14, 11, 8, 0.94)) !important;
+  box-shadow:
+    0 0 0 1px rgba(8, 5, 3, 0.85),
+    0 8px 22px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 240, 194, 0.2) !important;
+}
+
+/* ---------------------------------------------------------------------------
+   2. BỘ NÚT DI CHUYỂN (JOYSTICK / D-PAD) + NÚT CHẠY + NÚT TẤN CÔNG
+      Thiết kế mới MMO cao cấp — trong mờ nhẹ nhàng, sắc nét ở mọi DPI
+   --------------------------------------------------------------------------- */
+
+/* Joystick: vòng pha lê ánh ngọc-vàng siêu thoáng */
+.joystick-ring {
+  inset: 3px !important;
+  border: 1.5px solid rgba(246, 216, 148, 0.62) !important;
+  border-radius: 50% !important;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%23ffe9b0' stop-opacity='0.06'/%3E%3Cstop offset='78%25' stop-color='%2310161a' stop-opacity='0.28'/%3E%3Cstop offset='100%25' stop-color='%23080b0e' stop-opacity='0.48'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='80' cy='80' r='76' fill='url(%23g)'/%3E%3Ccircle cx='80' cy='80' r='64' fill='none' stroke='%23f6da94' stroke-opacity='0.24' stroke-width='1' stroke-dasharray='3 6'/%3E%3Ccircle cx='80' cy='80' r='34' fill='none' stroke='%23ffffff' stroke-opacity='0.14' stroke-width='1'/%3E%3Cpath d='M80 12l5 8.5h-10zM80 148l5-8.5h-10zM12 80l8.5-5v10zM148 80l-8.5-5v10z' fill='%23fae1a2' fill-opacity='0.72'/%3E%3Cpath d='M34 34l5 2-3 3zM126 34l-2 5-3-3zM34 126l2-5 3 3zM126 126l-5-2 3-3z' fill='%23fae1a2' fill-opacity='0.34'/%3E%3C/svg%3E") center/100% 100% no-repeat !important;
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 248, 224, 0.25),
+    inset 0 0 22px rgba(0, 0, 0, 0.22) !important;
+}
+
+/* Núm kéo Joystick: viên ngọc ánh kim trong mờ mượt mà */
+.joystick-thumb {
+  width: 50px !important;
+  height: 50px !important;
+  border: 1.5px solid rgba(255, 236, 184, 0.92) !important;
+  background:
+    radial-gradient(circle at 34% 28%, rgba(255, 252, 238, 0.85) 0%, rgba(240, 200, 114, 0.62) 34%, rgba(118, 86, 40, 0.66) 72%, rgba(28, 20, 12, 0.82) 100%) !important;
+  box-shadow:
+    0 5px 14px rgba(0, 0, 0, 0.42),
+    0 0 14px rgba(246, 208, 120, 0.28),
+    inset 0 1.5px 3px rgba(255, 255, 240, 0.65),
+    inset 0 -3px 6px rgba(32, 20, 8, 0.45) !important;
+}
+
+/* Nút Chạy (Phong Hành) — thanh mảnh, nhẹ, sáng xanh ngọc khi bật */
+.joystick-run,
+.dpad-run {
+  width: 46px !important;
+  height: 46px !important;
+  top: -54px !important;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 5px !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+  color: rgba(255, 244, 214, 0.92) !important;
+  border-radius: 50% !important;
+  border: 1.5px solid rgba(244, 212, 140, 0.66) !important;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M12 20c6-5 14-6 23-3-4 2-6 4-7 6 4-1 7 0 10 1-6 4-13 5-20 3 1-2 1-4-6-7z' fill='%23ffe8a8' fill-opacity='0.22' stroke='%23ffebc0' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M9 24h7M11 16h8' stroke='%23ffebc0' stroke-opacity='0.7' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center 2px / 28px 28px no-repeat,
+    radial-gradient(circle at 45% 28%, rgba(56, 46, 32, 0.52), rgba(14, 14, 16, 0.64)) !important;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.34),
+    inset 0 1px 1px rgba(255, 248, 224, 0.28) !important;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.1s ease;
+}
+
+.dpad-run {
+  top: 50% !important;
+}
+
+.joystick-run.on,
+.joystick-run.active,
+.joystick-run[aria-pressed="true"],
+.dpad-run.on,
+.dpad-run.active,
+.dpad-run[aria-pressed="true"] {
+  border-color: #7df2bf !important;
+  color: #e4fff3 !important;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M12 20c6-5 14-6 23-3-4 2-6 4-7 6 4-1 7 0 10 1-6 4-13 5-20 3 1-2 1-4-6-7z' fill='%237df2bf' fill-opacity='0.34' stroke='%23b5ffe0' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M9 24h7M11 16h8' stroke='%23b5ffe0' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center 2px / 28px 28px no-repeat,
+    radial-gradient(circle at 45% 28%, rgba(28, 128, 92, 0.72), rgba(10, 44, 34, 0.82)) !important;
+  box-shadow:
+    0 0 16px rgba(108, 240, 184, 0.48),
+    inset 0 1px 2px rgba(220, 255, 240, 0.42) !important;
+}
+
+/* D-pad nút 4 hướng pha lê mờ */
+.dpad-btn {
+  border-radius: 14px !important;
+  border: 1.5px solid rgba(244, 212, 140, 0.58) !important;
+  background: linear-gradient(180deg, rgba(46, 38, 28, 0.46), rgba(14, 14, 16, 0.62)) !important;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.32),
+    inset 0 1px 1px rgba(255, 244, 212, 0.24) !important;
+  color: rgba(255, 240, 200, 0.9) !important;
+}
+
+.dpad-btn:active,
+.dpad-btn.active {
+  border-color: #fce096 !important;
+  background: radial-gradient(circle, rgba(212, 164, 74, 0.56), rgba(38, 28, 16, 0.78)) !important;
+  transform: scale(0.93);
+}
+
+/* Nút Tấn Công — Huy hiệu Tiên Kiếm phát sáng, kính mờ sang & nhẹ */
+.tbtn.attack-touch {
+  width: 88px !important;
+  height: 88px !important;
+  border-radius: 50% !important;
+  border: 2px solid rgba(252, 218, 140, 0.88) !important;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='bl' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%239ee6ff'/%3E%3Cstop offset='42%25' stop-color='%23ffffff'/%3E%3Cstop offset='100%25' stop-color='%23fff1c2'/%3E%3C/linearGradient%3E%3ClinearGradient id='arc' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%23ffb44c' stop-opacity='0.05'/%3E%3Cstop offset='50%25' stop-color='%23ffe7a0' stop-opacity='0.9'/%3E%3Cstop offset='100%25' stop-color='%23ffffff' stop-opacity='0.95'/%3E%3C/linearGradient%3E%3ClinearGradient id='gd' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffe7a3'/%3E%3Cstop offset='100%25' stop-color='%23c48528'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='44' fill='none' stroke='%23ffe29c' stroke-opacity='0.34' stroke-width='1.2'/%3E%3Ccircle cx='50' cy='50' r='39' fill='none' stroke='%23ffe29c' stroke-opacity='0.22' stroke-width='1' stroke-dasharray='4 5'/%3E%3Cpath d='M22 57C20 35 37 18 59 19C43 24 31 37 29 55Z' fill='url(%23arc)'/%3E%3Cpath d='M74 22L44 52l6 6 30-30 3-9-9 3z' fill='url(%23bl)' stroke='%233d2510' stroke-width='1.4' stroke-linejoin='round'/%3E%3Cpath d='M46 54L74 26' stroke='%23d8f4ff' stroke-width='1.2' stroke-opacity='0.85'/%3E%3Cpath d='M36 45l20 20' stroke='url(%23gd)' stroke-width='4.2' stroke-linecap='round'/%3E%3Cpath d='M42 58l-11 11' stroke='%23b57424' stroke-width='4.4' stroke-linecap='round'/%3E%3Ccircle cx='30' cy='70' r='3.6' fill='%23ffe6a3' stroke='%23593510' stroke-width='1.1'/%3E%3Ccircle cx='69' cy='46' r='2' fill='%23fff6d6'/%3E%3Ccircle cx='34' cy='29' r='1.6' fill='%23fff6d6' fill-opacity='0.85'/%3E%3C/svg%3E") center 40% / 80px 80px no-repeat,
+    radial-gradient(circle at 46% 32%, rgba(168, 92, 38, 0.44), rgba(52, 24, 16, 0.62) 56%, rgba(14, 10, 10, 0.78) 100%) !important;
+  box-shadow:
+    0 0 0 1.5px rgba(16, 10, 6, 0.65),
+    0 6px 20px rgba(0, 0, 0, 0.44),
+    0 0 16px rgba(246, 198, 98, 0.22),
+    inset 0 2px 4px rgba(255, 246, 212, 0.34) !important;
+  transition: transform 0.08s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+}
+
+.tbtn.attack-touch .attack-slash {
+  display: none !important;
+}
+
+.tbtn.attack-touch .skill-name {
+  bottom: 7px !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em;
+  color: rgba(255, 244, 214, 0.94) !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.92);
+}
+
+.tbtn.attack-touch:active,
+.tbtn.attack-touch.active {
+  transform: scale(0.92) !important;
+  border-color: #fff0be !important;
+  box-shadow:
+    0 0 24px rgba(255, 212, 112, 0.58),
+    inset 0 0 16px rgba(255, 238, 178, 0.32) !important;
+}
+
+/* ---------------------------------------------------------------------------
+   3. GIAO DIỆN HÀNH TRANG (#bag) — NÂNG CẤP SANG TRỌNG, RÕ NÉT
+   --------------------------------------------------------------------------- */
+#bag .hanh-trang-panel {
+  border-radius: 16px !important;
+  border: 1.5px solid rgba(232, 196, 118, 0.68) !important;
+  background:
+    radial-gradient(90% 40% at 50% 0%, rgba(204, 158, 72, 0.15), transparent 60%),
+    linear-gradient(180deg, rgba(30, 23, 17, 0.97), rgba(15, 11, 8, 0.98)) !important;
+  box-shadow:
+    0 0 0 1px rgba(8, 5, 3, 0.92),
+    0 24px 64px rgba(0, 0, 0, 0.74),
+    inset 0 1px 0 rgba(255, 240, 198, 0.24) !important;
+}
+
+#bag .bag-head {
+  padding-bottom: 10px !important;
+  border-bottom: 1px solid rgba(226, 188, 112, 0.2) !important;
+}
+
+#bag #bag-title {
+  color: #fce5b0 !important;
+  text-shadow: 0 2px 10px rgba(236, 186, 82, 0.24);
+  letter-spacing: 0.03em;
+}
+
+#bag #bag-giftcode {
+  border-radius: 999px !important;
+  border: 1px solid rgba(236, 196, 114, 0.5) !important;
+  background: linear-gradient(180deg, rgba(66, 48, 26, 0.9), rgba(34, 24, 14, 0.94)) !important;
+  color: #fae6b8 !important;
+  padding: 5px 12px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 238, 192, 0.2);
+  transition: filter 0.14s ease, border-color 0.14s ease;
+}
+
+#bag #bag-giftcode:hover {
+  border-color: #f8d888 !important;
+  filter: brightness(1.12);
+}
+
+#bag #bag-wallet,
+#bag #bag-count {
+  border-radius: 999px !important;
+  border: 1px solid rgba(226, 188, 112, 0.32) !important;
+  background: rgba(14, 11, 8, 0.78) !important;
+  padding: 4px 11px !important;
+}
+
+#bag #bag-expand {
+  border-radius: 9px !important;
+  border: 1px solid rgba(242, 202, 118, 0.7) !important;
+  background: linear-gradient(180deg, #b88838, #78541c) !important;
+  color: #fff8e4 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4) !important;
+}
+
+#bag #bag-close {
+  border-radius: 10px !important;
+  border: 1px solid rgba(232, 152, 132, 0.52) !important;
+  background: linear-gradient(180deg, rgba(138, 42, 34, 0.9), rgba(76, 20, 16, 0.95)) !important;
+  color: #fff0ec !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45) !important;
+}
+
+#bag #bag-close:hover {
+  filter: brightness(1.14);
+}
+
+/* Cột menu bên trái Hành Trang */
+#bag #ht-rail .ht-muc {
+  border-radius: 10px !important;
+  border: 1px solid rgba(224, 186, 110, 0.24) !important;
+  background: linear-gradient(180deg, rgba(38, 29, 21, 0.85), rgba(20, 15, 11, 0.9)) !important;
+  color: #dfd0b2 !important;
+  font-weight: 700 !important;
+  transition: all 0.14s ease;
+}
+
+#bag #ht-rail .ht-muc:hover {
+  border-color: rgba(240, 202, 122, 0.56) !important;
+  color: #fff4d6 !important;
+  background: linear-gradient(180deg, rgba(58, 44, 28, 0.92), rgba(28, 21, 14, 0.94)) !important;
+}
+
+#bag #ht-rail .ht-muc.on {
+  border-color: #f8da8c !important;
+  background: linear-gradient(180deg, #b8822a 0%, #7c4f13 100%) !important;
+  color: #fffbf0 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.72) !important;
+  box-shadow:
+    0 4px 14px rgba(204, 152, 56, 0.34),
+    inset 0 1px 0 rgba(255, 248, 216, 0.45) !important;
+}
+
+/* Khung Nhân vật & Ô trang bị trong Hành Trang */
+#bag .equipment-board {
+  border-radius: 13px !important;
+  border: 1px solid rgba(226, 188, 112, 0.36) !important;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 220'%3E%3Ccircle cx='110' cy='116' r='64' fill='none' stroke='%23e8c474' stroke-opacity='0.15' stroke-width='1.2' stroke-dasharray='4 5'/%3E%3Ccircle cx='110' cy='116' r='46' fill='none' stroke='%23e8c474' stroke-opacity='0.12' stroke-width='1'/%3E%3C/svg%3E") center/220px 220px no-repeat,
+    radial-gradient(circle at 50% 54%, rgba(154, 116, 56, 0.2), rgba(14, 10, 7, 0.88) 74%) !important;
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.56) !important;
+}
+
+#bag .equip-slot {
+  border-radius: 10px !important;
+  border: 1px solid rgba(226, 188, 112, 0.38) !important;
+  background: linear-gradient(180deg, rgba(36, 27, 19, 0.9), rgba(16, 12, 9, 0.95)) !important;
+  box-shadow: 0 3px 9px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 238, 190, 0.14) !important;
+  transition: transform 0.12s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+#bag .equip-slot:hover {
+  border-color: rgba(246, 212, 132, 0.85) !important;
+  box-shadow: 0 5px 14px rgba(232, 186, 84, 0.22) !important;
+}
+
+/* Tab lọc túi đồ (Trang Bị / Vật Phẩm / Đạo Thuật) */
+#bag #bag-filters .bag-filter {
+  border-radius: 9px !important;
+  border: 1px solid rgba(224, 186, 110, 0.28) !important;
+  background: rgba(22, 17, 12, 0.85) !important;
+  color: #d8c8a8 !important;
+  font-weight: 700 !important;
+  transition: all 0.14s ease;
+}
+
+#bag #bag-filters .bag-filter.on {
+  border-color: #f8da8c !important;
+  background: linear-gradient(180deg, #b8822a 0%, #7c4f13 100%) !important;
+  color: #fffbf0 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.72) !important;
+  box-shadow: 0 3px 10px rgba(204, 152, 56, 0.3) !important;
+}
+
+/* Các ô vật phẩm trong lưới túi đồ */
+#bag #bag-list > * {
+  border-radius: 10px !important;
+  border: 1px solid rgba(224, 186, 110, 0.28) !important;
+  background: linear-gradient(180deg, rgba(30, 23, 17, 0.86), rgba(15, 11, 8, 0.92)) !important;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.55) !important;
+  transition: border-color 0.13s ease, transform 0.1s ease, box-shadow 0.13s ease;
+}
+
+#bag #bag-list > *:hover {
+  border-color: rgba(246, 212, 132, 0.78) !important;
+  box-shadow: 0 0 12px rgba(236, 192, 92, 0.22) !important;
+}
+
+#bag .equipment-summary > * {
+  border-radius: 9px !important;
+  background: rgba(14, 11, 8, 0.76) !important;
+  border: 1px solid rgba(224, 186, 110, 0.22) !important;
+  padding: 5px 4px !important;
+}
+
+/* Ẩn hàng nút Zalo / Discord / Fanpage / Group FB / YouTube trong bảng Hoạt Động & màn hình đăng nhập */
+.hd-cd,
+.auth-community {
+  display: none !important;
+}
+
+/* Nút Truyền Tống Trận (#tt-btn): nổi trên #hud (100) và #touch-ui (120), bấm ăn ngay trên cả PC & Mobile */
+#tt-btn {
+  z-index: 150 !important;
+  pointer-events: auto !important;
+  padding: 8px 16px !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  border-width: 1.5px !important;
+  box-shadow: 0 4px 18px rgba(40, 210, 190, 0.42), 0 0 0 1px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Đẩy thông báo trạng thái (#ritual-caption) lên cao và rõ hơn để không bị nút #tt-btn che khuất */
+#ritual-caption {
+  top: 24% !important;
+  z-index: 165 !important;
+  opacity: 0.96 !important;
+}
+
+/* ---------------------------------------------------------------------------
+   4. GIAO DIỆN XEM THÔNG TIN NHÂN VẬT KHÁC (#inspect)
+   --------------------------------------------------------------------------- */
+#inspect .inspect-panel {
+  width: min(410px, calc(100vw - 24px)) !important;
+  max-height: min(92vh, 690px) !important;
+  padding: 16px 16px 14px !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(232, 194, 116, 0.65) !important;
+  background:
+    radial-gradient(110% 45% at 50% 0%, rgba(196, 152, 74, 0.16), transparent 60%),
+    linear-gradient(180deg, rgba(31, 24, 18, 0.97), rgba(16, 12, 9, 0.98)) !important;
+  box-shadow:
+    0 0 0 1px rgba(10, 6, 3, 0.9),
+    0 20px 52px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 238, 192, 0.24) !important;
+}
+
+#inspect .inspect-head {
+  position: relative;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(226, 187, 99, 0.18);
+}
+
+#inspect .sheet-kicker {
+  font-size: 9.5px !important;
+  letter-spacing: 0.2em !important;
+  color: rgba(218, 194, 142, 0.75) !important;
+}
+
+#inspect #inspect-name {
+  margin: 3px 0 6px !important;
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  color: #fbe4ae !important;
+  text-shadow: 0 2px 10px rgba(236, 184, 78, 0.25);
+}
+
+#inspect .inspect-realm {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px !important;
+  border-radius: 999px !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  color: #fff2ce !important;
+  background: linear-gradient(180deg, rgba(72, 54, 28, 0.85), rgba(34, 24, 14, 0.92)) !important;
+  border: 1px solid rgba(235, 196, 112, 0.5) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+#inspect .inspect-x {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 9px !important;
+  border: 1px solid rgba(226, 187, 99, 0.38) !important;
+  background: rgba(24, 18, 13, 0.85) !important;
+  color: #e6d1a4 !important;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+#inspect .inspect-x:hover {
+  border-color: #f3d284 !important;
+  background: rgba(164, 122, 54, 0.28) !important;
+  color: #fff !important;
+}
+
+#inspect .inspect-sect {
+  margin: 10px 0 !important;
+  padding: 7px 12px !important;
+  border-radius: 9px !important;
+  border: 1px solid rgba(224, 185, 108, 0.22) !important;
+  background: rgba(12, 9, 7, 0.52) !important;
+  font-size: 12px !important;
+}
+
+#inspect .inspect-board {
+  border-radius: 12px !important;
+  border: 1px solid rgba(226, 187, 99, 0.34) !important;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='108' r='58' fill='none' stroke='%23e8c474' stroke-opacity='0.14' stroke-width='1.2' stroke-dasharray='4 5'/%3E%3Ccircle cx='100' cy='108' r='44' fill='none' stroke='%23e8c474' stroke-opacity='0.12' stroke-width='1'/%3E%3C/svg%3E") center/210px 210px no-repeat,
+    radial-gradient(circle at 50% 56%, rgba(140, 106, 52, 0.2), rgba(14, 10, 7, 0.86) 74%) !important;
+  box-shadow: inset 0 0 26px rgba(0, 0, 0, 0.55) !important;
+}
+
+#inspect .inspect-board .equip-slot {
+  border-radius: 10px !important;
+  border: 1px solid rgba(226, 187, 99, 0.38) !important;
+  background: linear-gradient(180deg, rgba(36, 27, 19, 0.9), rgba(17, 13, 9, 0.94)) !important;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 236, 188, 0.14) !important;
+  transition: transform 0.12s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+#inspect .inspect-board .equip-slot:hover {
+  border-color: rgba(244, 208, 128, 0.8) !important;
+  transform: translateY(-1px);
+}
+
+#inspect .inspect-board .equip-slot.sel {
+  outline: none !important;
+  border-color: #f6d582 !important;
+  box-shadow: 0 0 14px rgba(242, 202, 112, 0.45) !important;
+}
+
+#inspect .inspect-item {
+  min-height: 44px !important;
+  margin-top: 8px !important;
+  padding: 7px 12px !important;
+  border-radius: 8px !important;
+  background: rgba(12, 9, 7, 0.58) !important;
+}
+
+#inspect .inspect-item.moi {
+  min-height: 36px !important;
+  border: 1px dashed rgba(224, 185, 108, 0.24) !important;
+  background: rgba(12, 9, 7, 0.32) !important;
+}
+
+#inspect .inspect-panel .inspect-cap {
+  margin: 10px 0 6px !important;
+  color: #e4c98e !important;
+}
+
+#inspect .equipment-summary > * {
+  border-radius: 8px !important;
+  background: rgba(14, 11, 8, 0.72) !important;
+  border: 1px solid rgba(224, 185, 108, 0.2) !important;
+  padding: 6px 4px !important;
+}
+
+#inspect .inspect-stats {
+  gap: 6px !important;
+}
+
+#inspect .inspect-stats > * {
+  border-radius: 8px !important;
+  background: linear-gradient(90deg, rgba(24, 18, 13, 0.88), rgba(15, 11, 8, 0.82)) !important;
+  border: 1px solid rgba(224, 185, 108, 0.18) !important;
+  padding: 7px 11px !important;
+}
+
+/* ---------------------------------------------------------------------------
+   4B. CỬA SỔ TƯƠNG TÁC KHI BẤM VÀO NHÂN VẬT KHÁC (#mate-menu)
+   --------------------------------------------------------------------------- */
+#mate-menu {
+  width: min(244px, calc(100vw - 24px)) !important;
+  padding: 13px 12px 12px !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(235, 198, 122, 0.68) !important;
+  background:
+    radial-gradient(120% 55% at 50% 0%, rgba(208, 162, 76, 0.18), transparent 62%),
+    linear-gradient(175deg, rgba(29, 23, 17, 0.96) 0%, rgba(14, 11, 8, 0.98) 100%) !important;
+  box-shadow:
+    0 0 0 1px rgba(8, 5, 3, 0.9),
+    0 16px 40px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(255, 242, 204, 0.25) !important;
+}
+
+#mate-menu #mate-close {
+  top: 9px !important;
+  right: 9px !important;
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 8px !important;
+  border: 1px solid rgba(235, 198, 122, 0.36) !important;
+  background: rgba(24, 18, 13, 0.86) !important;
+  color: #ebd6ab !important;
+  font-size: 13px !important;
+  line-height: 1 !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35) !important;
+  transition: all 0.14s ease;
+}
+
+#mate-menu #mate-close:hover {
+  border-color: #f6d586 !important;
+  background: rgba(164, 52, 42, 0.72) !important;
+  color: #fff !important;
+}
+
+#mate-menu .mate-head {
+  padding: 0 32px 9px 2px !important;
+  margin-bottom: 9px !important;
+  border-bottom: 1px solid rgba(232, 194, 118, 0.2) !important;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#mate-menu #mate-name {
+  font-size: 15.5px !important;
+  font-weight: 800 !important;
+  background: linear-gradient(180deg, #fff8dc 10%, #f5d484 65%, #c79036 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.85));
+  letter-spacing: 0.02em;
+}
+
+#mate-menu #mate-sub {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: #cbe4c6 !important;
+  background: rgba(34, 56, 44, 0.48);
+  border: 1px solid rgba(132, 206, 158, 0.28);
+}
+
+#mate-menu #mate-acts {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+}
+
+#mate-menu #mate-acts button {
+  width: 100% !important;
+  padding: 8px 12px !important;
+  border-radius: 9px !important;
+  border: 1px solid rgba(230, 192, 116, 0.34) !important;
+  background: linear-gradient(180deg, rgba(46, 36, 25, 0.88), rgba(24, 18, 13, 0.94)) !important;
+  color: #f6e7c6 !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  text-align: left !important;
+  letter-spacing: 0.01em;
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 240, 196, 0.14) !important;
+  transition: transform 0.12s ease, border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+}
+
+#mate-menu #mate-acts button:hover:not(:disabled) {
+  border-color: #f6d586 !important;
+  background: linear-gradient(180deg, rgba(118, 86, 38, 0.72), rgba(54, 38, 18, 0.92)) !important;
+  color: #fff9ea !important;
+  transform: translateX(2px);
+  box-shadow: 0 4px 12px rgba(212, 162, 66, 0.22) !important;
+}
+
+#mate-menu #mate-acts button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+#mate-menu #mate-acts button:disabled {
+  opacity: 0.45 !important;
+  border-color: rgba(180, 162, 130, 0.16) !important;
+  background: rgba(20, 16, 13, 0.64) !important;
+  color: #9e917b !important;
+  box-shadow: none !important;
+  cursor: not-allowed !important;
+}
+
+#mate-menu #mate-acts button.danger,
+#mate-menu #mate-acts button[data-act="dosat"] {
+  border-color: rgba(232, 110, 96, 0.44) !important;
+  background: linear-gradient(180deg, rgba(96, 28, 24, 0.82), rgba(46, 14, 12, 0.92)) !important;
+  color: #ffd9d2 !important;
+}
+
+#mate-menu #mate-acts button.danger:hover:not(:disabled),
+#mate-menu #mate-acts button[data-act="dosat"]:hover:not(:disabled) {
+  border-color: #ff8c7a !important;
+  background: linear-gradient(180deg, rgba(146, 38, 32, 0.9), rgba(74, 18, 16, 0.95)) !important;
+}
+
+/* ---------------------------------------------------------------------------
+   5. RESPONSIVE MỌI THIẾT BỊ (PC, LAPTOP, TABLET, MOBILE DỌC & NGANG)
+   --------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  #hud {
+    --hud-col-w: min(286px, calc(100vw - 126px));
+  }
+  #hud-left {
+    grid-template-columns: 50px minmax(0, 1fr) minmax(0, 1fr) !important;
+    column-gap: 7px !important;
+    row-gap: 3px !important;
+    padding: 7px 8px 6px !important;
+  }
+  #hud-left .face-frame {
+    width: 50px !important;
+    height: 50px !important;
+  }
+  #hud-left #hud-name {
+    font-size: 12px !important;
+  }
+  #hud-left #hud-realm {
+    font-size: 9.5px !important;
+  }
+  #hud-left .hud-wallet {
+    padding: 2px 7px !important;
+    font-size: 10px !important;
+  }
+  #hud-left #row-hp,
+  #hud-left #row-mp,
+  #hud-left #row-sp,
+  #hud-left #row-bp {
+    height: 13px !important;
+  }
+  #hud-left .resource-bar .bar-label,
+  #hud-left .resource-bar .bar-value {
+    font-size: 9px !important;
+    line-height: 12px !important;
+  }
+}
+
+@media (max-height: 480px) {
+  #hud {
+    --hud-col-w: 274px;
+  }
+  #hud-left {
+    top: 8px !important;
+    grid-template-columns: 46px minmax(0, 1fr) minmax(0, 1fr) !important;
+    column-gap: 6px !important;
+    row-gap: 2.5px !important;
+    padding: 6px 8px !important;
+  }
+  #hud-left .face-frame {
+    width: 46px !important;
+    height: 46px !important;
+  }
+  #hud-left #row-hp,
+  #hud-left #row-mp,
+  #hud-left #row-sp,
+  #hud-left #row-bp {
+    height: 12px !important;
+  }
+  #hud-left .resource-bar .bar-label,
+  #hud-left .resource-bar .bar-value {
+    font-size: 8.5px !important;
+    line-height: 11px !important;
+  }
+  #hud-left #row-xp.thin {
+    height: 9px !important;
+    margin-top: 2px !important;
+  }
+  #inspect .inspect-panel {
+    max-height: 94vh !important;
+    padding: 12px !important;
+  }
+}
+
+/* Tối ưu hiệu năng GPU trên điện thoại (Android/APK) & mức đồ hoạ Thấp/Siêu lỏ:
+   giảm bóng đổ đa lớp đè trên canvas 60fps giúp mượt vượt trội mà vẫn giữ nguyên khung đẹp */
+@media (pointer: coarse) {
+  #hud-left,
+  #quest-tracker,
+  #hud-btns button,
+  .joystick-ring,
+  .joystick-thumb,
+  .joystick-run,
+  .dpad-btn,
+  .tbtn.attack-touch,
+  #tt-btn {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.36) !important;
+  }
+  #hud-left .face-frame {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.42) !important;
+  }
+}
+
+html.gfx-thap #hud-left,
+html.gfx-sieu-lo #hud-left,
+html.gfx-thap #quest-tracker,
+html.gfx-sieu-lo #quest-tracker {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.38) !important;
+}

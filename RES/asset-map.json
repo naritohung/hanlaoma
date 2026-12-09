@@ -1,0 +1,4991 @@
+{
+  "items": {
+    "tay_ue_thao": {
+      "p": "items/icon_herb_tay_ue.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "linh_tuyen_thuy": {
+      "p": "items/icon_flask.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tay_tuy_thang": {
+      "p": "items/icon_bowl.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "dan_khi_dan": {
+      "p": "items/icon_pill.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "mang_truc": {
+      "p": "items/icon_shoot.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "nam_linh_chi": {
+      "p": "items/icon_fungus_tu_van.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "truc_tam": {
+      "p": "items/icon_bamboo_core.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "canh_kho": {
+      "p": "items/icon_root_dia_linh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "ca_song": {
+      "p": "items/icon_fish.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "linh_ngu": {
+      "p": "items/icon_spirit_fish.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "truc_diep_boi": {
+      "p": "ui/item-icons/truc_diep_boi.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tu_linh_ngoc_boi": {
+      "p": "ui/item-icons/tu_linh_ngoc_boi.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "ngung_than_boi": {
+      "p": "ui/item-icons/ngung_than_boi.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tu_tinh_duong_than_boi": {
+      "p": "ui/item-icons/tu_tinh_duong_than_boi.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "lang_hon_duong_than_boi": {
+      "p": "ui/item-icons/lang_hon_duong_than_boi.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tam_yeu_linh_boi": {
+      "p": "items/icon_bi_tich_ngoc_luu_chan_am.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hac_viem_lang_boi": {
+      "p": "items/icon_phap_boi_hac_viem_lang.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "boi_xa_nhan": {
+      "p": "items/icon_boi_xa_nhan.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "boi_thach_tam": {
+      "p": "items/icon_boi_thach_tam.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "boi_trach_vu": {
+      "p": "items/icon_boi_trach_vu.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "boi_huyet_xich": {
+      "p": "items/icon_boi_huyet_xich.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "boi_yeu_vuong_tan": {
+      "p": "items/icon_boi_yeu_vuong_tan.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "truc_kiem": {
+      "p": "items/icon_bamboo_sword.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "truc_con": {
+      "p": "items/icon_truc_con.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "luc_tinh_kiem": {
+      "p": "items/icon_luc_tinh_kiem.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thanh_huyen_kiem": {
+      "p": "items/icon_thanh_huyen_kiem.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "quat_phong": {
+      "p": "ui/item-icons/quat_phong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "cung_linh": {
+      "p": "ui/item-icons/cung_linh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "huyet_ma_liem": {
+      "p": "items/icon_huyet_ma_liem.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "huyet_ma_phu": {
+      "p": "items/icon_huyet_ma_phu.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "huyen_thiet_phu": {
+      "p": "items/icon_huyen_thiet_phu.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "ma_tri_mac": {
+      "p": "items/icon_ma_tri_mac.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tu_van_phien": {
+      "p": "items/icon_tu_van_phien.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hac_vu_ma_phien": {
+      "p": "items/icon_hac_vu_ma_phien.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thanh_tieu_ngoc_cam": {
+      "p": "items/icon_thanh_tieu_ngoc_cam.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "man_tuong_quyen_sao": {
+      "p": "ui/item-icons/man_tuong_quyen_sao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "pha_son_chuy": {
+      "p": "ui/item-icons/pha_son_chuy.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tung_van_dai_dao": {
+      "p": "items/icon_tung_van_dai_dao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "huyen_thiet_trong_kiem": {
+      "p": "items/icon_huyen_thiet_trong_kiem.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "mi_huong_linh": {
+      "p": "items/icon_bang_linh_kiem.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "huyet_lien_tram": {
+      "p": "items/icon_bang_linh_kiem.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "dao_hoa_cham": {
+      "p": "items/item_tay_ue_thao_32x32.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thanh_minh_kiem": {
+      "p": "ui/item-icons/thanh_minh_kiem.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "dan_hon_dang": {
+      "p": "items/icon_bi_tich_dan_linh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hang_ma_xu": {
+      "p": "items/icon_bang_linh_kiem.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hong_lang": {
+      "p": "ui/item-icons/hong_lang.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hao_nhien_truc_gian": {
+      "p": "ui/item-icons/hao_nhien_truc_gian.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bach_van_phat_tran": {
+      "p": "ui/item-icons/bach_van_phat_tran.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "huyet_dao": {
+      "p": "ui/item-icons/huyet_dao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "huyet_kich": {
+      "p": "ui/item-icons/huyet_kich.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thanh_xa_truong": {
+      "p": "items/icon_dao_truong_toc_bac.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "xa_nha_phi_dao": {
+      "p": "ui/item-icons/xa_nha_phi_dao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "phi_thuy_doc_ho": {
+      "p": "items/icon_bang_linh_kiem.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "kim_hoan_tich_truong": {
+      "p": "items/icon_dao_truong_toc_bac.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tu_kim_bat": {
+      "p": "ui/item-icons/tu_kim_bat.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "o_kim_phat_chau": {
+      "p": "items/icon_seed_dia_linh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bich_viem_tram_dao": {
+      "p": "ui/item-icons/bich_viem_tram_dao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thiet_kiem": {
+      "p": "items/icon_iron_sword.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bang_linh_kiem": {
+      "p": "items/icon_bang_linh_kiem.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hoa_linh_kiem": {
+      "p": "items/icon_hoa_linh_kiem.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "huyet_kiem": {
+      "p": "items/icon_huyet_kiem.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bich_nguc_ta_dao": {
+      "p": "items/icon_bich_nguc_ta_dao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thiet_dao": {
+      "p": "items/icon_iron_saber.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thiet_thuong": {
+      "p": "items/icon_iron_spear.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thiet_cot_nha_no": {
+      "p": "ui/item-icons/thiet_cot_nha_no.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "luc_doc_cham": {
+      "p": "ui/item-icons/luc_doc_cham.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "phi_dao": {
+      "p": "items/icon_phi_dao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "sao_ngoc_luu": {
+      "p": "items/icon_sao_ngoc_luu.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "truc_tieu": {
+      "p": "items/icon_truc_tieu.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "xich_viem_song_kich": {
+      "p": "items/icon_xich_viem_song_kich.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bach_loi_tien": {
+      "p": "items/icon_bach_loi_tien.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "nhuyen_tien": {
+      "p": "items/icon_nhuyen_tien.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "truc_co_dan": {
+      "p": "items/icon_pill_gold.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thang_tien_lenh": {
+      "p": "items/icon_leaf_token.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tui_can_khon": {
+      "p": "items/icon_tui_can_khon.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hop_van_bao": {
+      "p": "items/icon_hop_van_bao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hop_qua_tan_thu": {
+      "p": "items/icon_hop_qua_tan_thu.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hop_y_phuc": {
+      "p": "items/icon_hop_y_phuc.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "phao_hoa_tan_nien": {
+      "p": "items/item_tay_ue_thao_32x32.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hop_ngoai_trang": {
+      "p": "items/icon_hop_ngoai_trang.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "ruong_khoi_loi": {
+      "p": "items/icon_ruong_khoi_loi.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "ruong_phi_hanh": {
+      "p": "items/icon_ruong_phi_hanh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hop_bi_tich_hau_ky": {
+      "p": "items/icon_hop_bi_tich_hau_ky.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tong_mon_lenh": {
+      "p": "items/icon_tong_mon_lenh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hu_khong_lenh": {
+      "p": "items/icon_hu_khong_lenh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "linh_lang_tan_do": {
+      "p": "items/icon_linh_lang_tan_do.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hoa_kim_thuong": {
+      "p": "items/icon_hoa_kim_thuong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hoang_loi_thuong": {
+      "p": "items/icon_hoang_loi_thuong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bat_com_linh_me": {
+      "p": "items/icon_bi_tich_bang_kiem_tran.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "dan_ngu_hanh": {
+      "p": "items/icon_dan_ngu_hanh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "linh_ke_can": {
+      "p": "items/icon_linh_ke_can.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "phu_thanh_tam": {
+      "p": "items/icon_phu_thanh_tam.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "phu_kim_giap": {
+      "p": "items/icon_phu_kim_giap.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "phu_toc_hanh": {
+      "p": "items/icon_phu_toc_hanh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "phu_han_bang": {
+      "p": "items/icon_phu_han_bang.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "phu_loi_dong": {
+      "p": "items/icon_phu_loi_dong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "phu_hoa": {
+      "p": "items/icon_phu_hoa.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "phu_tho_don": {
+      "p": "items/icon_phu_tho_don.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "phu_kim_o": {
+      "p": "items/icon_phu_kim_o.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "phu_kim_long": {
+      "p": "items/icon_phu_kim_long.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tran_ban_liet_hoa": {
+      "p": "items/icon_formation_board_fire.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tran_ban_tu_linh": {
+      "p": "items/icon_formation_board_spirit.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tran_ban_loan_loi_hoa": {
+      "p": "items/icon_formation_board_thunder.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tran_ban_tu_tuong": {
+      "p": "items/icon_bang_linh_kiem.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tran_ban_dao_gia": {
+      "p": "items/icon_formation_board_dao_gia.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tran_ban_ma_dao": {
+      "p": "items/icon_formation_board_ma_dao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "linh_thach": {
+      "p": "items/icon_spirit_stone.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thach_giap_tinh_hach": {
+      "p": "items/icon_chia_khoa.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "huyen_thiet_khoang": {
+      "p": "items/icon_ore.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "phong_tinh_thach": {
+      "p": "items/icon_phong_tinh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "xuyen_son_giap_phien": {
+      "p": "items/icon_xuyen_son_phien.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "giao_long_vay": {
+      "p": "items/icon_giao_long_vay.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thuy_mach_bi_phien": {
+      "p": "items/icon_thuy_mach_bi_phien.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "huyen_quy_giap_phien": {
+      "p": "items/icon_huyen_quy_giap_phien.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "quy_tuc_thuy_chau": {
+      "p": "items/icon_quy_tuc_thuy_chau.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "xich_diem_quy_dan": {
+      "p": "items/icon_xich_diem_quy_dan.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "phong_linh_thao": {
+      "p": "items/icon_phong_linh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "han_tinh_thach": {
+      "p": "items/icon_han_tinh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tu_tinh_thach": {
+      "p": "items/icon_tu_tinh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "luc_tinh_thach": {
+      "p": "items/icon_luc_tinh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "manh_bi_tich_thuong": {
+      "p": "items/icon_manh_bi_tich_thuong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "manh_bi_tich_ha": {
+      "p": "items/icon_manh_bi_tich_ha.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "yeu_cot": {
+      "p": "items/icon_bone.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "doc_dang_doc_dich": {
+      "p": "items/icon_blood_herb.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "xich_long_huyet": {
+      "p": "items/icon_xich_long_huyet.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "yeu_huyet_cap_4": {
+      "p": "items/icon_yeu_huyet_cap_4.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "yeu_huyet_cap_6": {
+      "p": "items/icon_yeu_huyet_cap_6.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "yeu_dan_cap_1": {
+      "p": "items/icon_yeu_dan_cap_1.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "yeu_dan_cap_2": {
+      "p": "items/icon_yeu_dan_cap_2.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "yeu_dan_cap_3": {
+      "p": "items/icon_yeu_dan_cap_3.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "yeu_dan_cap_4": {
+      "p": "items/icon_yeu_dan_cap_4.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "yeu_dan_cap_5": {
+      "p": "items/icon_yeu_dan_cap_5.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "yeu_dan_cap_6": {
+      "p": "items/icon_yeu_dan_cap_6.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "phong_song_duc": {
+      "p": "items/icon_phong_song_duc.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hac_cau_nha": {
+      "p": "items/icon_hac_cau_nha.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hac_viem_lang_bi": {
+      "p": "items/icon_hac_viem_lang_bi.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "nanh_ho": {
+      "p": "items/icon_nanh_ho.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "nguu_sung": {
+      "p": "items/icon_nguu_sung.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_dan_linh": {
+      "p": "items/icon_bi_tich_dan_linh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_hoa_cau": {
+      "p": "items/icon_bi_tich_hoa.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_phong_nhan": {
+      "p": "items/icon_bi_tich_phong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_bang_thau": {
+      "p": "items/icon_bi_tich_bang.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_dia_thich": {
+      "p": "items/icon_bi_tich_tho.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_so_xich_chan": {
+      "p": "items/icon_bi_tich_xich_chan.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_kim_mang": {
+      "p": "items/icon_bi_tich_kim_mang.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_thanh_dang": {
+      "p": "items/icon_bi_tich_thanh_dang.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_thuy_tien": {
+      "p": "items/icon_bi_tich_thuy_tien.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_loi_xa": {
+      "p": "items/icon_bi_tich_loi_xa.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_ngu_kiem_thuat": {
+      "p": "items/icon_bi_tich_ngu_kiem_thuat.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_dinh_than": {
+      "p": "items/icon_bi_tich_dinh_than.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_kim_chung_trao": {
+      "p": "items/icon_bi_tich_kim_chung_trao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_su_tu_hong": {
+      "p": "items/icon_bi_tich_su_tu_hong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_kim_quang_chao": {
+      "p": "items/icon_bi_tich_kim_quang_chao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_moc_xuan": {
+      "p": "items/icon_bi_tich_moc_xuan.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_tu_linh": {
+      "p": "items/icon_bi_tich_tu_linh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_ho_tam": {
+      "p": "items/icon_bi_tich_ho_tam.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_phong_hanh": {
+      "p": "items/icon_bi_tich_phong_hanh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_kiem_y": {
+      "p": "items/icon_bi_tich_kiem_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_bang_tam": {
+      "p": "items/icon_bi_tich_bang_tam.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_hoa_mach": {
+      "p": "items/icon_bi_tich_hoa_mach.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_tho_thuan": {
+      "p": "items/icon_bi_tich_tho_thuan.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_moc_sinh": {
+      "p": "items/icon_bi_tich_moc_sinh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_tinh_tam": {
+      "p": "items/icon_bi_tich_tinh_tam.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_ma_khi": {
+      "p": "items/icon_bi_tich_ma_khi.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_cat_tuong": {
+      "p": "items/icon_bi_tich_cat_tuong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_thao_duoc": {
+      "p": "items/icon_bi_tich_thao_duoc.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_loi_chuong": {
+      "p": "items/icon_bi_tich_loi_chuong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_ngu_kiem_sat": {
+      "p": "items/icon_bi_tich_ngu_kiem.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_huyet_kiem_tran": {
+      "p": "items/icon_bi_tich_huyet_tran.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_cuu_huyet_tran": {
+      "p": "items/icon_bi_tich_cuu_huyet.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_van_kiem_quy_tong": {
+      "p": "items/icon_bi_tich_van_kiem_quy_tong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_luc_tinh_truc_kiem": {
+      "p": "items/icon_bi_tich_luc_tinh_truc_kiem.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_huyen_anh_ma_tram": {
+      "p": "items/icon_bi_tich_huyen_anh_ma_tram.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_thanh_lam_kiem_tru": {
+      "p": "items/icon_bi_tich_thanh_lam_kiem_tru.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_kim_thuong_giang_the": {
+      "p": "items/icon_bi_tich_kim_thuong_giang_the.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_loi_thuong_quan_dia": {
+      "p": "items/icon_bi_tich_loi_thuong_quan_dia.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_ngu_loi_thuong_vu": {
+      "p": "items/icon_bi_tich_ngu_loi_thuong_vu.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_ngu_hoa_thuong_vu": {
+      "p": "items/icon_bi_tich_ngu_hoa_thuong_vu.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_tieu_canh_kiem_tran": {
+      "p": "items/icon_bi_tich_tieu_canh_kiem_tran.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_huyet_nguyet_luan_liem": {
+      "p": "items/icon_bi_tich_huyet_nguyet_luan_liem.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_anh_dao_phong_tran": {
+      "p": "ui/skill-icons/thuong-pham/anh_dao_phong_tran.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_kim_long_phap_tuong": {
+      "p": "ui/skill-icons/thuong-pham/kim_long_phap_tuong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_anh_ky_phu": {
+      "p": "items/icon_bi_tich_anh_ky_phu.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_bang_kiem_tran": {
+      "p": "items/icon_bi_tich_bang_kiem_tran.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_bang_kiem_luan": {
+      "p": "items/icon_bi_tich_bang_kiem_luan.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_tien_vu": {
+      "p": "items/icon_bi_tich_tien_vu.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_tram_ma": {
+      "p": "items/icon_bi_tich_tram_ma.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_ma_bao_an": {
+      "p": "items/icon_bi_tich_ma_bao_an.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_ma_hon_phe": {
+      "p": "items/icon_bi_tich_ma_hon_phe.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_cuu_u_ma_trao": {
+      "p": "items/icon_bi_tich_cuu_u_ma_trao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_phi_long_tai_thien": {
+      "p": "items/icon_bi_tich_phi_long_tai_thien.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_nguyet_quang": {
+      "p": "items/icon_bi_tich_nguyet_quang.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_huyet_nguyet_am_thuc": {
+      "p": "items/icon_bi_tich_huyet_nguyet_am_thuc.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_huyet_mau_xuyen_tam": {
+      "p": "ui/skill-icons/trung-cap/huyet_mau_xuyen_tam.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_huyet_hai_phien_thien": {
+      "p": "ui/skill-icons/thuong-pham/huyet_hai_phien_thien.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_huyet_te_ma_dong": {
+      "p": "ui/skill-icons/thuong-pham/huyet_te_ma_dong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_huyet_co_phe_tam": {
+      "p": "ui/skill-icons/trung-cap/huyet_co_phe_tam.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_huyet_anh_tam_cham": {
+      "p": "ui/skill-icons/trung-cap/huyet_anh_tam_cham.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_huyet_ti_trien_than": {
+      "p": "ui/skill-icons/trung-cap/huyet_ti_trien_than.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_huyet_chu_phe_mach": {
+      "p": "ui/skill-icons/thuong-pham/huyet_chu_phe_mach.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_kim_thien_doc_than": {
+      "p": "ui/skill-icons/trung-cap/kim_thien_doc_than.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_thanh_xa_tho_tin": {
+      "p": "ui/skill-icons/thuong-pham/thanh_xa_tho_tin.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_van_doc_chuong_vu": {
+      "p": "ui/skill-icons/trung-cap/van_doc_chuong_vu.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_thuc_kim_trung_trieu": {
+      "p": "ui/skill-icons/trung-cap/thuc_kim_trung_trieu.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_doan_truong_doc_trach": {
+      "p": "ui/skill-icons/thuong-pham/doan_truong_doc_trach.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_van_xa_quat_dia": {
+      "p": "ui/skill-icons/thuong-pham/van_xa_quat_dia.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_hu_kim_chuong": {
+      "p": "ui/skill-icons/trung-cap/hu_kim_chuong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_bich_lan_phi_cham": {
+      "p": "ui/skill-icons/trung-cap/bich_lan_phi_cham.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_loan_kinh_co": {
+      "p": "ui/skill-icons/thuong-pham/loan_kinh_co.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_ngu_doc_trieu_tong": {
+      "p": "ui/skill-icons/thuong-pham/ngu_doc_trieu_tong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_cuu_doc_on_dich": {
+      "p": "ui/skill-icons/thuong-pham/cuu_doc_on_dich.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_kim_quang_cu_kiem": {
+      "p": "items/icon_bi_tich_kim_quang_cu_kiem.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_ngu_sac_than_chuong": {
+      "p": "items/icon_bi_tich_ngu_sac_than_chuong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_am_huyet_ma_chuong": {
+      "p": "items/icon_bi_tich_am_huyet_ma_chuong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_huyet_buc_chuong": {
+      "p": "items/icon_bi_tich_huyet_buc_chuong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_huyet_liem_tram": {
+      "p": "items/icon_bi_tich_huyet_liem_tram.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_xich_ma_hoa_than": {
+      "p": "items/icon_bi_tich_xich_ma_hoa_than.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_kim_cuong_hoa_than": {
+      "p": "items/icon_bi_tich_kim_cuong_hoa_than.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_tu_anh_phuoc_tien": {
+      "p": "items/icon_bi_tich_tu_anh_phuoc_tien.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_hoanh_tao_mac_ngan": {
+      "p": "items/icon_bi_tich_hoanh_tao_mac_ngan.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_son_ha_nhap_hoa": {
+      "p": "items/icon_bi_tich_son_ha_nhap_hoa.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_tu_van_cuong_phong": {
+      "p": "items/icon_bi_tich_tu_van_cuong_phong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_tu_van_ma_vuc": {
+      "p": "items/icon_bi_tich_tu_van_ma_vuc.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_cuu_u_hac_trao": {
+      "p": "items/icon_bi_tich_cuu_u_hac_trao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_hac_vu_xuyen_tam": {
+      "p": "items/icon_bi_tich_hac_vu_xuyen_tam.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_thanh_long_ngam": {
+      "p": "items/icon_bi_tich_thanh_long_ngam.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_cuu_thien_lien_am": {
+      "p": "items/icon_bi_tich_cuu_thien_lien_am.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_bich_nguc_giang_dao": {
+      "p": "items/icon_bi_tich_bich_nguc_giang_dao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_bich_viem_doan_son": {
+      "p": "ui/skill-icons/thuong-pham/bich_viem_doan_son.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_ngoc_luu_chan_am": {
+      "p": "items/icon_bi_tich_ngoc_luu_chan_am.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_thanh_an_ho_the": {
+      "p": "ui/skill-icons/thuong-pham/thanh_an_ho_the.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_thien_thu_giang_the": {
+      "p": "ui/skill-icons/thuong-pham/thien_thu_giang_the.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_giang_son_nhu_hoa": {
+      "p": "ui/skill-icons/thuong-pham/giang_son_nhu_hoa.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_truc_gian_tam_tinh": {
+      "p": "ui/skill-icons/thuong-pham/truc_gian_tam_tinh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_chu_phe_dinh_toi": {
+      "p": "ui/skill-icons/thuong-pham/chu_phe_dinh_toi.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_hao_nhien_thuan": {
+      "p": "ui/skill-icons/thuong-pham/hao_nhien_thuan.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_thien_dia_vi_ky": {
+      "p": "ui/skill-icons/thuong-pham/thien_dia_vi_ky.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_hoa_dia_vi_lao": {
+      "p": "ui/skill-icons/trung-cap/hoa_dia_vi_lao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_mac_truc_binh_phong": {
+      "p": "ui/skill-icons/trung-cap/mac_truc_binh_phong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_thanh_long_ngam_nho": {
+      "p": "ui/skill-icons/trung-cap/thanh_long_ngam_nho.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_son_ha_nhap_hoa_nho": {
+      "p": "ui/skill-icons/trung-cap/son_ha_nhap_hoa_nho.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hat_linh_diep": {
+      "p": "items/icon_seed_luc.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hat_huyet_thao": {
+      "p": "items/icon_seed_huyet.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hat_thanh_tam": {
+      "p": "items/icon_seed_thanh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "linh_diep": {
+      "p": "items/icon_herb_linh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "huyet_thao": {
+      "p": "items/icon_herb_huyet.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thanh_tam_hoa": {
+      "p": "items/icon_flower_nguyet.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hat_linh_ngoc": {
+      "p": "items/icon_seed_ngoc.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hat_xich_duong": {
+      "p": "items/icon_seed_duong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hat_bich_van": {
+      "p": "items/icon_seed_van.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hat_long_huyet": {
+      "p": "items/icon_seed_long.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hat_truc_co_thao": {
+      "p": "items/icon_seed_truc_co.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hat_dia_linh_qua": {
+      "p": "items/icon_seed_dia_linh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hat_ngu_hanh_thao": {
+      "p": "items/icon_seed_ngu_hanh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "ngu_hanh_thao": {
+      "p": "items/icon_ngu_hanh_thao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "linh_ngoc_diep": {
+      "p": "items/icon_herb_bang.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "xich_duong_thao": {
+      "p": "items/icon_flower_hoa_duong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bich_van_diep": {
+      "p": "items/icon_leaf_thanh_moc.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "long_huyet_thao": {
+      "p": "items/icon_herb_long_huyet.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tu_khi_duoc": {
+      "p": "items/icon_potion.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hon_phien": {
+      "p": "items/icon_hon_phien.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "pham_hon": {
+      "p": "items/icon_pham_hon.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "oan_hon": {
+      "p": "items/icon_oan_hon.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tu_si_hon": {
+      "p": "items/icon_tu_si_hon.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thu_hon_3": {
+      "p": "items/icon_thu_hon_3.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thu_hon_4": {
+      "p": "items/icon_thu_hon_4.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thu_hon_6": {
+      "p": "items/icon_thu_hon_6.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "am_hon": {
+      "p": "items/icon_am_hon.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "kiem_hap": {
+      "p": "items/icon_kiem_hap.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "chinh_khi": {
+      "p": "items/icon_chinh_khi.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hiep_nghia_lenh": {
+      "p": "items/icon_hiep_nghia_lenh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tru_ma_lenh": {
+      "p": "items/icon_tru_ma_lenh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "kiem_linh": {
+      "p": "items/icon_kiem_linh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thiet_hoan": {
+      "p": "items/icon_thiet_hoan.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "quyen_anh": {
+      "p": "items/icon_quyen_anh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "van_khuc_thu": {
+      "p": "items/icon_van_khuc_thu.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "mac_tu": {
+      "p": "items/icon_mac_tu.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hong_loan_ket": {
+      "p": "items/icon_bang_linh_kiem.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "mi_diep": {
+      "p": "items/icon_bang_linh_kiem.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "huyet_phach_chau": {
+      "p": "items/icon_bang_linh_kiem.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "huyet_hon": {
+      "p": "ui/item-icons/huyet_hon.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "van_doc_ho_lo": {
+      "p": "ui/skill-icons/trung-cap/van_doc_chuong_vu.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thuc_kim_trung": {
+      "p": "ui/skill-icons/trung-cap/thuc_kim_trung_trieu.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bo_de_niem_chau": {
+      "p": "ui/skill-icons/thuong-pham/bach_bat_niem_chau.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bo_de_diep": {
+      "p": "items/icon_bang_linh_kiem.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "khoi_loi_bich_moc": {
+      "p": "items/icon_khoi_loi_bich_moc.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "khoi_loi_huyen_thiet": {
+      "p": "items/icon_khoi_loi_huyen_thiet.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "khoi_loi_yeu_cot": {
+      "p": "items/icon_khoi_loi_yeu_cot.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "linh_ho_xich_diem": {
+      "p": "items/icon_linh_ho_xich_diem.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "linh_ho_thien_hoa": {
+      "p": "items/icon_linh_ho_thien_hoa.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "linh_ho_cuu_duong": {
+      "p": "items/icon_linh_ho_cuu_duong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "linh_quy_thach_boi": {
+      "p": "items/icon_linh_quy_thach_boi.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "linh_quy_hoang_nham": {
+      "p": "items/icon_linh_quy_hoang_nham.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "linh_quy_tran_nhac": {
+      "p": "items/icon_linh_quy_tran_nhac.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "kim_ho_thiet_tich": {
+      "p": "items/icon_kim_ho_thiet_tich.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "kim_ho_huyen_thiet": {
+      "p": "items/icon_kim_ho_huyen_thiet.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "kim_ho_canh_kim": {
+      "p": "items/icon_kim_ho_canh_kim.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "phong_bao_hac_bao": {
+      "p": "items/icon_phong_bao_hac_bao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "phong_bao_u_phong": {
+      "p": "items/icon_phong_bao_u_phong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "phong_bao_thien_anh": {
+      "p": "items/icon_phong_bao_thien_anh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thanh_loan_so_loan": {
+      "p": "items/icon_thanh_loan_so_loan.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thanh_loan_bich_vu": {
+      "p": "items/icon_thanh_loan_bich_vu.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thanh_loan_thien_vu": {
+      "p": "items/icon_thanh_loan_thien_vu.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "loi_oa_loi_van": {
+      "p": "items/icon_loi_oa_loi_van.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "loi_oa_tu_dien": {
+      "p": "items/icon_loi_oa_tu_dien.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "loi_oa_thien_loi": {
+      "p": "items/icon_loi_oa_thien_loi.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "de_hon_thu": {
+      "p": "items/icon_de_hon_thu.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "de_hon_huyen_vien": {
+      "p": "items/icon_de_hon_huyen_vien.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "de_hon_cu_vien": {
+      "p": "items/icon_de_hon_cu_vien.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thuy_xa_phi_thuy": {
+      "p": "items/icon_thuy_xa_phi_thuy.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thuy_xa_bich_lan": {
+      "p": "items/icon_thuy_xa_bich_lan.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thuy_xa_doc_giao": {
+      "p": "items/icon_thuy_xa_doc_giao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "linh_sung_dan": {
+      "p": "items/icon_linh_sung_dan.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hoa_hinh_thach": {
+      "p": "items/icon_hoa_hinh_thach.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "linh_noan": {
+      "p": "items/icon_linh_noan.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thi_khoi_thanh": {
+      "p": "items/icon_thi_khoi_thanh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thi_khoi_dong": {
+      "p": "items/icon_thi_khoi_dong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thi_khoi_bach": {
+      "p": "items/icon_thi_khoi_bach.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "linh_thuy": {
+      "p": "items/icon_essence.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "phuong_tu_khi_dan": {
+      "p": "items/icon_scroll.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "luyen_khi_dan": {
+      "p": "items/icon_pill_blue.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tay_tam_dan": {
+      "p": "items/icon_pill_white.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "chuyen_dao_dan": {
+      "p": "items/icon_pill_doi_dao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tay_linh_can_dan": {
+      "p": "items/icon_pill_tay_linh_can.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "linh_can_tinh_hoa": {
+      "p": "items/item_tay_ue_thao_32x32.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tay_niem_phu": {
+      "p": "items/icon_tay_niem_phu.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "pha_canh_dan": {
+      "p": "items/icon_pill_violet.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tu_khi_dan": {
+      "p": "items/icon_tu_khi_dan.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "non_la": {
+      "p": "items/icon_non_la.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "mu_bach_van": {
+      "p": "items/icon_mu_bach_van.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "mu_tieu_dao": {
+      "p": "items/icon_mu_tieu_dao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "mu_tieu_dao_linh": {
+      "p": "items/icon_mu_tieu_dao_linh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "mu_tu_lien": {
+      "p": "items/icon_mu_tu_lien.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "mu_nguyet_bach": {
+      "p": "items/icon_mu_nguyet_bach.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "lan_thanh_trum_dau": {
+      "p": "items/icon_lan_thanh_trum_dau.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "dong_hoang_chung": {
+      "p": "items/icon_dong_hoang_chung.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bich_linh_ho": {
+      "p": "items/icon_bich_linh_ho.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "huyen_bang_kinh": {
+      "p": "items/icon_huyen_bang_kinh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "giap_moc_tam": {
+      "p": "items/icon_giap_moc_tam.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "moc_linh_giap": {
+      "p": "items/icon_moc_linh_giap.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hoang_lan_giap": {
+      "p": "items/icon_hoang_lan_giap.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "giao_long_giap": {
+      "p": "items/icon_giao_long_giap.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "con_bang_giap": {
+      "p": "items/icon_con_bang_giap.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "phong_dia_giap": {
+      "p": "items/icon_phong_dia_giap.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "phong_dia_boi": {
+      "p": "items/icon_phong_dia_boi.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "phong_dia_ngoa": {
+      "p": "items/icon_phong_dia_ngoa.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "phong_dia_gioi": {
+      "p": "items/icon_phong_dia_gioi.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thu_tuong_giap": {
+      "p": "items/icon_thu_tuong_giap.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "xuyen_son_thiet_giap": {
+      "p": "items/icon_xuyen_son_thiet_giap.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "giap_xa_lan": {
+      "p": "items/icon_giap_xa_lan.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "giap_thach_phien": {
+      "p": "items/icon_giap_thach_phien.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "giap_trach_thao": {
+      "p": "items/icon_giap_trach_thao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "giap_huyet_xich": {
+      "p": "items/icon_giap_huyet_xich.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "giap_yeu_vuong_tan": {
+      "p": "items/icon_giap_yeu_vuong_tan.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "giay_van_bo": {
+      "p": "items/icon_giay_van_bo.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "giay_lang_phong": {
+      "p": "items/icon_giay_lang_phong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "giay_tat_phong": {
+      "p": "items/icon_giay_tat_phong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "giay_xich_viem": {
+      "p": "items/icon_giay_xich_viem.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "giay_thanh_moc": {
+      "p": "items/icon_giay_thanh_moc.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "giay_huyen_nham": {
+      "p": "items/icon_giay_huyen_nham.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "ngoa_xa_bi": {
+      "p": "items/icon_ngoa_xa_bi.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "ngoa_thach_de": {
+      "p": "items/icon_ngoa_thach_de.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "ngoa_trach_thao": {
+      "p": "items/icon_ngoa_trach_thao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "ngoa_huyet_xich": {
+      "p": "items/icon_ngoa_huyet_xich.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "ngoa_yeu_vuong_tan": {
+      "p": "items/icon_ngoa_yeu_vuong_tan.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "nhan_tu_than": {
+      "p": "items/icon_nhan_tu_than.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "nhan_lang_tam": {
+      "p": "items/icon_nhan_lang_tam.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "nhan_xich_viem": {
+      "p": "items/icon_nhan_xich_viem.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "nhan_huyen_nham": {
+      "p": "items/icon_nhan_huyen_nham.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "nhan_thanh_moc": {
+      "p": "items/icon_nhan_thanh_moc.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "nhan_xa_nha": {
+      "p": "items/icon_nhan_xa_nha.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "nhan_thach_cot": {
+      "p": "items/icon_nhan_thach_cot.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "nhan_trach_linh": {
+      "p": "items/icon_nhan_trach_linh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "nhan_huyet_xich": {
+      "p": "items/icon_nhan_huyet_xich.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "nhan_yeu_vuong_tan": {
+      "p": "items/icon_nhan_yeu_vuong_tan.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thanh_lam_dao_bao": {
+      "p": "items/icon_thanh_lam_dao_bao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tong_ngoc_y": {
+      "p": "items/icon_tong_ngoc_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bach_nguyet_hong_lien": {
+      "p": "items/icon_bach_nguyet_hong_lien.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "van_lo_lao_ma_bao": {
+      "p": "items/icon_van_lo_lao_ma_bao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "chi_ton_kiem_y": {
+      "p": "items/icon_chi_ton_kiem_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thien_luan_kiem_y": {
+      "p": "items/icon_thien_luan_kiem_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tuyet_son_kiem_y": {
+      "p": "items/icon_tuyet_son_kiem_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "man_ho_tu_y": {
+      "p": "items/icon_man_ho_tu_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "than_kiem_y": {
+      "p": "items/icon_than_kiem_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hoang_cuu_bao_y": {
+      "p": "items/icon_hoang_cuu_bao_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "huyet_tu_dao_bao": {
+      "p": "items/icon_huyet_tu_dao_bao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "huyet_tu_nu_huyet_nguyet": {
+      "p": "items/icon_huyet_tu_nu_huyet_nguyet.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "kiem_tu_nam_thanh_tieu": {
+      "p": "items/icon_kiem_tu_nam_thanh_tieu.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "kiem_tu_nu_nguyet_lam": {
+      "p": "items/icon_kiem_tu_nu_nguyet_lam.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "kim_van_dao_bao": {
+      "p": "items/icon_kim_van_dao_bao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "mi_tu_diep_vu": {
+      "p": "items/icon_mi_tu_diep_vu.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "mi_tu_nam_huyen_diep": {
+      "p": "items/icon_mi_tu_nam_huyen_diep.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "nam_luyen_khi_thanh_van": {
+      "p": "items/icon_nam_luyen_khi_thanh_van.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "nam_luyen_khi_tram_sa": {
+      "p": "items/icon_nam_luyen_khi_tram_sa.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "nam_luyen_khi_thach_phong": {
+      "p": "items/icon_nam_luyen_khi_thach_phong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "nam_luyen_khi_thanh_lam": {
+      "p": "items/icon_nam_luyen_khi_thanh_lam.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "than_su_phap_bao": {
+      "p": "items/icon_than_su_phap_bao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "ly_hoa_y": {
+      "p": "items/icon_ly_hoa_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "nam_luyen_khi_hoang_lam": {
+      "p": "items/icon_nam_luyen_khi_hoang_lam.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bach_hoa_y": {
+      "p": "items/icon_bach_hoa_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hac_y_mach_bac": {
+      "p": "items/icon_hac_y_mach_bac.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hoa_lap_y": {
+      "p": "items/icon_hoa_lap_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "huyet_ngoc_tu_y": {
+      "p": "items/icon_huyet_ngoc_tu_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tu_lam_thien_y": {
+      "p": "items/icon_tu_lam_thien_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tu_si_thuong_co": {
+      "p": "items/icon_tu_si_thuong_co.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "rau_trang_lao_to": {
+      "p": "items/icon_rau_trang_lao_to.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "vuong_lam_hac_bao": {
+      "p": "items/icon_vuong_lam_hac_bao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "dao_truong_toc_bac": {
+      "p": "items/icon_dao_truong_toc_bac.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "nam_luyen_khi_huyet_anh": {
+      "p": "items/icon_nam_luyen_khi_huyet_anh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "nam_luyen_khi_bach_y": {
+      "p": "items/icon_nam_luyen_khi_bach_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "nam_luyen_khi_tu_quang": {
+      "p": "items/icon_nam_luyen_khi_tu_quang.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "nu_luyen_khi_hac_y": {
+      "p": "items/icon_nu_luyen_khi_hac_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "nu_luyen_khi_thanh_y": {
+      "p": "items/icon_nu_luyen_khi_thanh_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "nu_luyen_khi_y_nu": {
+      "p": "items/icon_nu_luyen_khi_y_nu.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "nu_luyen_khi_y_nu_kem_reu": {
+      "p": "items/icon_nu_luyen_khi_y_nu_kem_reu.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "nu_luyen_khi_y_nu_vang_cam": {
+      "p": "items/icon_nu_luyen_khi_y_nu_vang_cam.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "nu_luyen_khi_y_nu_xanh_ngoc": {
+      "p": "items/icon_nu_luyen_khi_y_nu_xanh_ngoc.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "nam_tan_tu_truc_co_mac_van": {
+      "p": "items/icon_nam_tan_tu_truc_co_mac_van.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "nho_tu_nu_thanh_truc": {
+      "p": "items/icon_nho_tu_nu_thanh_truc.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "nu_ao_quay_den": {
+      "p": "items/icon_nu_ao_quay_den.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "quan_dui_den": {
+      "p": "items/icon_quan_dui_den.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "quy_tu_nam_u_minh": {
+      "p": "items/icon_quy_tu_nam_u_minh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "quy_tu_nu_u_hon": {
+      "p": "items/icon_quy_tu_nu_u_hon.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "the_tu_nu_kim_cang": {
+      "p": "items/icon_the_tu_nu_kim_cang.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "ho_ly_trang_hong": {
+      "p": "items/icon_ho_ly_trang_hong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "kiem_tran_toc_bac": {
+      "p": "items/icon_kiem_tran_toc_bac.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hac_tu_kiem_tran": {
+      "p": "items/icon_hac_tu_kiem_tran.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "dao_si_ao_xanh": {
+      "p": "items/icon_dao_si_ao_xanh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "truc_co_bach_kim": {
+      "p": "items/icon_truc_co_bach_kim.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "nu_bach_tu": {
+      "p": "items/icon_nu_bach_tu.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "nu_sung_hoa_do": {
+      "p": "items/icon_nu_sung_hoa_do.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "doc_tu_nam": {
+      "p": "items/icon_doc_tu_nam.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "doc_tu_nu": {
+      "p": "items/icon_doc_tu_nu.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "the_tu_nam": {
+      "p": "items/icon_the_tu_nam.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "the_tu_nu_toc_dai": {
+      "p": "items/icon_the_tu_nu_toc_dai.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bach_kim_khong_vong": {
+      "p": "items/icon_bach_kim_khong_vong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bich_mi_linh_ton": {
+      "p": "items/icon_bich_mi_linh_ton.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "nam_do_den": {
+      "p": "items/icon_nam_do_den.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "nu_thanh_ngoc": {
+      "p": "items/icon_nu_thanh_ngoc.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "nu_tim_den": {
+      "p": "items/icon_nu_tim_den.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "mai_ngung_y": {
+      "p": "items/icon_mai_ngung_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "phai_linh_y": {
+      "p": "items/icon_phai_linh_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "y_bao_chu_sa": {
+      "p": "items/icon_y_bao_chu_sa.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "ngan_ho_y": {
+      "p": "items/icon_ngan_ho_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bach_van_y": {
+      "p": "items/icon_bach_van_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hac_bo_y": {
+      "p": "items/icon_hac_bo_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bach_huyen_dao_bao": {
+      "p": "items/icon_bach_huyen_dao_bao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bach_kim_chien_bao": {
+      "p": "items/icon_bach_kim_chien_bao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bach_uong_bang_y": {
+      "p": "items/icon_bach_uong_bang_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hao_nhien_nho_bao": {
+      "p": "items/icon_hao_nhien_nho_bao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "kim_cang_the_bao": {
+      "p": "items/icon_kim_cang_the_bao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "lung_ho_y": {
+      "p": "items/icon_lung_ho_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "minh_chung_y": {
+      "p": "items/icon_minh_chung_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "quan_vu_y": {
+      "p": "items/icon_quan_vu_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tan_moc_y": {
+      "p": "items/icon_tan_moc_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thanh_lam_y": {
+      "p": "items/icon_thanh_lam_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thap_lang_y": {
+      "p": "items/icon_thap_lang_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tieu_bach_y": {
+      "p": "items/icon_tieu_bach_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tieu_truc_y": {
+      "p": "items/icon_tieu_truc_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "kim_truc_y": {
+      "p": "items/icon_kim_truc_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tu_van_dao_bao": {
+      "p": "items/icon_tu_van_dao_bao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "vuong_lap_y": {
+      "p": "items/icon_vuong_lap_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "xich_viem_y": {
+      "p": "items/icon_xich_viem_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "ta_tu_y": {
+      "p": "items/icon_ta_tu_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "sat_luc_y": {
+      "p": "items/icon_sat_luc_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tan_mo_y": {
+      "p": "items/icon_tan_mo_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "quy_lao_bao": {
+      "p": "items/icon_quy_lao_bao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tri_vu_bao": {
+      "p": "items/icon_tri_vu_bao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bich_diep_bao": {
+      "p": "items/icon_bich_diep_bao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "kim_ngan_tien_bao": {
+      "p": "items/icon_kim_ngan_tien_bao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "nguyen_dao_y": {
+      "p": "items/icon_nguyen_dao_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "cung_khuyet_y": {
+      "p": "items/icon_cung_khuyet_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bach_loc_tien_bao": {
+      "p": "items/icon_bach_loc_tien_bao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "lung_hau_y": {
+      "p": "items/icon_lung_hau_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tu_giac_ma_bao": {
+      "p": "items/icon_tu_giac_ma_bao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "minh_cot_ma_bao": {
+      "p": "items/icon_minh_cot_ma_bao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "long_tuong_y": {
+      "p": "items/icon_long_tuong_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thanh_tam_y": {
+      "p": "items/icon_thanh_tam_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "toc_truong_y": {
+      "p": "items/icon_toc_truong_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "ta_tu_y_xanh": {
+      "p": "items/icon_ta_tu_y_xanh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hoat_tu_y": {
+      "p": "items/icon_hoat_tu_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "nam_tu_y": {
+      "p": "items/icon_nam_tu_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "lan_thanh_y": {
+      "p": "items/icon_lan_thanh_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "vuong_lam_y": {
+      "p": "items/icon_vuong_lam_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bach_y": {
+      "p": "items/icon_bach_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hac_y": {
+      "p": "items/icon_hac_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "lam_y": {
+      "p": "items/icon_lam_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tu_quang_y": {
+      "p": "items/icon_tu_quang_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thanh_y": {
+      "p": "items/icon_thanh_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "huyet_anh_y": {
+      "p": "items/icon_huyet_anh_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "quan_dui": {
+      "p": "items/icon_quan_dui.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "huyen_cot_y": {
+      "p": "items/icon_huyen_cot_y.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "ma_vuong_bao": {
+      "p": "items/icon_ma_vuong_bao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bach_kim_an_dien_bao": {
+      "p": "items/icon_bach_kim_an_dien_bao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "phi_diep": {
+      "p": "items/icon_phi_diep.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "lam_phi_kiem": {
+      "p": "items/icon_lam_phi_kiem.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "xich_phi_kiem": {
+      "p": "items/icon_xich_phi_kiem.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "luc_phi_kiem": {
+      "p": "items/icon_luc_phi_kiem.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "kim_phi_kiem": {
+      "p": "items/icon_kim_phi_kiem.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tham_than": {
+      "p": "items/icon_tham_than.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "huyet_nguyet_ung": {
+      "p": "items/icon_huyet_nguyet_ung.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "phong_loi_si": {
+      "p": "items/icon_phong_loi_si.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "phong_song_si": {
+      "p": "items/icon_phong_song_si.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "ngua_hac_tho": {
+      "p": "items/icon_ngua_hac_tho.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hac_tien": {
+      "p": "items/icon_hac_tien.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "phi_hanh_ho_lo": {
+      "p": "items/icon_phi_hanh_ho_lo.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "lam_linh_quan": {
+      "p": "items/icon_lam_linh_quan.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hoa_phuong_duc": {
+      "p": "items/icon_hoa_phuong_duc.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hu_anh_phi_hanh": {
+      "p": "items/icon_hu_anh_phi_hanh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "van_xich_nhat_tuyen": {
+      "p": "items/icon_van_xich_nhat_tuyen.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "duoc_y_boi": {
+      "p": "ui/item-icons/duoc_y_boi.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "quy_dien": {
+      "p": "items/icon_quy_dien.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hac_phieu": {
+      "p": "items/icon_hac_phieu.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "chien_huan": {
+      "p": "items/icon_chien_huan.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "ngu_lan": {
+      "p": "items/icon_ngu_lan.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "vc_moi_ngoc_ha": {
+      "p": "items/icon_seed_ngoc.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "vc_moi_linh_nhi": {
+      "p": "items/icon_fungus_tu_van.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "vc_moi_van_khau": {
+      "p": "items/icon_vc_moi_van_khau.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "vc_moi_huyet_tinh": {
+      "p": "items/icon_vc_moi_huyet_tinh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "vc_moi_long_huong": {
+      "p": "items/icon_vc_moi_long_huong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "vc_vay_con_bang": {
+      "p": "items/icon_vc_vay_con_bang.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "vc_rau_con_bang": {
+      "p": "items/icon_vc_rau_con_bang.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "vc_can_ngoc": {
+      "p": "items/icon_bi_tich_ngoc_luu_chan_am.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "vc_can_long_cot": {
+      "p": "items/icon_bang_linh_kiem.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "vc_can_bich_hai": {
+      "p": "items/icon_bang_linh_kiem.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "vc_can_con_tu": {
+      "p": "items/icon_bi_tich_tieu_canh_kiem_tran.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "vc_can_bang_vu": {
+      "p": "items/icon_bang_linh_kiem.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "vc_ngu_quyet_thu_tuyen": {
+      "p": "items/icon_bang_linh_kiem.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "vc_ngu_quyet_hai_trieu": {
+      "p": "items/icon_bang_linh_kiem.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "vc_ngu_quyet_loi_dan": {
+      "p": "items/icon_bi_tich_dan_linh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "vc_ngu_quyet_pha_lang": {
+      "p": "items/icon_bang_linh_kiem.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "vc_ngu_quyet_kinh_ba": {
+      "p": "items/icon_bang_linh_kiem.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "vc_ngu_quyet_kim_tu": {
+      "p": "items/icon_bang_linh_kiem.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "vc_ngu_quyet_cuu_van": {
+      "p": "items/icon_bang_linh_kiem.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "vc_hop_ngu_quyet": {
+      "p": "items/icon_bach_nguyet_hong_lien.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "vc_hop_ngu_quyet_thuong": {
+      "p": "items/icon_bach_nguyet_hong_lien.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "vc_binh_ruou": {
+      "p": "items/icon_bach_nguyet_hong_lien.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "htd_ngoc_phu": {
+      "p": "items/icon_htd_ngoc_phu.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "huyet_ngoc_chi": {
+      "p": "items/icon_huyet_ngoc_chi.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "ngung_nguyen_dan": {
+      "p": "items/icon_pill_crimson.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "toai_khong_linh_chi": {
+      "p": "items/icon_toai_khong_linh_chi.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "van_hoang_huyet_lan": {
+      "p": "items/icon_van_hoang_huyet_lan.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "dinh_co_dan_phuong": {
+      "p": "items/icon_dan_phuong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "dinh_co_dan": {
+      "p": "items/icon_pill_jade.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "van_nien_linh_chi": {
+      "p": "items/icon_van_nien_linh_chi.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hang_tran_dan_phuong": {
+      "p": "items/icon_dan_phuong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tuyet_linh_thuy": {
+      "p": "items/icon_tuyet_linh_thuy.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "huyet_ngung_ngu_hanh": {
+      "p": "items/icon_huyet_ngung_ngu_hanh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "huyet_ngung_kim": {
+      "p": "items/icon_huyet_ngung_kim.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "huyet_ngung_moc": {
+      "p": "items/icon_huyet_ngung_moc.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "huyet_ngung_thuy": {
+      "p": "items/icon_huyet_ngung_thuy.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "huyet_ngung_hoa": {
+      "p": "items/icon_huyet_ngung_hoa.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "huyet_ngung_tho": {
+      "p": "items/icon_huyet_ngung_tho.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hang_tran_dan": {
+      "p": "items/icon_hang_tran_dan.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "so_sach_quy_nha": {
+      "p": "items/icon_so_sach_den.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "manh_giay_am_hieu_1": {
+      "p": "items/icon_manh_giay.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "manh_giay_am_hieu_2": {
+      "p": "items/icon_manh_giay_am_hieu_2.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "manh_giay_am_hieu_3": {
+      "p": "items/icon_manh_giay_am_hieu_3.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_man_tuong_phap_than": {
+      "p": "ui/skill-icons/trung-cap/man_tuong_phap_than.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_bang_son_quyen": {
+      "p": "ui/skill-icons/thuong-pham/bang_son_quyen.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_thien_quan_truy": {
+      "p": "ui/skill-icons/trung-cap/thien_quan_truy.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_ham_thien_thu": {
+      "p": "ui/skill-icons/thuong-pham/ham_thien_thu.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_toai_nhac_chuy": {
+      "p": "ui/skill-icons/trung-cap/toai_nhac_chuy.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_lien_hoan_bach_quyen": {
+      "p": "ui/skill-icons/trung-cap/lien_hoan_bach_quyen.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_toan_phong_thoi": {
+      "p": "ui/skill-icons/trung-cap/toan_phong_thoi.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_cu_thach_thien_giang": {
+      "p": "ui/skill-icons/thuong-pham/cu_thach_thien_giang.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_xich_nhat_quyen_an": {
+      "p": "ui/skill-icons/thuong-pham/xich_nhat_quyen_an.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_khai_bi_chuong": {
+      "p": "ui/skill-icons/thuong-pham/khai_bi_chuong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_kinh_hoa_thuy_nguyet": {
+      "p": "ui/skill-icons/trung-cap/kinh_hoa_thuy_nguyet.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_hong_tu_doat_menh": {
+      "p": "ui/skill-icons/thuong-pham/hong_tu_doat_menh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_mong_diep_me_tran": {
+      "p": "ui/skill-icons/thuong-pham/mong_diep_me_tran.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_thien_ma_lien_vu": {
+      "p": "ui/skill-icons/thuong-pham/thien_ma_lien_vu.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_huyet_lien_ky": {
+      "p": "ui/skill-icons/trung-cap/huyet_lien_ky.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_to_hong_phuoc": {
+      "p": "ui/skill-icons/trung-cap/to_hong_phuoc.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_nhiep_hon_linh": {
+      "p": "ui/skill-icons/trung-cap/nhiep_hon_linh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_mi_huong_dan": {
+      "p": "ui/skill-icons/trung-cap/mi_huong_dan.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_ho_diep_phe_tam": {
+      "p": "ui/skill-icons/thuong-pham/ho_diep_phe_tam.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_diep_anh_bo": {
+      "p": "ui/skill-icons/thuong-pham/diep_anh_bo.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_xich_ma_hoa_than_huyet": {
+      "p": "ui/skill-icons/trung-cap/xich_ma_hoa_than_huyet.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_huyet_nguyet_am_thuc_huyet": {
+      "p": "ui/skill-icons/thuong-pham/huyet_nguyet_am_thuc_huyet.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_am_huyet_ma_chuong_huyet": {
+      "p": "ui/skill-icons/thuong-pham/am_huyet_ma_chuong_huyet.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_huyet_nguyet_luan_liem_huyet": {
+      "p": "ui/skill-icons/thuong-pham/huyet_nguyet_luan_liem_huyet.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_thanh_tam_chu": {
+      "p": "ui/skill-icons/trung-cap/thanh_tam_chu.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_bach_bat_niem_chau": {
+      "p": "ui/skill-icons/thuong-pham/bach_bat_niem_chau.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_hang_ma_tich_truong": {
+      "p": "ui/skill-icons/thuong-pham/hang_ma_tich_truong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_phap_luan_toan_chuong": {
+      "p": "ui/skill-icons/thuong-pham/phap_luan_toan_chuong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_pham_am_su_hong": {
+      "p": "ui/skill-icons/trung-cap/pham_am_su_hong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_nhat_chi_thien": {
+      "p": "ui/skill-icons/trung-cap/nhat_chi_thien.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_phan_am_tran": {
+      "p": "ui/skill-icons/trung-cap/phan_am_tran.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_thien_hoa_loan_truy": {
+      "p": "ui/skill-icons/trung-cap/thien_hoa_loan_truy.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_dai_nhat_kim_cuong": {
+      "p": "ui/skill-icons/thuong-pham/dai_nhat_kim_cuong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_tran_ma_phan_chung": {
+      "p": "ui/skill-icons/thuong-pham/tran_ma_phan_chung.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bi_tich_van_phat_trieu_tong": {
+      "p": "ui/skill-icons/thuong-pham/van_phat_trieu_tong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "danh_hieu_thuong_nhan": {
+      "p": "items/icon_danh_hieu_thuong_nhan.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "danh_hieu_chan_nhan": {
+      "p": "items/icon_danh_hieu_chan_nhan.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "danh_hieu_cu_si": {
+      "p": "items/icon_danh_hieu_cu_si.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "danh_hieu_lao_ma": {
+      "p": "items/icon_danh_hieu_lao_ma.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "danh_hieu_lao_quai": {
+      "p": "items/icon_danh_hieu_lao_quai.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "danh_hieu_tien_tu": {
+      "p": "items/icon_danh_hieu_tien_tu.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "danh_hieu_lao_to": {
+      "p": "items/icon_danh_hieu_lao_to.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "danh_hieu_than_su": {
+      "p": "items/icon_danh_hieu_than_su.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "danh_hieu_tinh_chu": {
+      "p": "items/icon_danh_hieu_tinh_chu.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "danh_hieu_ton_gia": {
+      "p": "items/icon_danh_hieu_ton_gia.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "danh_hieu_van_can_dieu_khach": {
+      "p": "items/icon_bi_tich_dan_linh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "danh_hieu_ngu_tien": {
+      "p": "items/icon_bach_nguyet_hong_lien.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "danh_hieu_con_bang_khach": {
+      "p": "items/icon_bi_tich_dan_linh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "danh_hieu_tan_nien_khach": {
+      "p": "items/icon_bi_tich_dan_linh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "danh_hieu_hoang_kim_tieu_khach": {
+      "p": "items/icon_bi_tich_dan_linh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "danh_hieu_kiep_tieu_dai_dao": {
+      "p": "items/icon_bi_tich_dan_linh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "danh_hieu_tru_ma_ve_dao": {
+      "p": "items/icon_bi_tich_dan_linh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "danh_hieu_van_hon_ma_quan": {
+      "p": "items/icon_bi_tich_dan_linh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "truc_co_thao": {
+      "p": "items/icon_truc_co_thao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "dia_linh_qua": {
+      "p": "items/icon_dia_linh_qua.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "co_bich_moc": {
+      "p": "items/icon_co_bich_moc.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tran_than_thach": {
+      "p": "items/icon_bang_linh_kiem.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bao_menh_phu": {
+      "p": "ui/talisman-icons/han_bang.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "manh_yeu_dan_cap_3": {
+      "p": "items/icon_manh_yeu_dan_cap_3.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "manh_yeu_dan_cap_4": {
+      "p": "items/icon_manh_yeu_dan_cap_4.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "manh_yeu_dan_cap_5": {
+      "p": "items/icon_manh_yeu_dan_cap_5.png",
+      "fw": 0,
+      "fh": 0
+    }
+  },
+  "enemies": {
+    "sau_truc": {
+      "p": "sprites/mob/bach_ho_tuyet_boss_v2.png",
+      "fw": 80,
+      "fh": 64
+    },
+    "son_chuot": {
+      "p": "sprites/mob/bach_ho_tuyet_boss_v2.png",
+      "fw": 84,
+      "fh": 46
+    },
+    "bach_ho_tuyet": {
+      "p": "sprites/mob/bach_ho_tuyet_boss_v2.png",
+      "fw": 224,
+      "fh": 160
+    },
+    "xich_nhan_nguu": {
+      "p": "sprites/mob/xich_nhan_nguu.png",
+      "fw": 192,
+      "fh": 140
+    },
+    "xich_ma": {
+      "p": "sprites/mob/xich_ma.png",
+      "fw": 144,
+      "fh": 140
+    },
+    "ngan_mao_hong": {
+      "p": "sprites/mob/ngan_mao_hong.png",
+      "fw": 100,
+      "fh": 90
+    },
+    "yl_hac_tien": {
+      "p": "sprites/mob/yl_tinh_son_ho.png",
+      "fw": 152,
+      "fh": 194
+    },
+    "yl_tinh_son_ho": {
+      "p": "sprites/mob/yl_tinh_son_ho.png",
+      "fw": 98,
+      "fh": 57
+    },
+    "ll_huyet_nguyet_ung": {
+      "p": "sprites/mob/ll_huyet_nguyet_ung.png",
+      "fw": 220,
+      "fh": 188
+    },
+    "duoc_linh_thu": {
+      "p": "sprites/mob/duoc_linh_thu.png",
+      "fw": 78,
+      "fh": 72
+    },
+    "doc_dang_yeu": {
+      "p": "sprites/mob/doc_dang_yeu.png",
+      "fw": 88,
+      "fh": 86
+    },
+    "yeu_quai_ha_pham": {
+      "p": "sprites/mob/yeu_quai_ha_pham.png",
+      "fw": 84,
+      "fh": 60
+    },
+    "thach_yeu": {
+      "p": "objects/foothill_rock_gold.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thach_ma": {
+      "p": "objects/foothill_rock_gold.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "xuyen_son_giap": {
+      "p": "sprites/mob/xuyen_son_giap_bd.png",
+      "fw": 168,
+      "fh": 120
+    },
+    "lu_long_tich": {
+      "p": "sprites/mob/lu_long_tich.png",
+      "fw": 150,
+      "fh": 88
+    },
+    "thach_quy": {
+      "p": "sprites/mob/thach_quy_bd.png",
+      "fw": 220,
+      "fh": 200
+    },
+    "nhen_ngoc_con": {
+      "p": "sprites/mob/nhen_ngoc_con.png",
+      "fw": 132,
+      "fh": 100
+    },
+    "nhen_bach_ngoc": {
+      "p": "sprites/mob/nhen_bach_ngoc.png",
+      "fw": 288,
+      "fh": 224
+    },
+    "linh_ho_tran_son": {
+      "p": "sprites/mob/linh_ho_tran_son.png",
+      "fw": 512,
+      "fh": 601
+    },
+    "thach_giap_yeu": {
+      "p": "sprites/mob/thach_giap_yeu.png",
+      "fw": 120,
+      "fh": 92
+    },
+    "xich_tinh_mang": {
+      "p": "sprites/mob/xich_tinh_mang.png",
+      "fw": 120,
+      "fh": 92
+    },
+    "xich_mang_vuong": {
+      "p": "sprites/mob/xich_mang_vuong.png",
+      "fw": 264,
+      "fh": 240
+    },
+    "thach_mach_vuong": {
+      "p": "sprites/mob/thach_mach_vuong.png",
+      "fw": 216,
+      "fh": 182
+    },
+    "u_minh_cu_mang": {
+      "p": "sprites/mob/u_minh_cu_mang.png",
+      "fw": 280,
+      "fh": 272
+    },
+    "giao_long": {
+      "p": "sprites/mob/hsg_xa_thi.png",
+      "fw": 136,
+      "fh": 129
+    },
+    "than_thu_xich_long": {
+      "p": "sprites/mob/than_thu_xich_long.png",
+      "fw": 136,
+      "fh": 68
+    },
+    "song_duc_ma_bao": {
+      "p": "sprites/mob/song_duc_ma_bao.png",
+      "fw": 109,
+      "fh": 65
+    },
+    "hac_a_cau": {
+      "p": "sprites/mob/hac_a_cau.png",
+      "fw": 160,
+      "fh": 160
+    },
+    "tieu_phu": {
+      "p": "sprites/costumes/bach-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "nong_phu": {
+      "p": "sprites/costumes/bach-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "duoc_nong": {
+      "p": "sprites/mob/bach_ho_tuyet_boss_v2.png",
+      "fw": 128,
+      "fh": 128
+    },
+    "thu_sinh": {
+      "p": "sprites/costumes/bach-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "phu_khuan_vac": {
+      "p": "sprites/costumes/bach-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "thuong_nhan": {
+      "p": "sprites/costumes/hac-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "tieu_su": {
+      "p": "sprites/costumes/hac-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "son_tac": {
+      "p": "sprites/costumes/bach-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "kiep_tac": {
+      "p": "sprites/costumes/hac-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "hac_phong_ta_tu": {
+      "p": "sprites/costumes/hac-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "phuc_kich_ta_tu": {
+      "p": "sprites/costumes/bach-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "chap_phap_tuan_ve": {
+      "p": "sprites/costumes/thanh-lam-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "hac_y_ta_tu_1": {
+      "p": "sprites/mob/bach_ho_tuyet_boss_v2.png",
+      "fw": 128,
+      "fh": 128
+    },
+    "hac_y_ta_tu_2": {
+      "p": "sprites/mob/bach_ho_tuyet_boss_v2.png",
+      "fw": 128,
+      "fh": 128
+    },
+    "hac_y_ta_tu_3": {
+      "p": "sprites/mob/bach_ho_tuyet_boss_v2.png",
+      "fw": 128,
+      "fh": 128
+    },
+    "lam_lang_ta_tu": {
+      "p": "sprites/costumes/bach-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "lam_lang_ta_ve": {
+      "p": "sprites/costumes/bach-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "ta_mach_tru": {
+      "p": "objects/cave_pillar.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bong_tan_ta_hon": {
+      "p": "sprites/mob/bach_ho_tuyet_boss_v2.png",
+      "fw": 128,
+      "fh": 128
+    },
+    "ll_quy_phien": {
+      "p": "sprites/mob/bach_ho_tuyet_boss_v2.png",
+      "fw": 128,
+      "fh": 128
+    },
+    "ll_khoi_loi_moc": {
+      "p": "sprites/mob/bach_ho_tuyet_boss_v2.png",
+      "fw": 128,
+      "fh": 128
+    },
+    "ll_khoi_loi_thiet": {
+      "p": "sprites/mob/bach_ho_tuyet_boss_v2.png",
+      "fw": 128,
+      "fh": 128
+    },
+    "ll_khoi_loi_cot": {
+      "p": "sprites/mob/bach_ho_tuyet_boss_v2.png",
+      "fw": 128,
+      "fh": 128
+    },
+    "hoang_cuu_bao": {
+      "p": "sprites/costumes/bach-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "yl_xa_no": {
+      "p": "sprites/mob/hsg_xa_thi.png",
+      "fw": 136,
+      "fh": 129
+    },
+    "yl_xa_cham": {
+      "p": "sprites/mob/hsg_xa_thi.png",
+      "fw": 136,
+      "fh": 129
+    },
+    "yl_hau_con": {
+      "p": "sprites/mob/bach_ho_tuyet_boss_v2.png",
+      "fw": 128,
+      "fh": 128
+    },
+    "yl_hau_kiem": {
+      "p": "sprites/mob/bach_ho_tuyet_boss_v2.png",
+      "fw": 128,
+      "fh": 128
+    },
+    "yl_nhim_thuong": {
+      "p": "sprites/mob/bach_ho_tuyet_boss_v2.png",
+      "fw": 128,
+      "fh": 128
+    },
+    "yl_nhim_dao": {
+      "p": "sprites/mob/bach_ho_tuyet_boss_v2.png",
+      "fw": 128,
+      "fh": 128
+    },
+    "yl_tuan_ve": {
+      "p": "sprites/costumes/bach-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "yl_tran_son_bia": {
+      "p": "sprites/costumes/toc-truong-hoa-vu-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "yl_ho_ve": {
+      "p": "sprites/mob/hsg_xa_thi.png",
+      "fw": 136,
+      "fh": 129
+    },
+    "yl_toc_truong": {
+      "p": "sprites/costumes/toc-truong-hoa-vu-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "yl_thi_khoi_thanh": {
+      "p": "sprites/mob/bach_ho_tuyet_boss_v2.png",
+      "fw": 128,
+      "fh": 128
+    },
+    "yl_thi_khoi_dong": {
+      "p": "sprites/mob/bach_ho_tuyet_boss_v2.png",
+      "fw": 128,
+      "fh": 128
+    },
+    "yl_thi_khoi_bach": {
+      "p": "sprites/mob/bach_ho_tuyet_boss_v2.png",
+      "fw": 128,
+      "fh": 128
+    },
+    "hsg_giao_chu": {
+      "p": "sprites/costumes/hsg-linh-giap-vay-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "hsg_linh": {
+      "p": "sprites/costumes/hsg-linh-giap-vay-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "hsg_bang_thi": {
+      "p": "sprites/mob/hsg_bang_thi.png",
+      "fw": 296,
+      "fh": 279
+    },
+    "hsg_van_dien": {
+      "p": "sprites/mob/hsg_van_dien.png",
+      "fw": 136,
+      "fh": 129
+    },
+    "hsg_thiet_thu": {
+      "p": "sprites/mob/hsg_thiet_thu.png",
+      "fw": 252,
+      "fh": 279
+    },
+    "hsg_xa_thi": {
+      "p": "sprites/costumes/bach-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "htd_tieu_ve": {
+      "p": "sprites/costumes/bach-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "htd_thu_ve": {
+      "p": "sprites/costumes/bach-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "htd_ve_nhan": {
+      "p": "sprites/costumes/bach-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "htd_thach_ma": {
+      "p": "objects/foothill_rock_gold.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "htd_dinh": {
+      "p": "objects/cave_pillar.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "vn_hom": {
+      "p": "sprites/costumes/bach-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "htd_hu_anh": {
+      "p": "sprites/costumes/bach-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "htd_tru_bang": {
+      "p": "objects/cave_pillar.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "htd_tru_hoa": {
+      "p": "objects/cave_pillar.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tm_tru": {
+      "p": "objects/cave_pillar.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "pd_bia": {
+      "p": "sprites/mob/pd_lon_rung.png",
+      "fw": 110,
+      "fh": 117
+    },
+    "pd_luu_khau": {
+      "p": "sprites/mob/pd_lon_rung.png",
+      "fw": 110,
+      "fh": 78
+    },
+    "pd_doat_dia": {
+      "p": "sprites/mob/pd_lon_rung_hac.png",
+      "fw": 110,
+      "fh": 78
+    },
+    "pd_thu_linh": {
+      "p": "sprites/mob/pd_lon_rung_dau_dan.png",
+      "fw": 140,
+      "fh": 100
+    },
+    "vc_ha_giai": {
+      "p": "sprites/mob/vc_ha_giai.png",
+      "fw": 110,
+      "fh": 78
+    },
+    "vc_thuy_xa": {
+      "p": "sprites/mob/vc_thuy_xa.png",
+      "fw": 110,
+      "fh": 78
+    },
+    "vc_thuy_yeu": {
+      "p": "sprites/mob/vc_thuy_yeu.png",
+      "fw": 128,
+      "fh": 118
+    },
+    "tieu_xa_trang": {
+      "p": "sprites/mob/bach_ho_tuyet_boss_v2.png",
+      "fw": 128,
+      "fh": 128
+    },
+    "tieu_xa_luc": {
+      "p": "sprites/mob/bach_ho_tuyet_boss_v2.png",
+      "fw": 128,
+      "fh": 128
+    },
+    "tieu_xa_do": {
+      "p": "sprites/mob/bach_ho_tuyet_boss_v2.png",
+      "fw": 128,
+      "fh": 128
+    },
+    "tieu_xa_vang": {
+      "p": "sprites/mob/bach_ho_tuyet_boss_v2.png",
+      "fw": 128,
+      "fh": 128
+    },
+    "htd_loi_thu": {
+      "p": "sprites/mob/htd_loi_thu.png",
+      "fw": 228,
+      "fh": 240
+    },
+    "tl_linh_can": {
+      "p": "sprites/mob/bach_ho_tuyet_boss_v2.png",
+      "fw": 128,
+      "fh": 128
+    },
+    "tl_linh_xa": {
+      "p": "sprites/mob/bach_ho_tuyet_boss_v2.png",
+      "fw": 128,
+      "fh": 128
+    },
+    "tl_linh_phao": {
+      "p": "sprites/mob/bach_ho_tuyet_boss_v2.png",
+      "fw": 128,
+      "fh": 128
+    },
+    "tl_linh_sieu": {
+      "p": "sprites/mob/bach_ho_tuyet_boss_v2.png",
+      "fw": 128,
+      "fh": 128
+    },
+    "tl_tru": {
+      "p": "objects/cave_pillar.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tl_nha": {
+      "p": "sprites/mob/bach_ho_tuyet_boss_v2.png",
+      "fw": 128,
+      "fh": 128
+    },
+    "tl_rong": {
+      "p": "sprites/mob/hsg_xa_thi.png",
+      "fw": 136,
+      "fh": 129
+    },
+    "tl_baron": {
+      "p": "sprites/mob/hsg_xa_thi.png",
+      "fw": 136,
+      "fh": 129
+    },
+    "tl_lam_tuong": {
+      "p": "objects/foothill_rock_gold.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tl_xich_tuong": {
+      "p": "sprites/mob/bach_ho_tuyet_boss_v2.png",
+      "fw": 128,
+      "fh": 128
+    },
+    "tl_lam_nho": {
+      "p": "objects/foothill_rock_gold.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tl_xich_nho": {
+      "p": "sprites/mob/hsg_xa_thi.png",
+      "fw": 136,
+      "fh": 129
+    },
+    "tl_soi_lon": {
+      "p": "sprites/mob/bach_ho_tuyet_boss_v2.png",
+      "fw": 128,
+      "fh": 128
+    },
+    "tl_soi_nho": {
+      "p": "sprites/mob/bach_ho_tuyet_boss_v2.png",
+      "fw": 128,
+      "fh": 128
+    },
+    "tl_dieu_lon": {
+      "p": "sprites/mob/bach_ho_tuyet_boss_v2.png",
+      "fw": 128,
+      "fh": 128
+    },
+    "tl_dieu_nho": {
+      "p": "sprites/mob/bach_ho_tuyet_boss_v2.png",
+      "fw": 128,
+      "fh": 128
+    },
+    "tl_thach_lon": {
+      "p": "objects/foothill_rock_gold.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tl_thach_nho": {
+      "p": "objects/foothill_rock_gold.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tl_nhen": {
+      "p": "sprites/mob/bach_ho_tuyet_boss_v2.png",
+      "fw": 128,
+      "fh": 128
+    }
+  },
+  "skills": {
+    "hoa_cau": {
+      "p": "ui/skill-icons/so-cap/hoa_cau.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "phong_nhan": {
+      "p": "ui/skill-icons/so-cap/phong_nhan.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bang_thau": {
+      "p": "ui/skill-icons/so-cap/bang_thau.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "dia_thich": {
+      "p": "ui/skill-icons/so-cap/dia_thich.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "xich_chan": {
+      "p": "ui/skill-icons/so-cap/xich_chan.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "kim_mang": {
+      "p": "ui/skill-icons/so-cap/kim_mang.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thanh_dang": {
+      "p": "ui/skill-icons/so-cap/thanh_dang.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thuy_tien": {
+      "p": "ui/skill-icons/so-cap/thuy_tien.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "loi_xa": {
+      "p": "ui/skill-icons/so-cap/loi_xa.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "ngu_kiem_thuat": {
+      "p": "ui/skill-icons/so-cap/ngu_kiem_thuat.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "dinh_than": {
+      "p": "ui/skill-icons/so-cap/dinh_than.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "kim_chung_trao": {
+      "p": "ui/skill-icons/so-cap/kim_chung_trao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "su_tu_hong": {
+      "p": "ui/skill-icons/so-cap/su_tu_hong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "ngu_kiem_sat": {
+      "p": "ui/skill-icons/trung-cap/ngu_kiem_sat.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "huyet_kiem_tran": {
+      "p": "ui/skill-icons/trung-cap/huyet_kiem_tran.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "van_kiem_quy_tong": {
+      "p": "ui/skill-icons/thuong-pham/van_kiem_quy_tong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "cuu_huyet_kiem_tran": {
+      "p": "ui/skill-icons/trung-cap/cuu_huyet_kiem_tran.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "kim_thuong_giang_the": {
+      "p": "ui/skill-icons/trung-cap/kim_thuong_giang_the.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "loi_thuong_quan_dia": {
+      "p": "ui/skill-icons/thuong-pham/loi_thuong_quan_dia.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "ngu_loi_thuong_vu": {
+      "p": "ui/skill-icons/thuong-pham/ngu_loi_thuong_vu.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "ngu_hoa_thuong_vu": {
+      "p": "ui/skill-icons/thuong-pham/ngu_hoa_thuong_vu.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tieu_canh_kiem_tran": {
+      "p": "ui/skill-icons/thuong-pham/tieu_canh_kiem_tran.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "huyet_nguyet_luan_liem": {
+      "p": "ui/skill-icons/huyet-tu/huyet_nguyet_luan_liem.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "anh_dao_phong_tran": {
+      "p": "ui/skill-icons/thuong-pham/anh_dao_phong_tran.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "kim_long_phap_tuong": {
+      "p": "ui/skill-icons/thuong-pham/kim_long_phap_tuong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thanh_lam_kiem_tru": {
+      "p": "ui/skill-icons/trung-cap/thanh_lam_kiem_tru.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "anh_ky_phu": {
+      "p": "ui/skill-icons/trung-cap/anh_ky_phu.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bang_kiem_tran": {
+      "p": "ui/skill-icons/trung-cap/bang_kiem_tran.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bang_kiem_luan": {
+      "p": "ui/skill-icons/trung-cap/bang_kiem_luan.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tien_vu": {
+      "p": "ui/skill-icons/trung-cap/tien_vu.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tram_ma": {
+      "p": "ui/skill-icons/trung-cap/tram_ma.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "ma_bao_an": {
+      "p": "ui/skill-icons/thuong-pham/ma_bao_an.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "ma_hon_phe": {
+      "p": "ui/skill-icons/thuong-pham/ma_hon_phe.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "cuu_u_ma_trao": {
+      "p": "ui/skill-icons/thuong-pham/cuu_u_ma_trao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "phi_long_tai_thien": {
+      "p": "ui/skill-icons/nho-tu/phi_long_tai_thien.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hoanh_tao_mac_ngan": {
+      "p": "ui/skill-icons/nho-tu/hoanh_tao_mac_ngan.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "son_ha_nhap_hoa": {
+      "p": "ui/skill-icons/nho-tu/son_ha_nhap_hoa.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tu_van_cuong_phong": {
+      "p": "ui/skill-icons/trung-cap/tu_van_cuong_phong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tu_van_ma_vuc": {
+      "p": "ui/skill-icons/trung-cap/tu_van_ma_vuc.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "cuu_u_hac_trao": {
+      "p": "ui/skill-icons/trung-cap/cuu_u_hac_trao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hac_vu_xuyen_tam": {
+      "p": "ui/skill-icons/trung-cap/hac_vu_xuyen_tam.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thanh_long_ngam": {
+      "p": "ui/skill-icons/nho-tu/thanh_long_ngam.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "cuu_thien_lien_am": {
+      "p": "ui/skill-icons/nho-tu/cuu_thien_lien_am.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bich_nguc_giang_dao": {
+      "p": "ui/skill-icons/thuong-pham/bich_nguc_giang_dao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bich_viem_doan_son": {
+      "p": "ui/skill-icons/thuong-pham/bich_viem_doan_son.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "ngoc_luu_chan_am": {
+      "p": "ui/skill-icons/trung-cap/ngoc_luu_chan_am.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "huyet_mau_xuyen_tam": {
+      "p": "ui/skill-icons/trung-cap/huyet_mau_xuyen_tam.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "huyet_hai_phien_thien": {
+      "p": "ui/skill-icons/thuong-pham/huyet_hai_phien_thien.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "huyet_chu_phe_mach": {
+      "p": "ui/skill-icons/thuong-pham/huyet_chu_phe_mach.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "huyet_te_ma_dong": {
+      "p": "ui/skill-icons/thuong-pham/huyet_te_ma_dong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "huyet_co_phe_tam": {
+      "p": "ui/skill-icons/trung-cap/huyet_co_phe_tam.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "huyet_anh_tam_cham": {
+      "p": "ui/skill-icons/trung-cap/huyet_anh_tam_cham.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "huyet_ti_trien_than": {
+      "p": "ui/skill-icons/trung-cap/huyet_ti_trien_than.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "nguyet_quang": {
+      "p": "ui/skill-icons/nho-tu/nguyet_quang.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "huyet_nguyet_am_thuc": {
+      "p": "ui/skill-icons/huyet-tu/huyet_nguyet_am_thuc.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "kim_quang_cu_kiem": {
+      "p": "ui/skill-icons/thuong-pham/kim_quang_cu_kiem.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "ngu_sac_than_chuong": {
+      "p": "ui/skill-icons/nho-tu/ngu_sac_than_chuong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "am_huyet_ma_chuong": {
+      "p": "ui/skill-icons/huyet-tu/am_huyet_ma_chuong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thanh_an_ho_the": {
+      "p": "ui/skill-icons/thuong-pham/thanh_an_ho_the.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thien_thu_giang_the": {
+      "p": "ui/skill-icons/thuong-pham/thien_thu_giang_the.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "truc_gian_tam_tinh": {
+      "p": "ui/skill-icons/thuong-pham/truc_gian_tam_tinh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "chu_phe_dinh_toi": {
+      "p": "ui/skill-icons/thuong-pham/chu_phe_dinh_toi.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hao_nhien_thuan": {
+      "p": "ui/skill-icons/thuong-pham/hao_nhien_thuan.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thien_dia_vi_ky": {
+      "p": "ui/skill-icons/thuong-pham/thien_dia_vi_ky.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hoa_dia_vi_lao": {
+      "p": "ui/skill-icons/trung-cap/hoa_dia_vi_lao.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "mac_truc_binh_phong": {
+      "p": "ui/skill-icons/trung-cap/mac_truc_binh_phong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thanh_long_ngam_nho": {
+      "p": "ui/skill-icons/trung-cap/thanh_long_ngam_nho.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "son_ha_nhap_hoa_nho": {
+      "p": "ui/skill-icons/trung-cap/son_ha_nhap_hoa_nho.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "giang_son_nhu_hoa": {
+      "p": "ui/skill-icons/thuong-pham/giang_son_nhu_hoa.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "huyet_buc_chuong": {
+      "p": "ui/skill-icons/trung-cap/huyet_buc_chuong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "huyet_liem_tram": {
+      "p": "ui/skill-icons/trung-cap/huyet_liem_tram.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tu_anh_phuoc_tien": {
+      "p": "ui/skill-icons/trung-cap/tu_anh_phuoc_tien.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "xich_ma_hoa_than": {
+      "p": "ui/skill-icons/huyet-tu/xich_ma_hoa_than.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "kim_cuong_hoa_than": {
+      "p": "ui/skill-icons/trung-cap/kim_cuong_hoa_than.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "man_tuong_phap_than": {
+      "p": "ui/skill-icons/trung-cap/man_tuong_phap_than.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bang_son_quyen": {
+      "p": "ui/skill-icons/thuong-pham/bang_son_quyen.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thien_quan_truy": {
+      "p": "ui/skill-icons/trung-cap/thien_quan_truy.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "ham_thien_thu": {
+      "p": "ui/skill-icons/thuong-pham/ham_thien_thu.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "toai_nhac_chuy": {
+      "p": "ui/skill-icons/trung-cap/toai_nhac_chuy.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "lien_hoan_bach_quyen": {
+      "p": "ui/skill-icons/trung-cap/lien_hoan_bach_quyen.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "toan_phong_thoi": {
+      "p": "ui/skill-icons/trung-cap/toan_phong_thoi.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "cu_thach_thien_giang": {
+      "p": "ui/skill-icons/thuong-pham/cu_thach_thien_giang.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "xich_nhat_quyen_an": {
+      "p": "ui/skill-icons/thuong-pham/xich_nhat_quyen_an.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "khai_bi_chuong": {
+      "p": "ui/skill-icons/thuong-pham/khai_bi_chuong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "kinh_hoa_thuy_nguyet": {
+      "p": "ui/skill-icons/trung-cap/kinh_hoa_thuy_nguyet.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hong_tu_doat_menh": {
+      "p": "ui/skill-icons/thuong-pham/hong_tu_doat_menh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "mong_diep_me_tran": {
+      "p": "ui/skill-icons/thuong-pham/mong_diep_me_tran.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thien_ma_lien_vu": {
+      "p": "ui/skill-icons/thuong-pham/thien_ma_lien_vu.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "huyet_lien_ky": {
+      "p": "ui/skill-icons/trung-cap/huyet_lien_ky.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "to_hong_phuoc": {
+      "p": "ui/skill-icons/trung-cap/to_hong_phuoc.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "nhiep_hon_linh": {
+      "p": "ui/skill-icons/trung-cap/nhiep_hon_linh.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "mi_huong_dan": {
+      "p": "ui/skill-icons/trung-cap/mi_huong_dan.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "ho_diep_phe_tam": {
+      "p": "ui/skill-icons/thuong-pham/ho_diep_phe_tam.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "diep_anh_bo": {
+      "p": "ui/skill-icons/thuong-pham/diep_anh_bo.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "xich_ma_hoa_than_huyet": {
+      "p": "ui/skill-icons/trung-cap/xich_ma_hoa_than_huyet.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "huyet_nguyet_am_thuc_huyet": {
+      "p": "ui/skill-icons/thuong-pham/huyet_nguyet_am_thuc_huyet.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "am_huyet_ma_chuong_huyet": {
+      "p": "ui/skill-icons/thuong-pham/am_huyet_ma_chuong_huyet.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "huyet_nguyet_luan_liem_huyet": {
+      "p": "ui/skill-icons/thuong-pham/huyet_nguyet_luan_liem_huyet.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "kim_thien_doc_than": {
+      "p": "ui/skill-icons/trung-cap/kim_thien_doc_than.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thanh_xa_tho_tin": {
+      "p": "ui/skill-icons/thuong-pham/thanh_xa_tho_tin.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "van_doc_chuong_vu": {
+      "p": "ui/skill-icons/trung-cap/van_doc_chuong_vu.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thuc_kim_trung_trieu": {
+      "p": "ui/skill-icons/trung-cap/thuc_kim_trung_trieu.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "doan_truong_doc_trach": {
+      "p": "ui/skill-icons/thuong-pham/doan_truong_doc_trach.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "van_xa_quat_dia": {
+      "p": "ui/skill-icons/thuong-pham/van_xa_quat_dia.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hu_kim_chuong": {
+      "p": "ui/skill-icons/trung-cap/hu_kim_chuong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bich_lan_phi_cham": {
+      "p": "ui/skill-icons/trung-cap/bich_lan_phi_cham.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "loan_kinh_co": {
+      "p": "ui/skill-icons/thuong-pham/loan_kinh_co.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "ngu_doc_trieu_tong": {
+      "p": "ui/skill-icons/thuong-pham/ngu_doc_trieu_tong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "cuu_doc_on_dich": {
+      "p": "ui/skill-icons/thuong-pham/cuu_doc_on_dich.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thanh_tam_chu": {
+      "p": "ui/skill-icons/trung-cap/thanh_tam_chu.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bach_bat_niem_chau": {
+      "p": "ui/skill-icons/thuong-pham/bach_bat_niem_chau.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "hang_ma_tich_truong": {
+      "p": "ui/skill-icons/thuong-pham/hang_ma_tich_truong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "phap_luan_toan_chuong": {
+      "p": "ui/skill-icons/thuong-pham/phap_luan_toan_chuong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "pham_am_su_hong": {
+      "p": "ui/skill-icons/trung-cap/pham_am_su_hong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "nhat_chi_thien": {
+      "p": "ui/skill-icons/trung-cap/nhat_chi_thien.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "phan_am_tran": {
+      "p": "ui/skill-icons/trung-cap/phan_am_tran.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "thien_hoa_loan_truy": {
+      "p": "ui/skill-icons/trung-cap/thien_hoa_loan_truy.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "dai_nhat_kim_cuong": {
+      "p": "ui/skill-icons/thuong-pham/dai_nhat_kim_cuong.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "tran_ma_phan_chung": {
+      "p": "ui/skill-icons/thuong-pham/tran_ma_phan_chung.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "van_phat_trieu_tong": {
+      "p": "ui/skill-icons/thuong-pham/van_phat_trieu_tong.png",
+      "fw": 0,
+      "fh": 0
+    }
+  },
+  "costumes": {
+    "bach_hoa_y": {
+      "p": "sprites/costumes/bach-hoa-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "bach_huyen_dao_bao": {
+      "p": "sprites/costumes/bach-huyen-dao-bao-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "bach_kim_chien_bao": {
+      "p": "sprites/costumes/bach-kim-chien-bao-128/down-00.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "bach_kim_khong_vong": {
+      "p": "sprites/costumes/bach-kim-khong-vong-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "bach_uong_bang_y": {
+      "p": "sprites/costumes/bach-uong-bang-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "bach_y": {
+      "p": "sprites/costumes/bach-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "bich_mi_linh_ton": {
+      "p": "sprites/costumes/bich-mi-linh-ton-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "chu_sa_y": {
+      "p": "sprites/costumes/chu-sa-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "dao_si_ao_xanh": {
+      "p": "sprites/costumes/dao-si-ao-xanh-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "dao_truong_toc_bac": {
+      "p": "sprites/costumes/dao-truong-toc-bac-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "doc_tu_nam": {
+      "p": "sprites/costumes/doc-tu-nam-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "doc_tu_nu": {
+      "p": "sprites/costumes/doc-tu-nu-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "hac_tu_kiem_tran": {
+      "p": "sprites/costumes/hac-tu-kiem-tran-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "hac_y": {
+      "p": "sprites/costumes/hac-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "hac_y_mach_bac": {
+      "p": "sprites/costumes/hac-y-mach-bac-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "hao_nhien_nho_bao": {
+      "p": "sprites/costumes/hao-nhien-nho-bao-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "ho_ly_trang_hong": {
+      "p": "sprites/costumes/ho-ly-trang-hong-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "hoa_lap_y": {
+      "p": "sprites/costumes/hoa-lap-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "hsg_linh_giap_vay": {
+      "p": "sprites/costumes/hsg-linh-giap-vay-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "huyet_ngoc_tu_y": {
+      "p": "sprites/costumes/huyet-ngoc-tu-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "huyet_tu_dao_bao": {
+      "p": "sprites/costumes/huyet-tu-dao-bao-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "huyet_tu_nu_huyet_nguyet": {
+      "p": "sprites/costumes/huyet-tu-nu-huyet-nguyet-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "kiem_tran_toc_bac": {
+      "p": "sprites/costumes/kiem-tran-toc-bac-128/down-00.png",
+      "fw": 0,
+      "fh": 0
+    },
+    "kiem_tu_nam_thanh_tieu": {
+      "p": "sprites/costumes/kiem-tu-nam-thanh-tieu-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "kiem_tu_nu_nguyet_lam": {
+      "p": "sprites/costumes/kiem-tu-nu-nguyet-lam-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "kim_cang_the_bao": {
+      "p": "sprites/costumes/kim-cang-the-bao-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "kim_truc_y": {
+      "p": "sprites/costumes/kim-truc-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "kim_van_dao_bao": {
+      "p": "sprites/costumes/kim-van-dao-bao-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "lung_ho_y": {
+      "p": "sprites/costumes/lung-ho-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "ly_hoa_y": {
+      "p": "sprites/costumes/ly-hoa-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "mai_ngung_y": {
+      "p": "sprites/costumes/mai-ngung-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "man_ho_tu_y": {
+      "p": "sprites/costumes/man-ho-tu-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "mi_tu_diep_vu": {
+      "p": "sprites/costumes/mi-tu-diep-vu-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "mi_tu_nam_huyen_diep": {
+      "p": "sprites/costumes/mi-tu-nam-huyen-diep-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "minh_chung_y": {
+      "p": "sprites/costumes/minh-chung-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "nam_do_den": {
+      "p": "sprites/costumes/nam-do-den-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "nam_luyen_khi_bach_y": {
+      "p": "sprites/costumes/nam-luyen-khi-bach-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "nam_luyen_khi_hoang_lam": {
+      "p": "sprites/costumes/nam-luyen-khi-hoang-lam-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "nam_luyen_khi_huyet_anh": {
+      "p": "sprites/costumes/nam-luyen-khi-huyet-anh-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "nam_luyen_khi_thach_phong": {
+      "p": "sprites/costumes/nam-luyen-khi-thach-phong-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "nam_luyen_khi_thanh_lam": {
+      "p": "sprites/costumes/nam-luyen-khi-thanh-lam-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "nam_luyen_khi_thanh_van": {
+      "p": "sprites/costumes/nam-luyen-khi-thanh-van-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "nam_luyen_khi_tram_sa": {
+      "p": "sprites/costumes/nam-luyen-khi-tram-sa-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "nam_luyen_khi_tu_quang": {
+      "p": "sprites/costumes/nam-luyen-khi-tu-quang-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "nam_tan_tu_truc_co_mac_van": {
+      "p": "sprites/costumes/nam-tan-tu-truc-co-mac-van-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "ngan_ho_y": {
+      "p": "sprites/costumes/ngan-ho-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "nguyen_dao_y": {
+      "p": "sprites/costumes/nguyen-dao-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "nho_tu_nu_thanh_truc": {
+      "p": "sprites/costumes/nho-tu-nu-thanh-truc-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "nu_ao_quay_den": {
+      "p": "sprites/costumes/nu-ao-quay-den-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "nu_bach_tu": {
+      "p": "sprites/costumes/nu-bach-tu-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "nu_luyen_khi_hac_y": {
+      "p": "sprites/costumes/nu-luyen-khi-hac-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "nu_luyen_khi_thanh_y": {
+      "p": "sprites/costumes/nu-luyen-khi-thanh-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "nu_luyen_khi_y_nu": {
+      "p": "sprites/costumes/nu-luyen-khi-y-nu-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "nu_luyen_khi_y_nu_kem_reu": {
+      "p": "sprites/costumes/nu-luyen-khi-y-nu-kem-reu-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "nu_luyen_khi_y_nu_vang_cam": {
+      "p": "sprites/costumes/nu-luyen-khi-y-nu-vang-cam-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "nu_luyen_khi_y_nu_xanh_ngoc": {
+      "p": "sprites/costumes/nu-luyen-khi-y-nu-xanh-ngoc-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "nu_sung_hoa_do": {
+      "p": "sprites/costumes/nu-sung-hoa-do-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "nu_thanh_ngoc": {
+      "p": "sprites/costumes/nu-thanh-ngoc-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "nu_tim_den": {
+      "p": "sprites/costumes/nu-tim-den-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "phai_linh_y": {
+      "p": "sprites/costumes/phai-linh-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "quan_dui_den": {
+      "p": "sprites/costumes/quan-dui-den-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "quan_vu_y": {
+      "p": "sprites/costumes/quan-vu-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "quy_tu_nam_u_minh": {
+      "p": "sprites/costumes/quy-tu-nam-u-minh-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "quy_tu_nu_u_hon": {
+      "p": "sprites/costumes/quy-tu-nu-u-hon-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "rau_trang_lao_to": {
+      "p": "sprites/costumes/rau-trang-lao-to-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "tan_mo_y": {
+      "p": "sprites/costumes/tan-mo-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "tan_moc_y": {
+      "p": "sprites/costumes/tan-moc-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "than_su_phap_bao": {
+      "p": "sprites/costumes/than-su-phap-bao-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "thanh_lam_y": {
+      "p": "sprites/costumes/thanh-lam-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "thap_lang_y": {
+      "p": "sprites/costumes/thap-lang-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "the_tu_nam": {
+      "p": "sprites/costumes/the-tu-nam-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "the_tu_nu_kim_cang": {
+      "p": "sprites/costumes/the-tu-nu-kim-cang-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "the_tu_nu_toc_dai": {
+      "p": "sprites/costumes/the-tu-nu-toc-dai-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "tieu_bach_y": {
+      "p": "sprites/costumes/tieu-bach-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "tieu_truc_y": {
+      "p": "sprites/costumes/tieu-truc-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "toc_truong_hoa_vu": {
+      "p": "sprites/costumes/toc-truong-hoa-vu-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "toc_truong_lam_vu": {
+      "p": "sprites/costumes/toc-truong-lam-vu-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "toc_truong_thach_vu": {
+      "p": "sprites/costumes/toc-truong-thach-vu-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "truc_co_bach_kim": {
+      "p": "sprites/costumes/truc-co-bach-kim-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "tu_lam_thien_y": {
+      "p": "sprites/costumes/tu-lam-thien-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "tu_si_thuong_co": {
+      "p": "sprites/costumes/tu-si-thuong-co-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "tu_van_dao_bao": {
+      "p": "sprites/costumes/tu-van-dao-bao-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "van_lo_lao_ma_bao": {
+      "p": "sprites/costumes/van-lo-lao-ma-bao-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "vuong_lam_hac_bao": {
+      "p": "sprites/costumes/vuong-lam-hac-bao-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "vuong_lap_y": {
+      "p": "sprites/costumes/vuong-lap-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "xich_viem_y": {
+      "p": "sprites/costumes/xich-viem-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "y_bao_chu_sa": {
+      "p": "sprites/costumes/chu-sa-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "bach_van_y": {
+      "p": "sprites/costumes/bach-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "hac_bo_y": {
+      "p": "sprites/costumes/hac-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "_default_male": {
+      "p": "sprites/costumes/bach-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    },
+    "_default_female": {
+      "p": "sprites/costumes/bach-hoa-y-64/full-sheet.png",
+      "fw": 64,
+      "fh": 128
+    }
+  },
+  "mapsTheme": {
+    "tan_vien": {
+      "bg": "#183629",
+      "grid": "#234c3a",
+      "accent": "#4ade80",
+      "label": "Trúc Lâm"
+    },
+    "thanh_truc_lam": {
+      "bg": "#183629",
+      "grid": "#234c3a",
+      "accent": "#4ade80",
+      "label": "Trúc Lâm"
+    },
+    "duoc_vien": {
+      "bg": "#1b3a2b",
+      "grid": "#254d39",
+      "accent": "#34d399",
+      "label": "Linh Sơn"
+    },
+    "hang_dong_co": {
+      "bg": "#27272a",
+      "grid": "#3a3a40",
+      "accent": "#a1a1aa",
+      "label": "Thạch Động"
+    },
+    "dong_mach_ngam": {
+      "bg": "#27272a",
+      "grid": "#3a3a40",
+      "accent": "#a1a1aa",
+      "label": "Thạch Động"
+    },
+    "vuon_ca_nhan": {
+      "bg": "#1b3a2b",
+      "grid": "#254d39",
+      "accent": "#34d399",
+      "label": "Linh Sơn"
+    },
+    "mieu_hoang": {
+      "bg": "#1b3a2b",
+      "grid": "#254d39",
+      "accent": "#34d399",
+      "label": "Linh Sơn"
+    },
+    "dai_hoi_cho": {
+      "bg": "#1b3a2b",
+      "grid": "#254d39",
+      "accent": "#34d399",
+      "label": "Linh Sơn"
+    },
+    "tmc_cho": {
+      "bg": "#2b2416",
+      "grid": "#423722",
+      "accent": "#fbbf24",
+      "label": "Tiên Điện"
+    },
+    "dai_hoi_dau": {
+      "bg": "#1b3a2b",
+      "grid": "#254d39",
+      "accent": "#34d399",
+      "label": "Linh Sơn"
+    },
+    "chien_bang_dai": {
+      "bg": "#173042",
+      "grid": "#244761",
+      "accent": "#38bdf8",
+      "label": "Băng Tuyết"
+    },
+    "thien_dao_khuyet": {
+      "bg": "#1b3a2b",
+      "grid": "#254d39",
+      "accent": "#34d399",
+      "label": "Linh Sơn"
+    },
+    "bat_quai_thach_phan": {
+      "bg": "#27272a",
+      "grid": "#3a3a40",
+      "accent": "#a1a1aa",
+      "label": "Thạch Động"
+    },
+    "u_uynh_vuc": {
+      "bg": "#2d1829",
+      "grid": "#42223c",
+      "accent": "#f43f5e",
+      "label": "Ma Vực"
+    },
+    "rung_mang_xa": {
+      "bg": "#183629",
+      "grid": "#234c3a",
+      "accent": "#4ade80",
+      "label": "Trúc Lâm"
+    },
+    "mach_dat_dong": {
+      "bg": "#27272a",
+      "grid": "#3a3a40",
+      "accent": "#a1a1aa",
+      "label": "Thạch Động"
+    },
+    "dam_lay_boss": {
+      "bg": "#1b3a2b",
+      "grid": "#254d39",
+      "accent": "#34d399",
+      "label": "Linh Sơn"
+    },
+    "bai_da_hang_gio": {
+      "bg": "#27272a",
+      "grid": "#3a3a40",
+      "accent": "#a1a1aa",
+      "label": "Thạch Động"
+    },
+    "mo_linh_thach": {
+      "bg": "#27272a",
+      "grid": "#3a3a40",
+      "accent": "#a1a1aa",
+      "label": "Thạch Động"
+    },
+    "thach_phong_thung_lung": {
+      "bg": "#27272a",
+      "grid": "#3a3a40",
+      "accent": "#a1a1aa",
+      "label": "Thạch Động"
+    },
+    "san_dau_vip": {
+      "bg": "#2b2416",
+      "grid": "#423722",
+      "accent": "#fbbf24",
+      "label": "Tiên Điện"
+    },
+    "dai_hoi_doi": {
+      "bg": "#1b3a2b",
+      "grid": "#254d39",
+      "accent": "#34d399",
+      "label": "Linh Sơn"
+    },
+    "chien_truong": {
+      "bg": "#1b3a2b",
+      "grid": "#254d39",
+      "accent": "#34d399",
+      "label": "Linh Sơn"
+    },
+    "chien_truong_cho": {
+      "bg": "#1b3a2b",
+      "grid": "#254d39",
+      "accent": "#34d399",
+      "label": "Linh Sơn"
+    },
+    "tam_lo": {
+      "bg": "#2b2416",
+      "grid": "#423722",
+      "accent": "#fbbf24",
+      "label": "Tiên Điện"
+    },
+    "linh_thu": {
+      "bg": "#1b3a2b",
+      "grid": "#254d39",
+      "accent": "#34d399",
+      "label": "Linh Sơn"
+    },
+    "tam_ma": {
+      "bg": "#2d1829",
+      "grid": "#42223c",
+      "accent": "#f43f5e",
+      "label": "Ma Vực"
+    },
+    "long_uyen": {
+      "bg": "#1b3a2b",
+      "grid": "#254d39",
+      "accent": "#34d399",
+      "label": "Linh Sơn"
+    },
+    "hac_phong_linh": {
+      "bg": "#1b3a2b",
+      "grid": "#254d39",
+      "accent": "#34d399",
+      "label": "Linh Sơn"
+    },
+    "hac_thi": {
+      "bg": "#1b3a2b",
+      "grid": "#254d39",
+      "accent": "#34d399",
+      "label": "Linh Sơn"
+    },
+    "tam_canh": {
+      "bg": "#2b2416",
+      "grid": "#423722",
+      "accent": "#fbbf24",
+      "label": "Tiên Điện"
+    },
+    "lam_lang": {
+      "bg": "#183629",
+      "grid": "#234c3a",
+      "accent": "#4ade80",
+      "label": "Trúc Lâm"
+    },
+    "hu_thien_1": {
+      "bg": "#1b3a2b",
+      "grid": "#254d39",
+      "accent": "#34d399",
+      "label": "Linh Sơn"
+    },
+    "hu_thien_2": {
+      "bg": "#173042",
+      "grid": "#244761",
+      "accent": "#38bdf8",
+      "label": "Băng Tuyết"
+    },
+    "hu_thien_3": {
+      "bg": "#1b3a2b",
+      "grid": "#254d39",
+      "accent": "#34d399",
+      "label": "Linh Sơn"
+    },
+    "hu_thien_4": {
+      "bg": "#1b3a2b",
+      "grid": "#254d39",
+      "accent": "#34d399",
+      "label": "Linh Sơn"
+    },
+    "yen_lang_son": {
+      "bg": "#1b3a2b",
+      "grid": "#254d39",
+      "accent": "#34d399",
+      "label": "Linh Sơn"
+    },
+    "hac_sat_giao": {
+      "bg": "#1b3a2b",
+      "grid": "#254d39",
+      "accent": "#34d399",
+      "label": "Linh Sơn"
+    },
+    "hac_sat_giao_tran": {
+      "bg": "#1b3a2b",
+      "grid": "#254d39",
+      "accent": "#34d399",
+      "label": "Linh Sơn"
+    },
+    "hac_sat_giao_ngoai": {
+      "bg": "#1b3a2b",
+      "grid": "#254d39",
+      "accent": "#34d399",
+      "label": "Linh Sơn"
+    },
+    "hac_sat_giao_lao": {
+      "bg": "#1b3a2b",
+      "grid": "#254d39",
+      "accent": "#34d399",
+      "label": "Linh Sơn"
+    },
+    "hac_sat_giao_dia": {
+      "bg": "#1b3a2b",
+      "grid": "#254d39",
+      "accent": "#34d399",
+      "label": "Linh Sơn"
+    },
+    "phong_dia": {
+      "bg": "#1b3a2b",
+      "grid": "#254d39",
+      "accent": "#34d399",
+      "label": "Linh Sơn"
+    },
+    "van_can": {
+      "bg": "#153243",
+      "grid": "#1e465c",
+      "accent": "#22d3ee",
+      "label": "Thủy Vực"
+    }
+  }
+}

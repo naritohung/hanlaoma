@@ -1,0 +1,540 @@
+﻿<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16100c">
+  <meta name="description" content="Tu Tiên Origin — Game MMORPG Tu Tiên 2D Pixel Việt chơi ngay trên web. 8 hệ tu, 10 linh căn, thử ngoại trang nhân vật pixel, săn Boss và khám phá bí cảnh.">
+  <title>Tu Tiên Origin | Game Tu Tiên 2D Pixel Việt</title>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:site_name" content="Tu Tiên Origin">
+  <meta property="og:title" content="Tu Tiên Origin | Game Tu Tiên 2D Pixel Việt">
+  <meta property="og:description" content="Game MMORPG 2D Pixel Việt: tu luyện, săn yêu thú, khám phá bí cảnh và chơi ngay trên web.">
+  <meta property="og:image" content="/landing-assets/gameplay-real/hero-gameplay-pk-2411-poster.jpg">
+  <link rel="icon" href="assets/website/logo-256.png?v=tto2">
+  <link rel="stylesheet" href="trang-chu.css">
+  <link rel="stylesheet" href="src/website/web-auth.css">
+</head>
+<body>
+  <div class="bao-dau" role="note">
+    <p class="wrap">Tu Tiên Origin — Máy chủ vận hành ổn định bởi BEAR DEV. Chúc đạo hữu tu luyện thuận lợi, vui lòng không sử dụng tool/auto gian lận.</p>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap nav-wrap">
+      <a class="brand" href="trang-chu.html">
+        <img src="assets/website/logo-256.png?v=tto2" alt="Tu Tiên Origin">
+        <span>
+          <b>Tu Tiên Origin</b>
+          <small>ONLINE MMORPG PIXEL</small>
+        </span>
+      </a>
+
+      <nav id="site-nav" class="site-nav" aria-label="Điều hướng">
+        <a href="#thu-do">Thử đồ</a>
+        <a href="#he-tu">8 Hệ Tu</a>
+        <a href="#ban-do">Bản đồ</a>
+        <a href="#boss">Boss</a>
+        <a href="#bi-canh">Bí cảnh</a>
+        <a href="/tai-game">Tải Game</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="waNavAccount" class="wa-nav-btn">Đăng ký / Đăng nhập</button>
+        <a class="btn btn-jade btn-sm" href="/?choi">Chơi Online ▶</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Mở menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="noi-dung">
+    <!-- HERO + 12 NGOẠI TRANG PIXEL -->
+    <section class="hero" id="trang-chu">
+      <div class="hero-art" aria-hidden="true">
+        <img src="landing-assets/hero-bg/1.webp" alt="" decoding="async">
+      </div>
+      <div class="wrap hero-grid">
+        <div>
+          <div id="waServerStatus" class="wa-status-pill" hidden></div>
+          <p class="kicker">TU TIÊN ORIGIN · MMORPG 2D PIXEL</p>
+          <h1>Nghịch Thiên Cải Mệnh,<br><em>Vấn Đỉnh Trường Sinh.</em></h1>
+          <p class="lede">Nhập đạo từ Phàm Nhân, chọn 1 trong 8 Hệ Tu Chính – Ma và 10 hệ Linh Căn, săn Boss thế giới, vượt Bí Cảnh và tranh phong cùng hàng trăm đạo hữu ngay trên trình duyệt.</p>
+          <div class="hero-actions">
+            <a class="btn btn-jade" href="/?choi">Chơi Online ▶</a>
+            <a class="btn btn-gold" href="/tai-game">Tải PC / APK ↓</a>
+            <button type="button" id="waHeroAuth" class="btn btn-gold" style="background:rgba(38,28,20,0.88);color:#f7de96;border-color:#d9a23f">Đăng ký tài khoản</button>
+          </div>
+          <div class="hero-facts">
+            <span>2D PIXEL ART</span>
+            <span>8 HỆ TU · 10 LINH CĂN</span>
+            <span>KHÔNG CẦN CÀI ĐẶT</span>
+          </div>
+        </div>
+
+        <figure class="hero-shot">
+          <div class="shot-bar"><span>GAMEPLAY THỰC TẾ</span><span>VIDEO</span></div>
+          <video autoplay muted loop playsinline preload="metadata" poster="landing-assets/gameplay-real/hero-gameplay-pk-2411-poster.jpg" aria-label="Video gameplay Tu Tiên Origin">
+            <source src="landing-assets/gameplay-real/hero-gameplay-pk-2411.mp4" type="video/mp4">
+          </video>
+          <figcaption><b>Gameplay thật trong game</b><span>Chiến đấu thời gian thực · PC &amp; Mobile</span></figcaption>
+        </figure>
+      </div>
+
+      <!-- 12 Nhân Vật Ngoại Trang Pixel (cắt chuẩn 1 frame 64x128 + nhún thở steps(2)) -->
+      <div class="wrap nt-hang">
+        <ul aria-label="Ngoại Trang">
+          <li style="--i:0"><a href="#thu-do"><i style="background-image:url(landing-assets/ngoai-trang/tieu-truc-y.png)" role="img" aria-label="Tiểu Trúc Y"></i><b>Tiểu Trúc Y</b></a></li>
+          <li style="--i:1"><a href="#thu-do"><i style="background-image:url(landing-assets/ngoai-trang/ngan-ho-y.png)" role="img" aria-label="Ngân Hồ Y"></i><b>Ngân Hồ Y</b></a></li>
+          <li style="--i:2"><a href="#thu-do"><i style="background-image:url(landing-assets/ngoai-trang/tu-lam-thien-y.png)" role="img" aria-label="Tử Lam Thiên Y"></i><b>Tử Lam Thiên Y</b></a></li>
+          <li style="--i:3"><a href="#thu-do"><i style="background-image:url(landing-assets/ngoai-trang/xich-viem-y.png)" role="img" aria-label="Xích Viêm Y"></i><b>Xích Viêm Y</b></a></li>
+          <li style="--i:4"><a href="#thu-do"><i style="background-image:url(landing-assets/ngoai-trang/dao-si-ao-xanh.png)" role="img" aria-label="Đạo Sĩ Áo Xanh"></i><b>Đạo Sĩ Áo Xanh</b></a></li>
+          <li style="--i:5"><a href="#thu-do"><i style="background-image:url(landing-assets/ngoai-trang/hac-y-mach-bac.png)" role="img" aria-label="Hắc Y Mạch Bạc"></i><b>Hắc Y Mạch Bạc</b></a></li>
+          <li style="--i:6"><a href="#thu-do"><i style="background-image:url(landing-assets/ngoai-trang/bach-huyen-dao-bao.png)" role="img" aria-label="Bạch Huyền Đạo Bào"></i><b>Bạch Huyền Đạo Bào</b></a></li>
+          <li style="--i:7"><a href="#thu-do"><i style="background-image:url(landing-assets/ngoai-trang/nu-bach-tu.png)" role="img" aria-label="Bạch Tử Linh Y"></i><b>Bạch Tử Linh Y</b></a></li>
+          <li style="--i:8"><a href="#thu-do"><i style="background-image:url(landing-assets/ngoai-trang/tan-moc-y.png)" role="img" aria-label="Tần Mộc Y"></i><b>Tần Mộc Y</b></a></li>
+          <li style="--i:9"><a href="#thu-do"><i style="background-image:url(landing-assets/ngoai-trang/kim-cang-the-bao.png)" role="img" aria-label="Kim Cang Thiền Bào"></i><b>Kim Cang Thiền Bào</b></a></li>
+          <li style="--i:10"><a href="#thu-do"><i style="background-image:url(landing-assets/ngoai-trang/rau-trang-lao-to.png)" role="img" aria-label="Râu Trắng Lão Tổ"></i><b>Râu Trắng Lão Tổ</b></a></li>
+          <li style="--i:11"><a href="#thu-do"><i style="background-image:url(landing-assets/ngoai-trang/tu-si-thuong-co.png)" role="img" aria-label="Tu Sĩ Thượng Cổ"></i><b>Tu Sĩ Thượng Cổ</b></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4 SHORTCUT CARDS -->
+    <section class="shortcuts">
+      <div class="wrap shortcut-grid">
+        <a class="shortcut" href="/?choi"><i>⚔</i><span><b>Vào Game Ngay</b><small>Tạo tu sĩ trong 10 giây</small></span><strong>→</strong></a>
+        <a class="shortcut" href="#tai-khoan" data-open-account="profile"><i>✦</i><span><b>Quản Lý Tài Khoản</b><small>Hồ sơ, Giftcode, Đổi MK</small></span><strong>→</strong></a>
+        <a class="shortcut" href="#thu-do"><i>✚</i><span><b>Tủ Thử Đồ</b><small>Ngoại trang, vũ khí, tóc</small></span><strong>→</strong></a>
+        <a class="shortcut" href="#he-tu"><i>◎</i><span><b>8 Hệ Tu &amp; Linh Căn</b><small>Chính Đạo &amp; Ma Đạo</small></span><strong>→</strong></a>
+      </div>
+    </section>
+
+    <!-- TỦ THỬ ĐỒ NHÂN VẬT + GIFTCODE TÂN THỦ -->
+    <section class="band-dark" id="thu-do">
+      <div class="wrap portal-2col">
+        <article class="paper td" data-thu-do>
+          <header class="panel-head">
+            <div><p class="kicker">TỦ Y BÀO</p><h2>Thử Đồ Nhân Vật</h2></div>
+            <div class="td-gioi" role="group" aria-label="Giới tính">
+              <button type="button" data-td-gioi="male">Nam</button>
+              <button type="button" data-td-gioi="female">Nữ</button>
+            </div>
+          </header>
+          <div class="td-tabs" role="tablist">
+            <button type="button" role="tab" data-td-tab="nt">Ngoại Trang</button>
+            <button type="button" role="tab" data-td-tab="vk">Vũ Khí</button>
+            <button type="button" role="tab" data-td-tab="y">Y Bào</button>
+            <button type="button" role="tab" data-td-tab="toc">Kiểu Tóc</button>
+          </div>
+          <div class="td-than">
+            <div class="td-thu">
+              <canvas data-td-canvas width="224" height="336" title="Bấm để xoay" aria-label="Nhân vật mặc thử, bấm để xoay"></canvas>
+              <b data-td-ten>Thử đồ</b>
+              <small data-td-ghi>Bấm nhân vật để xoay hướng</small>
+            </div>
+            <div class="td-luoi" data-td-grid role="list" aria-label="Chọn ngoại trang, vũ khí, y bào hoặc kiểu tóc"></div>
+          </div>
+        </article>
+
+        <article class="paper" id="giftcode">
+          <header class="panel-head">
+            <div><p class="kicker">QUÀ KHỞI ĐẦU</p><h2>Code Tân Thủ</h2></div>
+          </header>
+          <p class="ma-huong">Bấm mã để chép, hoặc bấm nút bên dưới để nhập thẳng vào tài khoản trên web:</p>
+          <ul class="ma-list">
+            <li><button type="button" class="ma-chep" data-code="TUTIENBEAR">TUTIENBEAR</button><div class="ma-desc">500 Linh Thạch + 200 Đạo Hạnh<small>Mọi cảnh giới</small></div></li>
+            <li><button type="button" class="ma-chep" data-code="TANTHU">TANTHU</button><div class="ma-desc">300 Linh Thạch + 100 Đạo Hạnh<small>Tân thủ</small></div></li>
+            <li><button type="button" class="ma-chep" data-code="TUTIEN2D">TUTIEN2D</button><div class="ma-desc">300 Linh Thạch<small>Mọi cảnh giới</small></div></li>
+            <li><button type="button" class="ma-chep" data-code="NGOAITRANG">NGOAITRANG</button><div class="ma-desc">1 Hộp Ngoại Trang<small>Từ Luyện Khí Tầng 4</small></div></li>
+            <li><button type="button" class="ma-chep" data-code="YTBTUTIEN">YTBTUTIEN</button><div class="ma-desc">2.000 Linh Thạch + 1 Phá Cảnh Đan<small>Từ Luyện Khí Tầng 4</small></div></li>
+            <li><button type="button" class="ma-chep" data-code="TRUCCOHAUKY">TRUCCOHAUKY</button><div class="ma-desc">1.690 Linh Thạch<small>Từ Luyện Khí Tầng 7</small></div></li>
+          </ul>
+          <button type="button" class="btn btn-jade ma-portal-cta" data-open-account="giftcode">Nhập Giftcode Vào Tài Khoản →</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- 8 HỆ TU + 10 LINH CĂN (PIXEL-BEVELED RPG INSPECTOR) -->
+    <section class="band-deep he-tu" id="he-tu" aria-labelledby="ht-tieu-de">
+      <div class="wrap">
+        <header class="sec-head">
+          <div>
+            <p class="kicker">TÁM HỆ TU · MƯỜI LINH CĂN</p>
+            <h2 id="ht-tieu-de">Chọn đạo, chọn binh, chọn linh căn.</h2>
+          </div>
+        </header>
+
+        <div class="ht-khung" data-he-tu>
+          <div class="ht-ray" role="tablist" aria-label="Tám hệ tu">
+            <p class="ht-phe-dau ht-phe-chinh">Chính Đạo</p>
+            <button type="button" role="tab" class="ht-nut on" data-he="chinh" data-he-i="0" aria-selected="true" style="--ht:#8fd8ff;--ht-sau:#1f5f8c"><span class="ht-mat" data-chu="劍"><canvas width="84" height="84" aria-hidden="true"></canvas></span><b>Kiếm Tu</b></button>
+            <button type="button" role="tab" class="ht-nut" data-he="the" data-he-i="1" aria-selected="false" tabindex="-1" style="--ht:#f0b25c;--ht-sau:#7a4313"><span class="ht-mat" data-chu="體"><canvas width="84" height="84" aria-hidden="true"></canvas></span><b>Thể Tu</b></button>
+            <button type="button" role="tab" class="ht-nut" data-he="nho" data-he-i="2" aria-selected="false" tabindex="-1" style="--ht:#9fe6c6;--ht-sau:#1d6450"><span class="ht-mat" data-chu="儒"><canvas width="84" height="84" aria-hidden="true"></canvas></span><b>Nho Tu</b></button>
+            <button type="button" role="tab" class="ht-nut" data-he="thien" data-he-i="3" aria-selected="false" tabindex="-1" style="--ht:#f5cf5a;--ht-sau:#7a5a10"><span class="ht-mat" data-chu="禪"><canvas width="84" height="84" aria-hidden="true"></canvas></span><b>Thiền Tu</b></button>
+
+            <p class="ht-phe-dau ht-phe-ma">Ma Đạo</p>
+            <button type="button" role="tab" class="ht-nut" data-he="ma" data-he-i="4" aria-selected="false" tabindex="-1" style="--ht:#b98cff;--ht-sau:#4a2580"><span class="ht-mat" data-chu="鬼"><canvas width="84" height="84" aria-hidden="true"></canvas></span><b>Quỷ Tu</b></button>
+            <button type="button" role="tab" class="ht-nut" data-he="hop" data-he-i="5" aria-selected="false" tabindex="-1" style="--ht:#ff8fd0;--ht-sau:#7d1f5a"><span class="ht-mat" data-chu="魅"><canvas width="84" height="84" aria-hidden="true"></canvas></span><b>Mị Tu</b></button>
+            <button type="button" role="tab" class="ht-nut" data-he="huyet" data-he-i="6" aria-selected="false" tabindex="-1" style="--ht:#ff5a66;--ht-sau:#7a0f1c"><span class="ht-mat" data-chu="血"><canvas width="84" height="84" aria-hidden="true"></canvas></span><b>Huyết Tu</b></button>
+            <button type="button" role="tab" class="ht-nut" data-he="doc" data-he-i="7" aria-selected="false" tabindex="-1" style="--ht:#9be85f;--ht-sau:#2f5e12"><span class="ht-mat" data-chu="毒"><canvas width="84" height="84" aria-hidden="true"></canvas></span><b>Độc Tu</b></button>
+          </div>
+
+          <div class="ht-san">
+            <div class="ht-canh" data-ht-canh>
+              <div class="ht-nen" aria-hidden="true">
+                <div class="ht-lop on" data-ht-nen="chinh">
+                  <img class="ht-xa" src="landing-assets/he-tu/chinh-xa.webp" alt="" loading="lazy" decoding="async">
+                  <img class="ht-gan" src="landing-assets/he-tu/chinh-gan.webp" alt="" loading="lazy" decoding="async">
+                </div>
+                <div class="ht-lop" data-ht-nen="ma">
+                  <img class="ht-xa" src="landing-assets/he-tu/ma-xa.webp" alt="" loading="lazy" decoding="async">
+                  <img class="ht-gan" src="landing-assets/he-tu/ma-gan.webp" alt="" loading="lazy" decoding="async">
+                </div>
+              </div>
+              <span class="ht-an-nen" data-ht-an aria-hidden="true">劍</span>
+              <div class="ht-canh-top">
+                <span class="ht-tag-phe" data-ht-phe>Chính Đạo</span>
+                <div class="ht-gioi-nhom" role="group" aria-label="Chọn giới tính">
+                  <button type="button" class="on" data-ht-gioi="male" aria-pressed="true">Nam</button>
+                  <button type="button" data-ht-gioi="female" aria-pressed="false">Nữ</button>
+                </div>
+              </div>
+              <canvas class="ht-tran" data-ht-tran aria-hidden="true"></canvas>
+              <canvas class="ht-nv" data-ht-canvas width="480" height="420" title="Bấm nhân vật để xoay"></canvas>
+              <div class="ht-canh-bot">
+                <span class="ht-lc-nhan" data-lc-nhan><i class="ht-lc-hinh"></i><span>Kim Linh Căn</span></span>
+                <span class="ht-ao-ten" data-ht-ao>Thanh Tiêu Đạo Bào</span>
+              </div>
+            </div>
+
+            <div class="ht-vk-hop">
+              <div class="ht-vk-tieu">+ BINH KHÍ BẢN MỆNH</div>
+              <div class="ht-vk-ds" data-ht-vk-ds role="radiogroup" aria-label="Binh khí hệ tu"></div>
+            </div>
+          </div>
+
+          <div class="ht-tt">
+            <div class="ht-card">
+              <div class="ht-ten-hang">
+                <h3 data-ht-ten>Kiếm Tu</h3>
+                <span class="ht-chu-nho" data-ht-chu aria-hidden="true">劍</span>
+              </div>
+              <p class="ht-khau" data-ht-khau>Một kiếm phá vạn pháp</p>
+              <p class="ht-mo" data-ht-mo>Đánh mạnh, ra chiêu nhanh, dồn sát thương vào một mục tiêu.</p>
+              <ul class="ht-loi" data-ht-loi></ul>
+              <div class="ht-dt-hop"><b data-ht-dt-ten>Kiếm Tâm</b><span data-ht-dt>Chiêu nào cũng sắc hơn.</span></div>
+              <a class="ht-bai-link" data-ht-bai href="#he-tu">Xem thêm</a>
+            </div>
+            <div class="ht-luoi-box" data-ht-luoi aria-label="Biểu đồ 6 chỉ số hệ tu"></div>
+          </div>
+
+          <div class="ht-lc-hop">
+            <div class="ht-lc-luoi" role="radiogroup" aria-label="Mười hệ Linh Căn">
+              <button type="button" class="ht-lc-btn on" role="radio" aria-checked="true" data-lc="kim" style="--lc:#f6d469;--i:0"><div class="ht-lc-head"><i class="ht-lc-ic"></i><span><b>Kim</b><small>Phá Giáp</small></span></div><em>Xuyên Giáp, địch càng dày Giáp càng lợi.</em></button>
+              <button type="button" class="ht-lc-btn" role="radio" aria-checked="false" data-lc="moc" style="--lc:#6ee7a8;--i:1"><div class="ht-lc-head"><i class="ht-lc-ic"></i><span><b>Mộc</b><small>Bền Bỉ</small></span></div><em>Dày Khí Huyết, đánh trúng hồi sinh lực.</em></button>
+              <button type="button" class="ht-lc-btn" role="radio" aria-checked="false" data-lc="thuy" style="--lc:#60b8ff;--i:2"><div class="ht-lc-head"><i class="ht-lc-ic"></i><span><b>Thủy</b><small>Liên Chiêu</small></span></div><em>Hồi chiêu nhanh, Linh Lực dồi dào.</em></button>
+              <button type="button" class="ht-lc-btn" role="radio" aria-checked="false" data-lc="hoa" style="--lc:#ff7849;--i:3"><div class="ht-lc-head"><i class="ht-lc-ic"></i><span><b>Hỏa</b><small>Thiêu Đốt</small></span></div><em>Uy lực mạnh, đòn trúng gây cháy liên tục.</em></button>
+              <button type="button" class="ht-lc-btn" role="radio" aria-checked="false" data-lc="tho" style="--lc:#d4a36a;--i:4"><div class="ht-lc-head"><i class="ht-lc-ic"></i><span><b>Thổ</b><small>Kiên Cố</small></span></div><em>Giảm sát thương nhận, Giáp cực dày.</em></button>
+              <button type="button" class="ht-lc-btn" role="radio" aria-checked="false" data-lc="loi" style="--lc:#b388ff;--i:5"><div class="ht-lc-head"><i class="ht-lc-ic"></i><span><b>Lôi</b><small>Bộc Phát</small></span></div><em>Sát thương bạo kích cao, dễ lật kèo.</em></button>
+              <button type="button" class="ht-lc-btn" role="radio" aria-checked="false" data-lc="bang" style="--lc:#8cecff;--i:6"><div class="ht-lc-head"><i class="ht-lc-ic"></i><span><b>Băng</b><small>Bất Khuất</small></span></div><em>Kháng khống chế, đánh làm chậm mục tiêu.</em></button>
+              <button type="button" class="ht-lc-btn" role="radio" aria-checked="false" data-lc="phong" style="--lc:#9df5c8;--i:7"><div class="ht-lc-head"><i class="ht-lc-ic"></i><span><b>Phong</b><small>Thân Pháp</small></span></div><em>Tốc chạy &amp; tốc đánh cao, né đòn linh hoạt.</em></button>
+              <button type="button" class="ht-lc-btn" role="radio" aria-checked="false" data-lc="am" style="--lc:#d980fa;--i:8"><div class="ht-lc-head"><i class="ht-lc-ic"></i><span><b>Ám</b><small>Kết Liễu</small></span></div><em>Địch yếu máu càng đau, giảm hồi máu.</em></button>
+              <button type="button" class="ht-lc-btn" role="radio" aria-checked="false" data-lc="quang" style="--lc:#fff099;--i:9"><div class="ht-lc-head"><i class="ht-lc-ic"></i><span><b>Quang</b><small>Hộ Thể</small></span></div><em>Tăng tầm đánh, tự dựng khiên khi nguy cấp.</em></button>
+            </div>
+            <div class="ht-lc-chi-tiet">
+              <h4 data-lc-ten>Kim Linh Căn</h4>
+              <small data-lc-dao>Xuyên Giáp</small>
+              <p data-lc-ke>Đòn đánh xuyên qua một phần Giáp. Gặp Thể Tu hay kẻ mặc giáp nặng là lúc Kim toả sáng.</p>
+              <div class="ht-lc-khac-row">
+                <div>Khắc: <span data-lc-khac></span></div>
+                <div>Sợ: <span data-lc-bi></span></div>
+              </div>
+            </div>
+            <div class="ht-lc-vong" data-lc-vong aria-label="Vòng tương khắc 10 Linh Căn"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 · BẢN ĐỒ THẾ GIỚI (Light Sage Band + 14-Map Interactive Atlas) -->
+    <section class="band-sage" id="ban-do">
+      <div class="wrap" id="atlasBox">
+        <header class="sec-head">
+          <div>
+            <p class="kicker">01 · THẾ GIỚI</p>
+            <h2>Mười Bốn Vùng Đất Rộng Lớn</h2>
+          </div>
+        </header>
+
+        <div class="atlas-stage">
+          <img id="atlasImgA" class="is-on" src="landing-assets/maps/tan-vien.webp" alt="Chân Núi Tản Viên">
+          <img id="atlasImgB" src="landing-assets/maps/tan-vien.webp" alt="">
+          <div class="atlas-overlay">
+            <div>
+              <span class="atlas-chip" id="atlasTag">Làng khởi đầu</span>
+              <h3 id="atlasName">Chân Núi Tản Viên</h3>
+              <p id="atlasLine">Nơi phàm nhân bắt đầu con đường tu tiên: Thầy Ông Nội, Tàng Kinh Các, Lò Rèn và Vạn Bảo Phường.</p>
+            </div>
+            <div class="atlas-nav">
+              <span id="atlasCount">01 / 14</span>
+              <button type="button" id="atlasPrev" aria-label="Bản đồ trước">‹</button>
+              <button type="button" id="atlasNext" aria-label="Bản đồ sau">›</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="atlas-grid" id="atlasList">
+          <button type="button" class="atlas-thumb is-active" data-map="tan-vien" data-tag="Làng khởi đầu" data-name="Chân Núi Tản Viên" data-line="Nơi phàm nhân bắt đầu con đường tu tiên: Thầy Ông Nội, Tàng Kinh Các, Lò Rèn và Vạn Bảo Phường."><img src="landing-assets/maps/tan-vien-s.webp" alt="" loading="lazy"><b>Tản Viên</b></button>
+          <button type="button" class="atlas-thumb" data-map="thung-lung" data-tag="Luyện cấp" data-name="Thạch Phong Thung Lũng" data-line="Thung lũng yêu thú và đầm thảo dược — địa bàn của Linh Hổ Trấn Sơn."><img src="landing-assets/maps/thung-lung-s.webp" alt="" loading="lazy"><b>Thung Lũng</b></button>
+          <button type="button" class="atlas-thumb" data-map="long-uyen" data-tag="Vùng Boss" data-name="Long Uyên Cốc" data-line="Hang ổ Thần Thú Xích Long và ba hộ vệ Xích Nhãn Ngưu canh giữ Yêu Đan Cấp 3."><img src="landing-assets/maps/long-uyen-s.webp" alt="" loading="lazy"><b>Long Uyên</b></button>
+          <button type="button" class="atlas-thumb" data-map="ho-tay" data-tag="Câu cá" data-name="Bến Hồ Tây" data-line="Khu vực Câu Cá Vạn Cân mở từ 06:00–20:00, cùng toàn máy chủ kéo Côn Bằng."><img src="landing-assets/maps/ho-tay-s.webp" alt="" loading="lazy"><b>Hồ Tây</b></button>
+          <button type="button" class="atlas-thumb" data-map="chinh-dao" data-tag="Chính Đạo" data-name="Chính Đảo" data-line="Thánh địa tuyết trắng của Chính Đạo, nơi Giao Long Cấp 8 giáng lâm cuối tuần."><img src="landing-assets/maps/chinh-dao-s.webp" alt="" loading="lazy"><b>Chính Đảo</b></button>
+          <button type="button" class="atlas-thumb" data-map="ma-dong" data-tag="Ma Đạo" data-name="Ma Động (U Huỳnh Vực)" data-line="Dung nham rực cháy dưới lòng đất — địa bàn hội tụ cao thủ Ma Đạo và Quỷ Tu."><img src="landing-assets/maps/ma-dong-s.webp" alt="" loading="lazy"><b>Ma Động</b></button>
+          <button type="button" class="atlas-thumb" data-map="hac-thi" data-tag="Giao thương" data-name="Hắc Thị" data-line="Chợ ngầm đấu giá bảo vật hiếm, bí tịch thượng phẩm và kỳ trân dị bảo."><img src="landing-assets/maps/hac-thi-s.webp" alt="" loading="lazy"><b>Hắc Thị</b></button>
+          <button type="button" class="atlas-thumb" data-map="mo-linh-thach" data-tag="Tông Môn" data-name="Mỏ Linh Thạch" data-line="Chiến trường Trụ Trấn Mạch nơi các Tông Môn tranh quyền khai thác Linh Thạch."><img src="landing-assets/maps/mo-linh-thach-s.webp" alt="" loading="lazy"><b>Mỏ Linh Thạch</b></button>
+          <button type="button" class="atlas-thumb" data-map="san-dau" data-tag="Luận võ" data-name="Đài Luận Võ" data-line="Sân đấu Đại Hội Tu Tiên và Tông Môn Chiến — so tài kỹ năng công bằng."><img src="landing-assets/maps/san-dau-s.webp" alt="" loading="lazy"><b>Đài Luận Võ</b></button>
+          <button type="button" class="atlas-thumb" data-map="phong-cho" data-tag="Đại Hội" data-name="Tiền Đình Luận Võ" data-line="Phòng chờ tập kết tu sĩ trước giờ khai hội, xem bảng nhánh và mua đan phù."><img src="landing-assets/maps/phong-cho-s.webp" alt="" loading="lazy"><b>Phòng Chờ</b></button>
+          <button type="button" class="atlas-thumb" data-map="chien-truong" data-tag="Sinh tồn" data-name="Vạn Hoang Chiến Trường" data-line="Đảo sinh tồn bo thu dần với Thiên Đàn ở tâm, ba mạng tranh hạng Phong Vân."><img src="landing-assets/maps/chien-truong-s.webp" alt="" loading="lazy"><b>Chiến Trường</b></button>
+          <button type="button" class="atlas-thumb" data-map="tam-lo" data-tag="5 vs 5" data-name="Tam Lộ Tranh Phong" data-line="Đấu trường 5 chọi 5 trên ba đường lính – trụ – nhà chính đầy chiến thuật."><img src="landing-assets/maps/tam-lo-s.webp" alt="" loading="lazy"><b>Tam Lộ</b></button>
+          <button type="button" class="atlas-thumb" data-map="phong-dia" data-tag="Tranh đất" data-name="Phong Địa" data-line="40 khu đất tông môn tranh đoạt hằng tuần trên Phong Đàn giữa vực tím."><img src="landing-assets/maps/phong-dia-s.webp" alt="" loading="lazy"><b>Phong Địa</b></button>
+          <button type="button" class="atlas-thumb" data-map="vet-nut" data-tag="Phó bản" data-name="Vết Nứt Không Gian" data-line="Mê cung hư không mở lúc 22:00 mỗi tối — tìm đúng lối vào Phòng Hòm nổ đồ."><img src="landing-assets/maps/vet-nut-s.webp" alt="" loading="lazy"><b>Vết Nứt</b></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · BOSS THẾ GIỚI (Deep Forest Band) -->
+    <section class="band-deep" id="boss">
+      <div class="wrap">
+        <header class="sec-head">
+          <div>
+            <p class="kicker">02 · BOSS THẾ GIỚI</p>
+            <h2>Săn Yêu Thú · Chia Đồ Bốc Thăm Công Bằng</h2>
+          </div>
+        </header>
+
+        <div class="boss-grid">
+          <figure class="boss-card">
+            <span class="boss-badge">CẤP 3</span>
+            <img src="landing-assets/boss/xich-long-tran.webp" alt="Thần Thú Xích Long" loading="lazy">
+            <figcaption><b>Thần Thú Xích Long</b><span>Long Uyên Cốc · Rơi Yêu Đan Cấp 3 &amp; bí tịch</span></figcaption>
+          </figure>
+          <figure class="boss-card">
+            <span class="boss-badge">CẤP 4</span>
+            <img src="landing-assets/boss/linh-ho-tran.webp" alt="Linh Hổ Trấn Sơn" loading="lazy">
+            <figcaption><b>Linh Hổ Trấn Sơn</b><span>Thạch Phong Thung Lũng · Rơi Nanh Hổ &amp; đan dược</span></figcaption>
+          </figure>
+          <figure class="boss-card">
+            <span class="boss-badge">CẤP 5</span>
+            <img src="landing-assets/boss/nhen-bach-ngoc-tran.webp" alt="Nhện Bạch Ngọc" loading="lazy">
+            <figcaption><b>Nhện Bạch Ngọc</b><span>Bãi Đá · Rơi Thanh Tiêu Ngọc Cầm &amp; Hắc Vũ Ma Phiến</span></figcaption>
+          </figure>
+          <figure class="boss-card">
+            <span class="boss-badge">CẤP 6</span>
+            <img src="landing-assets/boss/ma-bao-tran.webp" alt="U Minh Ma Báo" loading="lazy">
+            <figcaption><b>U Minh Ma Báo</b><span>Vùng Ma Vực · Chia đồ riêng từng người tham chiến</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · BÍ CẢNH (Light Sage Band + 3 Parchment Cards) -->
+    <section class="band-sage" id="bi-canh">
+      <div class="wrap">
+        <header class="sec-head">
+          <div>
+            <p class="kicker">03 · BÍ CẢNH</p>
+            <h2>Phó Bản Tổ Đội &amp; Kỳ Ngộ</h2>
+          </div>
+        </header>
+
+        <div class="bc-grid">
+          <article class="bc-card">
+            <img src="landing-assets/bi-canh/huyet-xich.webp" alt="Huyết Xích Cấm Địa" loading="lazy">
+            <div class="bc-body">
+              <span class="bc-pill">Tổ đội 3–5 người</span>
+              <h3>Huyết Xích Cấm Địa</h3>
+              <p>Phó bản kinh điển cho tu sĩ Trúc Cơ săn nguyên liệu luyện đan, pháp bảo và binh khí bậc cao.</p>
+            </div>
+          </article>
+          <article class="bc-card">
+            <img src="landing-assets/bi-canh/lam-lang.webp" alt="Lãm Làng" loading="lazy">
+            <div class="bc-body">
+              <span class="bc-pill">Cơ chế đồng đội</span>
+              <h3>Lãm Làng Hoàng Hôn</h3>
+              <p>Phối hợp bảo vệ dân làng giữa hoàng hôn rực lửa, chặn đợt yêu thú và hạ thủ lĩnh cuối ải.</p>
+            </div>
+          </article>
+          <article class="bc-card">
+            <img src="landing-assets/bi-canh/yen-lang.webp" alt="Yên Lãng Sơn" loading="lazy">
+            <div class="bc-body">
+              <span class="bc-pill">Trúc Cơ trở lên</span>
+              <h3>Yên Lãng Sơn</h3>
+              <p>Núi mây hiểm trở ẩn chứa linh thảo quý hiếm, rương bảo vật và cơ duyên đột phá đại cảnh giới.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · HOẠT ĐỘNG ĐỊNH KỲ (Deep Forest Band) -->
+    <section class="band-dark" id="hoat-dong">
+      <div class="wrap">
+        <header class="sec-head">
+          <div>
+            <p class="kicker">04 · HOẠT ĐỘNG</p>
+            <h2>Tranh Phong Mỗi Ngày · Phần Thưởng Ngập Tràn</h2>
+          </div>
+          <a class="btn btn-gold btn-sm" href="/?choi">Vào Game Ngay ▶</a>
+        </header>
+
+        <div class="ev-grid">
+          <figure class="ev-card">
+            <span class="ev-time">09h · 13h · 20h</span>
+            <img src="landing-assets/events/dai-hoi.webp" alt="Đại Hội Tu Tiên" loading="lazy">
+            <figcaption><b>Đại Hội Tu Tiên</b><span>Phân bảng Luyện Khí &amp; Trúc Cơ, tích điểm đổi bảo vật.</span></figcaption>
+          </figure>
+          <figure class="ev-card">
+            <span class="ev-time">06:00 – 20:00</span>
+            <img src="landing-assets/events/cau-ca.webp" alt="Câu Cá Vạn Cân" loading="lazy">
+            <figcaption><b>Câu Cá Vạn Cân</b><span>Thả câu Hồ Tây, cùng toàn server kéo Côn Bằng 12:30 &amp; 19:30.</span></figcaption>
+          </figure>
+          <figure class="ev-card">
+            <span class="ev-time">T3 · T7 · 20:00</span>
+            <img src="landing-assets/events/tong-mon-chien.webp" alt="Tông Môn Chiến" loading="lazy">
+            <figcaption><b>Tông Môn Chiến</b><span>Tranh Linh Thụ, ghi điểm tuần và nhận thưởng quỹ tông môn.</span></figcaption>
+          </figure>
+          <figure class="ev-card">
+            <span class="ev-time">T2 · T6 · 21:00</span>
+            <img src="landing-assets/events/chien-truong.webp" alt="Vạn Hoang Chiến Trường" loading="lazy">
+            <figcaption><b>Vạn Hoang Chiến Trường</b><span>Sinh tồn đảo hoang bo thu dần, lên bảng Phong Vân.</span></figcaption>
+          </figure>
+          <figure class="ev-card">
+            <span class="ev-time">T4 · CN · 21:00</span>
+            <img src="landing-assets/events/tam-lo.webp" alt="Tam Lộ Tranh Phong" loading="lazy">
+            <figcaption><b>Tam Lộ Tranh Phong</b><span>Đấu trường 5 vs 5 đẩy trụ phá nhà chính đầy kịch tính.</span></figcaption>
+          </figure>
+          <figure class="ev-card">
+            <span class="ev-time">Cả ngày</span>
+            <img src="landing-assets/events/van-tieu.webp" alt="Vận Tiêu Thăng Long" loading="lazy">
+            <figcaption><b>Vận Tiêu Thăng Long</b><span>Áp tải xe hàng qua 6 bản đồ nhận Linh Thạch và Đạo Hạnh.</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <div>© 2026 <strong>Tu Tiên Origin</strong> · Phát triển bởi <strong>BEAR DEV</strong></div>
+      <div class="footer-links">
+        <a href="/?choi">Chơi Online</a>
+        <a href="/tai-game">Tải Game (PC / APK)</a>
+        <a href="#tai-khoan" data-open-account="profile">Quản Lý Tài Khoản</a>
+        <a href="#thu-do">Thử Đồ</a>
+        <a href="#he-tu">8 Hệ Tu</a>
+        <a href="#trang-chu">Đầu trang ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('menuToggle');
+      var nav = document.getElementById('site-nav');
+      if (toggle && nav) {
+        toggle.addEventListener('click', function () {
+          var open = nav.classList.toggle('is-open');
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        nav.querySelectorAll('a').forEach(function (a) {
+          a.addEventListener('click', function () {
+            nav.classList.remove('is-open');
+            toggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      document.querySelectorAll('.ma-chep').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var code = btn.getAttribute('data-code') || '';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(code).catch(function () {});
+          }
+          var old = btn.textContent;
+          btn.textContent = 'Đã chép ✓';
+          btn.classList.add('copied');
+          setTimeout(function () {
+            btn.textContent = old;
+            btn.classList.remove('copied');
+          }, 1500);
+        });
+      });
+
+      // Interactive 14-Map Atlas Switcher
+      var thumbs = Array.prototype.slice.call(document.querySelectorAll('#atlasList .atlas-thumb'));
+      if (thumbs.length) {
+        var imgA = document.getElementById('atlasImgA');
+        var imgB = document.getElementById('atlasImgB');
+        var tagEl = document.getElementById('atlasTag');
+        var nameEl = document.getElementById('atlasName');
+        var lineEl = document.getElementById('atlasLine');
+        var cntEl = document.getElementById('atlasCount');
+        var cur = 0, front = imgA, back = imgB, seq = 0;
+
+        function pickMap(idx) {
+          cur = (idx + thumbs.length) % thumbs.length;
+          var btn = thumbs[cur];
+          thumbs.forEach(function (t, i) { t.classList.toggle('is-active', i === cur); });
+          tagEl.textContent = btn.getAttribute('data-tag') || '';
+          nameEl.textContent = btn.getAttribute('data-name') || '';
+          lineEl.textContent = btn.getAttribute('data-line') || '';
+          cntEl.textContent = (cur + 1 < 10 ? '0' : '') + (cur + 1) + ' / ' + thumbs.length;
+          var my = ++seq;
+          var src = 'landing-assets/maps/' + btn.getAttribute('data-map') + '.webp';
+          var im = new Image();
+          im.onload = function () {
+            if (my !== seq) return;
+            back.src = src;
+            back.alt = nameEl.textContent;
+            back.classList.add('is-on');
+            front.classList.remove('is-on');
+            var tmp = front; front = back; back = tmp;
+          };
+          im.src = src;
+        }
+
+        thumbs.forEach(function (t, i) { t.addEventListener('click', function () { pickMap(i); }); });
+        var prev = document.getElementById('atlasPrev');
+        var next = document.getElementById('atlasNext');
+        if (prev) prev.addEventListener('click', function () { pickMap(cur - 1); });
+        if (next) next.addEventListener('click', function () { pickMap(cur + 1); });
+      }
+    })();
+  </script>
+
+  <!-- Engine nhân vật pixel sống động cho Tủ Thử Đồ (#thu-do) & 8 Hệ Tu (#he-tu) -->
+  <script src="runtime-config.js" defer></script>
+  <script src="src/core/config.e0e7979f2753.js" defer></script>
+  <script src="src/core/utils.df7c59e0cf2f.js" defer></script>
+  <script src="src/gfx/palette.a34de8166f49.js" defer></script>
+  <script src="src/gfx/pixel.d6a1fa403e2f.js" defer></script>
+  <script src="assets/manifest.js" defer></script>
+  <script src="src/core/assets.556b76d7c8ad.js" defer></script>
+  <script src="src/systems/items.b7409d33087d.js" defer></script>
+  <script src="src/gfx/charparts.012d45db68e4.js" defer></script>
+  <script src="src/gfx/weaponart.182ba74cd7c5.js" defer></script>
+  <script src="src/gfx/bo64_tay.efd1bc6e2457.js" defer></script>
+  <script src="src/gfx/spritefactory.b5b87f3fc644.js" defer></script>
+  <script src="src/gfx/than_khi.39723aa4cd06.js" defer></script>
+  <script src="src/gfx/huyen_thiet_phu.140b4c338065.js" defer></script>
+  <script src="src/gfx/huyet_dao.81c62788cdd2.js" defer></script>
+  <script src="src/gfx/huyet_kich.45c5b5becbe1.js" defer></script>
+  <script src="src/gfx/thanh_minh_kiem.7a20bdf645d1.js" defer></script>
+  <script src="src/website/thu-do.494400db2f19.js" defer></script>
+  <script src="src/website/he-tu.9f5ff8d3bfb7.js" defer></script>
+  <script src="vendor/supabase.js" defer></script>
+  <script src="src/website/web-auth.js?v=2" defer></script>
+  <script src="src/website/site-config-apply.js" defer></script>
+</body>
+</html>

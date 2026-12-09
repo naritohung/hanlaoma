@@ -1,0 +1,21 @@
+# Build outputs
+bin/
+obj/
+TuTien2D.Panel/bin/
+TuTien2D.Panel/obj/
+
+# Runtime logs & WebView2 browser profile cache
+logging/
+TuTien2D.Panel/webview2-data/
+TuTien2D.Panel/webview2-fixed/
+
+# Sensitive local config (use config.example.json as template)
+config.json
+
+# IDE & OS artifacts
+.vs/
+*.user
+*.suo
+*.cache
+Thumbs.db
+.DS_Store

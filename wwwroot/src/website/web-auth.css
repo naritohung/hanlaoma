@@ -1,0 +1,323 @@
+/* ============================================================================
+   Tu Tiên Origin — Cổng Tài Khoản & Quản Lý Nhân Vật (web-auth.css)
+   Tông Cổ Phong Ngọc Bích · Giấy Tuyên · Vàng Kim
+   ============================================================================ */
+
+.wa-backdrop[hidden] { display: none !important; }
+
+.wa-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(6, 20, 16, 0.78);
+}
+
+.wa-modal {
+  position: relative;
+  width: min(520px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 12px;
+  background: #fff7e5;
+  color: #21382e;
+  border: 2px solid #b79354;
+  box-shadow: 0 10px 0 rgba(9, 28, 22, 0.36), 0 26px 60px rgba(0, 0, 0, 0.55);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.wa-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 18px;
+  background: linear-gradient(180deg, #241a13, #16100c);
+  color: #fbf4e4;
+  border-bottom: 2px solid #d9a23f;
+}
+
+.wa-head h3 {
+  margin: 0;
+  font-family: "Baloo 2 Local", "Baloo 2", system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  color: #f6dc9c;
+  letter-spacing: 0.01em;
+}
+
+.wa-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid rgba(212, 168, 77, 0.55);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff7e5;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.wa-close:hover { background: rgba(212, 168, 77, 0.25); }
+
+.wa-body {
+  padding: 18px 20px 20px;
+}
+
+/* Tabs */
+.wa-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+  padding: 4px;
+  border-radius: 9px;
+  background: #efe1c0;
+  border: 1px solid #d4b982;
+}
+
+.wa-tab {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: #5b4e38;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.wa-tab.active {
+  background: #b83a2c;
+  color: #fff6e5;
+  box-shadow: 0 2px 0 rgba(91, 23, 16, 0.35);
+}
+
+/* Form fields */
+.wa-field {
+  margin-bottom: 12px;
+}
+
+.wa-field label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #2c463b;
+}
+
+.wa-field input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1.5px solid #c9af7a;
+  background: #fffdf7;
+  color: #1c3128;
+  font-size: 14.5px;
+  outline: none;
+}
+
+.wa-field input:focus {
+  border-color: #1e7554;
+  box-shadow: 0 0 0 3px rgba(30, 117, 84, 0.16);
+}
+
+.wa-msg {
+  min-height: 18px;
+  margin: 6px 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.wa-msg.err { color: #b91c1c; }
+.wa-msg.ok { color: #166534; }
+
+.wa-btn-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.wa-submit,
+.wa-btn-jade {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 1;
+  padding: 11px 16px;
+  border-radius: 9px;
+  border: 1.5px solid #7c2218;
+  background: linear-gradient(180deg, #cf4636, #9c2b1f);
+  color: #fff8eb;
+  font-size: 14.5px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #5b1710;
+}
+.wa-submit:hover, .wa-btn-jade:hover { filter: brightness(1.06); }
+.wa-submit:disabled { opacity: 0.6; cursor: wait; }
+
+.wa-btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  padding: 11px 16px;
+  border-radius: 9px;
+  border: 1.5px solid #9c742c;
+  background: linear-gradient(180deg, #eac874, #c59135);
+  color: #1c1507;
+  font-size: 14.5px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #7b581b;
+}
+.wa-btn-gold:hover { filter: brightness(1.06); }
+
+.wa-btn-out {
+  padding: 10px 14px;
+  border-radius: 9px;
+  border: 1.5px solid #c9af7a;
+  background: #f5e8cb;
+  color: #6b2b22;
+  font-size: 13.5px;
+  font-weight: 750;
+  cursor: pointer;
+}
+.wa-btn-out:hover { background: #efdcb4; border-color: #b45346; }
+
+/* Account Portal Profile Card */
+.wa-acc-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 15px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  background: #221913;
+  color: #fbf4e4;
+  border: 1.5px solid #d9a23f;
+}
+
+.wa-acc-banner b {
+  display: block;
+  font-size: 17px;
+  color: #f8dfa2;
+}
+
+.wa-acc-banner small {
+  display: block;
+  font-size: 12.5px;
+  color: #b6d8c8;
+}
+
+.wa-pill-state {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.wa-pill-state.on { background: rgba(52, 211, 153, 0.22); color: #86efac; border: 1px solid rgba(52, 211, 153, 0.5); }
+.wa-pill-state.off { background: rgba(255, 255, 255, 0.1); color: #d6dfd9; border: 1px solid rgba(255, 255, 255, 0.2); }
+
+.wa-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin-bottom: 14px;
+}
+
+.wa-stat-box {
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: #f6ead0;
+  border: 1px solid #d7be89;
+}
+
+.wa-stat-box span {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #6d614c;
+  text-transform: uppercase;
+}
+
+.wa-stat-box strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #193228;
+}
+
+.wa-exp-wrap {
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: #f6ead0;
+  border: 1px solid #d7be89;
+}
+.wa-exp-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #2c463b;
+  margin-bottom: 6px;
+}
+.wa-exp-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: #dfd0ae;
+  overflow: hidden;
+}
+.wa-exp-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #1e7554, #34d399);
+  transition: width 0.25s ease;
+}
+
+.wa-empty-char {
+  padding: 16px;
+  border-radius: 10px;
+  background: #f6ead0;
+  border: 1px dashed #b79354;
+  text-align: center;
+  font-size: 14px;
+  color: #5b4e38;
+  margin-bottom: 14px;
+}
+
+.wa-code-hint {
+  font-size: 13px;
+  color: #5b4e38;
+  margin: 0 0 12px;
+}
+
+.wa-code-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.wa-code-chip {
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid #c9af7a;
+  background: #f4e6c6;
+  color: #21382e;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.wa-code-chip:hover { background: #e8d29e; border-color: #9c742c; }

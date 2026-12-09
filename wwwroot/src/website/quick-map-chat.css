@@ -1,0 +1,122 @@
+/* Thanh câu chat nhanh 1 chạm bên trong khung #quick-chat gốc */
+#quick-chat {
+  flex-wrap: wrap !important;
+}
+
+#qmc-phrases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  width: 100%;
+  margin-bottom: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(218, 182, 108, 0.24);
+}
+
+.qmc-chip {
+  appearance: none;
+  border: 1px solid rgba(218, 182, 108, 0.42);
+  background: rgba(24, 19, 13, 0.85);
+  color: #f3e4c3;
+  font-family: inherit;
+  font-size: 11.5px;
+  line-height: 1.25;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+  white-space: nowrap;
+}
+
+.qmc-chip:hover {
+  background: rgba(182, 138, 62, 0.34);
+  border-color: #eccb82;
+  color: #fff8e6;
+}
+
+.qmc-chip:active {
+  transform: scale(0.96);
+}
+
+/* Màn hình thông báo Bảo Trì / Mất kết nối máy chủ */
+#tto-maint-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(9, 7, 5, 0.88);
+}
+
+#tto-maint-overlay.tto-maint-hidden {
+  display: none !important;
+}
+
+.tto-maint-card {
+  width: min(400px, 100%);
+  padding: 24px 22px 20px;
+  border-radius: 14px;
+  border: 1px solid rgba(235, 196, 118, 0.65);
+  background:
+    radial-gradient(110% 55% at 50% 0%, rgba(206, 160, 74, 0.18), transparent 65%),
+    linear-gradient(180deg, rgba(34, 25, 18, 0.98), rgba(16, 12, 9, 0.99));
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 240, 198, 0.24);
+  text-align: center;
+}
+
+.tto-maint-kicker {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: rgba(226, 196, 134, 0.78);
+  margin-bottom: 6px;
+}
+
+.tto-maint-title {
+  margin: 0 0 10px;
+  font-size: 21px;
+  font-weight: 800;
+  color: #fce5ae;
+}
+
+.tto-maint-msg {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #e2d5bc;
+}
+
+.tto-maint-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tto-maint-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 16px;
+  border-radius: 9px;
+  border: 1px solid rgba(238, 198, 118, 0.72);
+  background: linear-gradient(180deg, #a87d36, #72521d);
+  color: #fff8e6;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.tto-maint-btn.secondary {
+  background: rgba(30, 22, 16, 0.9);
+  border-color: rgba(218, 182, 108, 0.4);
+  color: #e6d4b0;
+}
+
+.tto-maint-btn:hover {
+  filter: brightness(1.1);
+}

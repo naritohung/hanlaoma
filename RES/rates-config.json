@@ -1,0 +1,1434 @@
+{
+  "version": 1,
+  "gachaPools": {
+    "so_cap": {
+      "id": "so_cap",
+      "label": "Tàng Kinh Sơ Cấp",
+      "cost": 100,
+      "bulk": 10,
+      "bulkCost": 1000,
+      "dupRefund": 40,
+      "freeDaily": true,
+      "hideRates": false,
+      "vaoTuiTiers": [],
+      "entries": [
+        {
+          "id": "bi_tich_dan_linh",
+          "weight": 100,
+          "tier": "Nền tảng"
+        },
+        {
+          "id": "bi_tich_hoa_cau",
+          "weight": 150,
+          "tier": "Chủ động"
+        },
+        {
+          "id": "bi_tich_phong_nhan",
+          "weight": 150,
+          "tier": "Chủ động"
+        },
+        {
+          "id": "bi_tich_bang_thau",
+          "weight": 150,
+          "tier": "Chủ động"
+        },
+        {
+          "id": "bi_tich_dia_thich",
+          "weight": 150,
+          "tier": "Chủ động"
+        },
+        {
+          "id": "bi_tich_so_xich_chan",
+          "weight": 150,
+          "tier": "Chủ động"
+        },
+        {
+          "id": "bi_tich_kim_mang",
+          "weight": 150,
+          "tier": "Chủ động"
+        },
+        {
+          "id": "bi_tich_thanh_dang",
+          "weight": 150,
+          "tier": "Chủ động"
+        },
+        {
+          "id": "bi_tich_thuy_tien",
+          "weight": 150,
+          "tier": "Chủ động"
+        },
+        {
+          "id": "bi_tich_loi_xa",
+          "weight": 150,
+          "tier": "Chủ động"
+        },
+        {
+          "id": "bi_tich_ngu_kiem_thuat",
+          "weight": 150,
+          "tier": "Chủ động"
+        },
+        {
+          "id": "bi_tich_dinh_than",
+          "weight": 150,
+          "tier": "Chủ động"
+        },
+        {
+          "id": "bi_tich_kim_chung_trao",
+          "weight": 150,
+          "tier": "Chủ động"
+        },
+        {
+          "id": "bi_tich_su_tu_hong",
+          "weight": 150,
+          "tier": "Chủ động"
+        },
+        {
+          "id": "bi_tich_loi_chuong",
+          "weight": 70,
+          "tier": "Cấp trung"
+        }
+      ]
+    },
+    "trung_cap": {
+      "id": "trung_cap",
+      "label": "Tàng Kinh Trung Cấp",
+      "cost": 1000,
+      "bulk": 10,
+      "bulkCost": 10000,
+      "dupRefund": 40,
+      "freeDaily": false,
+      "hideRates": false,
+      "vaoTuiTiers": [],
+      "entries": [
+        {
+          "id": "bi_tich_loi_chuong",
+          "weight": 220,
+          "tier": "Trung cấp"
+        },
+        {
+          "id": "bi_tich_ngu_kiem_sat",
+          "weight": 165,
+          "tier": "Trung cấp"
+        },
+        {
+          "id": "bi_tich_huyet_kiem_tran",
+          "weight": 165,
+          "tier": "Trung cấp"
+        },
+        {
+          "id": "bi_tich_cuu_huyet_tran",
+          "weight": 70,
+          "tier": "Trung cấp"
+        },
+        {
+          "id": "bi_tich_bang_kiem_tran",
+          "weight": 70,
+          "tier": "Trung cấp"
+        },
+        {
+          "id": "bi_tich_tien_vu",
+          "weight": 60,
+          "tier": "Khá"
+        },
+        {
+          "id": "bi_tich_anh_ky_phu",
+          "weight": 60,
+          "tier": "Khá"
+        },
+        {
+          "id": "bi_tich_thanh_lam_kiem_tru",
+          "weight": 50,
+          "tier": "Hiếm"
+        },
+        {
+          "id": "bi_tich_kim_thuong_giang_the",
+          "weight": 50,
+          "tier": "Hiếm"
+        },
+        {
+          "id": "bi_tich_bang_kiem_luan",
+          "weight": 45,
+          "tier": "Hiếm"
+        },
+        {
+          "id": "bi_tich_tram_ma",
+          "weight": 45,
+          "tier": "Hiếm"
+        }
+      ]
+    },
+    "thuong_pham": {
+      "id": "thuong_pham",
+      "label": "Tàng Kinh Thượng Phẩm",
+      "cost": 5000,
+      "bulk": 10,
+      "bulkCost": 45000,
+      "dupRefund": 2000,
+      "freeDaily": false,
+      "hideRates": false,
+      "vaoTuiTiers": [
+        "Chính Đạo",
+        "Ma Đạo",
+        "Theo đạo",
+        "Thể Tu",
+        "Mị Tu",
+        "Nho Tu",
+        "Huyết Tu",
+        "Độc Tu",
+        "Thiền Tu",
+        "Mọi đạo"
+      ],
+      "entries": [
+        {
+          "id": "bi_tich_loi_chuong",
+          "weight": 70,
+          "tier": "Trung cấp"
+        },
+        {
+          "id": "bi_tich_ngu_kiem_sat",
+          "weight": 70,
+          "tier": "Trung cấp"
+        },
+        {
+          "id": "bi_tich_huyet_kiem_tran",
+          "weight": 70,
+          "tier": "Trung cấp"
+        },
+        {
+          "id": "bi_tich_cuu_huyet_tran",
+          "weight": 65,
+          "tier": "Trung cấp"
+        },
+        {
+          "id": "bi_tich_bang_kiem_tran",
+          "weight": 65,
+          "tier": "Trung cấp"
+        },
+        {
+          "id": "bi_tich_tien_vu",
+          "weight": 60,
+          "tier": "Trung cấp"
+        },
+        {
+          "id": "bi_tich_anh_ky_phu",
+          "weight": 60,
+          "tier": "Trung cấp"
+        },
+        {
+          "id": "bi_tich_thanh_lam_kiem_tru",
+          "weight": 55,
+          "tier": "Trung cấp"
+        },
+        {
+          "id": "bi_tich_kim_thuong_giang_the",
+          "weight": 55,
+          "tier": "Trung cấp"
+        },
+        {
+          "id": "bi_tich_bang_kiem_luan",
+          "weight": 55,
+          "tier": "Trung cấp"
+        },
+        {
+          "id": "bi_tich_tram_ma",
+          "weight": 55,
+          "tier": "Trung cấp"
+        },
+        {
+          "id": "bi_tich_loi_thuong_quan_dia",
+          "weight": 18,
+          "tier": "Mọi đạo"
+        },
+        {
+          "id": "bi_tich_bich_nguc_giang_dao",
+          "weight": 18,
+          "tier": "Mọi đạo"
+        },
+        {
+          "id": "bi_tich_ngu_loi_thuong_vu",
+          "weight": 18,
+          "tier": "Mọi đạo"
+        },
+        {
+          "id": "bi_tich_ngu_hoa_thuong_vu",
+          "weight": 18,
+          "tier": "Mọi đạo"
+        },
+        {
+          "id": "bi_tich_van_kiem_quy_tong",
+          "weight": 24,
+          "tier": "Chính Đạo"
+        },
+        {
+          "id": "bi_tich_phi_long_tai_thien",
+          "weight": 24,
+          "tier": "Chính Đạo"
+        },
+        {
+          "id": "bi_tich_kim_quang_cu_kiem",
+          "weight": 24,
+          "tier": "Chính Đạo"
+        },
+        {
+          "id": "bi_tich_nguyet_quang",
+          "weight": 15,
+          "tier": "Chính Đạo"
+        },
+        {
+          "id": "bi_tich_ngu_sac_than_chuong",
+          "weight": 15,
+          "tier": "Chính Đạo"
+        },
+        {
+          "id": "bi_tich_tieu_canh_kiem_tran",
+          "weight": 15,
+          "tier": "Chính Đạo"
+        },
+        {
+          "id": "bi_tich_ma_bao_an",
+          "weight": 24,
+          "tier": "Ma Đạo"
+        },
+        {
+          "id": "bi_tich_ma_hon_phe",
+          "weight": 24,
+          "tier": "Ma Đạo"
+        },
+        {
+          "id": "bi_tich_cuu_u_ma_trao",
+          "weight": 24,
+          "tier": "Ma Đạo"
+        },
+        {
+          "id": "bi_tich_huyet_nguyet_am_thuc",
+          "weight": 15,
+          "tier": "Ma Đạo"
+        },
+        {
+          "id": "bi_tich_am_huyet_ma_chuong",
+          "weight": 15,
+          "tier": "Ma Đạo"
+        },
+        {
+          "id": "bi_tich_huyet_nguyet_luan_liem",
+          "weight": 15,
+          "tier": "Ma Đạo"
+        },
+        {
+          "id": "bi_tich_cu_thach_thien_giang",
+          "weight": 24,
+          "tier": "Thể Tu"
+        },
+        {
+          "id": "bi_tich_ham_thien_thu",
+          "weight": 24,
+          "tier": "Thể Tu"
+        },
+        {
+          "id": "bi_tich_bang_son_quyen",
+          "weight": 24,
+          "tier": "Thể Tu"
+        },
+        {
+          "id": "bi_tich_xich_nhat_quyen_an",
+          "weight": 15,
+          "tier": "Thể Tu"
+        },
+        {
+          "id": "bi_tich_khai_bi_chuong",
+          "weight": 15,
+          "tier": "Thể Tu"
+        },
+        {
+          "id": "bi_tich_kim_long_phap_tuong",
+          "weight": 15,
+          "tier": "Thể Tu"
+        },
+        {
+          "id": "bi_tich_mong_diep_me_tran",
+          "weight": 24,
+          "tier": "Mị Tu"
+        },
+        {
+          "id": "bi_tich_hong_tu_doat_menh",
+          "weight": 24,
+          "tier": "Mị Tu"
+        },
+        {
+          "id": "bi_tich_thien_ma_lien_vu",
+          "weight": 24,
+          "tier": "Mị Tu"
+        },
+        {
+          "id": "bi_tich_ho_diep_phe_tam",
+          "weight": 15,
+          "tier": "Mị Tu"
+        },
+        {
+          "id": "bi_tich_diep_anh_bo",
+          "weight": 15,
+          "tier": "Mị Tu"
+        },
+        {
+          "id": "bi_tich_anh_dao_phong_tran",
+          "weight": 15,
+          "tier": "Mị Tu"
+        },
+        {
+          "id": "bi_tich_truc_gian_tam_tinh",
+          "weight": 24,
+          "tier": "Nho Tu"
+        },
+        {
+          "id": "bi_tich_thien_thu_giang_the",
+          "weight": 24,
+          "tier": "Nho Tu"
+        },
+        {
+          "id": "bi_tich_thanh_long_ngam_nho",
+          "weight": 24,
+          "tier": "Nho Tu"
+        },
+        {
+          "id": "bi_tich_chu_phe_dinh_toi",
+          "weight": 15,
+          "tier": "Nho Tu"
+        },
+        {
+          "id": "bi_tich_hao_nhien_thuan",
+          "weight": 15,
+          "tier": "Nho Tu"
+        },
+        {
+          "id": "bi_tich_thien_dia_vi_ky",
+          "weight": 15,
+          "tier": "Nho Tu"
+        },
+        {
+          "id": "bi_tich_huyet_chu_phe_mach",
+          "weight": 24,
+          "tier": "Huyết Tu"
+        },
+        {
+          "id": "bi_tich_huyet_te_ma_dong",
+          "weight": 24,
+          "tier": "Huyết Tu"
+        },
+        {
+          "id": "bi_tich_huyet_hai_phien_thien",
+          "weight": 24,
+          "tier": "Huyết Tu"
+        },
+        {
+          "id": "bi_tich_huyet_nguyet_am_thuc_huyet",
+          "weight": 15,
+          "tier": "Huyết Tu"
+        },
+        {
+          "id": "bi_tich_am_huyet_ma_chuong_huyet",
+          "weight": 15,
+          "tier": "Huyết Tu"
+        },
+        {
+          "id": "bi_tich_huyet_nguyet_luan_liem_huyet",
+          "weight": 15,
+          "tier": "Huyết Tu"
+        },
+        {
+          "id": "bi_tich_doan_truong_doc_trach",
+          "weight": 24,
+          "tier": "Độc Tu"
+        },
+        {
+          "id": "bi_tich_van_xa_quat_dia",
+          "weight": 24,
+          "tier": "Độc Tu"
+        },
+        {
+          "id": "bi_tich_thanh_xa_tho_tin",
+          "weight": 24,
+          "tier": "Độc Tu"
+        },
+        {
+          "id": "bi_tich_loan_kinh_co",
+          "weight": 15,
+          "tier": "Độc Tu"
+        },
+        {
+          "id": "bi_tich_ngu_doc_trieu_tong",
+          "weight": 15,
+          "tier": "Độc Tu"
+        },
+        {
+          "id": "bi_tich_cuu_doc_on_dich",
+          "weight": 15,
+          "tier": "Độc Tu"
+        },
+        {
+          "id": "bi_tich_hang_ma_tich_truong",
+          "weight": 24,
+          "tier": "Thiền Tu"
+        },
+        {
+          "id": "bi_tich_phap_luan_toan_chuong",
+          "weight": 24,
+          "tier": "Thiền Tu"
+        },
+        {
+          "id": "bi_tich_bach_bat_niem_chau",
+          "weight": 24,
+          "tier": "Thiền Tu"
+        },
+        {
+          "id": "bi_tich_van_phat_trieu_tong",
+          "weight": 15,
+          "tier": "Thiền Tu"
+        },
+        {
+          "id": "bi_tich_tran_ma_phan_chung",
+          "weight": 15,
+          "tier": "Thiền Tu"
+        },
+        {
+          "id": "bi_tich_dai_nhat_kim_cuong",
+          "weight": 15,
+          "tier": "Thiền Tu"
+        }
+      ]
+    },
+    "bi_dong": {
+      "id": "bi_dong",
+      "label": "Tàng Kinh Bị Động",
+      "cost": 500,
+      "bulk": 10,
+      "bulkCost": 5000,
+      "dupRefund": 40,
+      "freeDaily": true,
+      "hideRates": false,
+      "vaoTuiTiers": [],
+      "entries": [
+        {
+          "id": "bi_tich_kim_quang_chao",
+          "weight": 110,
+          "tier": "Thường"
+        },
+        {
+          "id": "bi_tich_moc_xuan",
+          "weight": 110,
+          "tier": "Thường"
+        },
+        {
+          "id": "bi_tich_tu_linh",
+          "weight": 100,
+          "tier": "Thường"
+        },
+        {
+          "id": "bi_tich_phong_hanh",
+          "weight": 100,
+          "tier": "Thường"
+        },
+        {
+          "id": "bi_tich_bang_tam",
+          "weight": 100,
+          "tier": "Thường"
+        },
+        {
+          "id": "bi_tich_moc_sinh",
+          "weight": 100,
+          "tier": "Thường"
+        },
+        {
+          "id": "bi_tich_ho_tam",
+          "weight": 70,
+          "tier": "Khá"
+        },
+        {
+          "id": "bi_tich_kiem_y",
+          "weight": 70,
+          "tier": "Khá"
+        },
+        {
+          "id": "bi_tich_hoa_mach",
+          "weight": 70,
+          "tier": "Khá"
+        },
+        {
+          "id": "bi_tich_tinh_tam",
+          "weight": 70,
+          "tier": "Khá"
+        },
+        {
+          "id": "bi_tich_tho_thuan",
+          "weight": 50,
+          "tier": "Hiếm"
+        },
+        {
+          "id": "bi_tich_ma_khi",
+          "weight": 50,
+          "tier": "Hiếm"
+        }
+      ]
+    }
+  },
+  "thanBinh": {
+    "cost": 10000,
+    "pityMax": 50,
+    "dupRefund": 3000,
+    "biAnRefund": 1000,
+    "requireRealm": "truc_co_1",
+    "entries": [
+      {
+        "id": "thanh_minh_kiem",
+        "bac": "hau",
+        "weight": 2
+      },
+      {
+        "id": "dan_hon_dang",
+        "bac": "hau",
+        "weight": 2
+      },
+      {
+        "id": "hang_ma_xu",
+        "bac": "hau",
+        "weight": 2
+      },
+      {
+        "id": "hong_lang",
+        "bac": "hau",
+        "weight": 2
+      },
+      {
+        "id": "bach_van_phat_tran",
+        "bac": "hau",
+        "weight": 2
+      },
+      {
+        "id": "huyet_dao",
+        "bac": "hau",
+        "weight": 2
+      },
+      {
+        "id": "phi_thuy_doc_ho",
+        "bac": "hau",
+        "weight": 2
+      },
+      {
+        "id": "o_kim_phat_chau",
+        "bac": "hau",
+        "weight": 2
+      },
+      {
+        "id": "bich_viem_tram_dao",
+        "bac": "hau",
+        "weight": 2
+      },
+      {
+        "id": "hoa_kim_thuong",
+        "bac": "trung",
+        "weight": 6
+      },
+      {
+        "id": "hac_vu_ma_phien",
+        "bac": "trung",
+        "weight": 6
+      },
+      {
+        "id": "bang_linh_kiem",
+        "bac": "trung",
+        "weight": 6
+      },
+      {
+        "id": "thanh_tieu_ngoc_cam",
+        "bac": "trung",
+        "weight": 6
+      },
+      {
+        "id": "hoang_loi_thuong",
+        "bac": "trung",
+        "weight": 6
+      },
+      {
+        "id": "pha_son_chuy",
+        "bac": "trung",
+        "weight": 6
+      },
+      {
+        "id": "huyet_kiem",
+        "bac": "trung",
+        "weight": 6
+      },
+      {
+        "id": "tung_van_dai_dao",
+        "bac": "trung",
+        "weight": 6
+      },
+      {
+        "id": "huyet_lien_tram",
+        "bac": "trung",
+        "weight": 6
+      },
+      {
+        "id": "dao_hoa_cham",
+        "bac": "trung",
+        "weight": 6
+      },
+      {
+        "id": "hao_nhien_truc_gian",
+        "bac": "trung",
+        "weight": 6
+      },
+      {
+        "id": "huyet_kich",
+        "bac": "trung",
+        "weight": 6
+      },
+      {
+        "id": "xa_nha_phi_dao",
+        "bac": "trung",
+        "weight": 6
+      },
+      {
+        "id": "kim_hoan_tich_truong",
+        "bac": "trung",
+        "weight": 6
+      },
+      {
+        "id": "bich_nguc_ta_dao",
+        "bac": "trung",
+        "weight": 6
+      },
+      {
+        "id": "luc_tinh_kiem",
+        "bac": "so",
+        "weight": 14
+      },
+      {
+        "id": "huyet_ma_liem",
+        "bac": "so",
+        "weight": 14
+      },
+      {
+        "id": "ma_tri_mac",
+        "bac": "so",
+        "weight": 14
+      },
+      {
+        "id": "phi_dao",
+        "bac": "so",
+        "weight": 14
+      },
+      {
+        "id": "tu_van_phien",
+        "bac": "so",
+        "weight": 14
+      },
+      {
+        "id": "sao_ngoc_luu",
+        "bac": "so",
+        "weight": 14
+      },
+      {
+        "id": "man_tuong_quyen_sao",
+        "bac": "so",
+        "weight": 14
+      },
+      {
+        "id": "huyen_thiet_trong_kiem",
+        "bac": "so",
+        "weight": 14
+      },
+      {
+        "id": "bach_loi_tien",
+        "bac": "so",
+        "weight": 14
+      },
+      {
+        "id": "mi_huong_linh",
+        "bac": "so",
+        "weight": 14
+      },
+      {
+        "id": "thanh_xa_truong",
+        "bac": "so",
+        "weight": 14
+      },
+      {
+        "id": "tu_kim_bat",
+        "bac": "so",
+        "weight": 14
+      },
+      {
+        "id": "huyet_ma_phu",
+        "bac": "so",
+        "weight": 14
+      },
+      {
+        "id": "cung_linh",
+        "bac": "so",
+        "weight": 14
+      },
+      {
+        "id": "huyen_thiet_phu",
+        "bac": "so",
+        "weight": 14
+      },
+      {
+        "id": "bi_an",
+        "bac": "lk",
+        "weight": 35
+      }
+    ],
+    "biAnPool": [
+      {
+        "id": "quat_phong",
+        "weight": 10,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "id": "thiet_cot_nha_no",
+        "weight": 10,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "id": "luc_doc_cham",
+        "weight": 10,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "id": "truc_tieu",
+        "weight": 10,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "id": "xich_viem_song_kich",
+        "weight": 10,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "id": "nhuyen_tien",
+        "weight": 10,
+        "minQty": 1,
+        "maxQty": 1
+      }
+    ]
+  },
+  "boxes": {
+    "hop_van_bao": {
+      "id": "hop_van_bao",
+      "name": "Hộp Vạn Bảo",
+      "slots": [
+        {
+          "ten": "Y bào",
+          "khoa": true,
+          "items": [
+            {
+              "id": "nam_luyen_khi_huyet_anh",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "nam_luyen_khi_bach_y",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "nam_luyen_khi_tu_quang",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "nu_luyen_khi_hac_y",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "nu_luyen_khi_thanh_y",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "nu_luyen_khi_y_nu",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            }
+          ]
+        },
+        {
+          "ten": "Vũ khí Trúc Cơ Sơ Kỳ",
+          "khoa": true,
+          "items": [
+            {
+              "id": "luc_tinh_kiem",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "cung_linh",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "huyet_ma_liem",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "phi_dao",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "sao_ngoc_luu",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "bach_loi_tien",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "huyen_thiet_phu",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "huyet_ma_phu",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "ma_tri_mac",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "man_tuong_quyen_sao",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "mi_huong_linh",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "huyen_thiet_trong_kiem",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "thanh_xa_truong",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "tu_kim_bat",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            }
+          ]
+        },
+        {
+          "ten": "Vũ khí Luyện Khí tầng 10",
+          "khoa": true,
+          "items": [
+            {
+              "id": "quat_phong",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "thiet_cot_nha_no",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "luc_doc_cham",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "truc_tieu",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "xich_viem_song_kich",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "nhuyen_tien",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            }
+          ]
+        }
+      ]
+    },
+    "ruong_khoi_loi": {
+      "id": "ruong_khoi_loi",
+      "name": "Rương Khôi Lỗi",
+      "slots": [
+        {
+          "ten": "Khôi lỗi",
+          "khoa": false,
+          "items": [
+            {
+              "id": "khoi_loi_bich_moc",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "khoi_loi_huyen_thiet",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "khoi_loi_yeu_cot",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "thi_khoi_thanh",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "thi_khoi_dong",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "thi_khoi_bach",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            }
+          ]
+        }
+      ]
+    },
+    "ruong_phi_hanh": {
+      "id": "ruong_phi_hanh",
+      "name": "Rương Phi Hành",
+      "slots": [
+        {
+          "ten": "Pháp khí phi hành",
+          "khoa": false,
+          "items": [
+            {
+              "id": "kim_phi_kiem",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "tham_than",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "huyet_nguyet_ung",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            }
+          ]
+        }
+      ]
+    },
+    "hop_qua_tan_thu": {
+      "id": "hop_qua_tan_thu",
+      "name": "Hộp Quà Tân Thủ",
+      "slots": [
+        {
+          "ten": "Quà tân thủ",
+          "khoa": true,
+          "items": [
+            {
+              "id": "nguu_sung",
+              "weight": 25,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "nanh_ho",
+              "weight": 25,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "manh_yeu_dan_cap_3",
+              "weight": 25,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "linh_thach",
+              "weight": 25,
+              "minQty": 2000,
+              "maxQty": 3000
+            }
+          ]
+        }
+      ]
+    },
+    "hop_y_phuc": {
+      "id": "hop_y_phuc",
+      "name": "Hộp Y Phục",
+      "slots": [
+        {
+          "ten": "Y bào",
+          "khoa": true,
+          "items": [
+            {
+              "id": "nam_luyen_khi_huyet_anh",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "nam_luyen_khi_bach_y",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "nam_luyen_khi_tu_quang",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "nu_luyen_khi_hac_y",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "nu_luyen_khi_thanh_y",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "nu_luyen_khi_y_nu",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            }
+          ]
+        }
+      ]
+    },
+    "hop_ngoai_trang": {
+      "id": "hop_ngoai_trang",
+      "name": "Hộp Ngoại Trang",
+      "slots": [
+        {
+          "ten": "Ngoại Trang",
+          "khoa": false,
+          "items": [
+            {
+              "id": "nam_luyen_khi_huyet_anh",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "nam_luyen_khi_bach_y",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "nam_luyen_khi_tu_quang",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "nu_luyen_khi_hac_y",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "nu_luyen_khi_thanh_y",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "nu_luyen_khi_y_nu",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            }
+          ]
+        }
+      ]
+    },
+    "hop_bi_tich_hau_ky": {
+      "id": "hop_bi_tich_hau_ky",
+      "name": "Hộp Bí Tịch Hậu Kỳ (Đủ 8 Phái)",
+      "slots": [
+        {
+          "ten": "Bí tịch Hậu Kỳ",
+          "khoa": true,
+          "items": [
+            {
+              "id": "bi_tich_tieu_canh_kiem_tran",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "bi_tich_huyet_nguyet_luan_liem",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "bi_tich_anh_dao_phong_tran",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "bi_tich_kim_long_phap_tuong",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "bi_tich_thien_dia_vi_ky",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "bi_tich_huyet_nguyet_luan_liem_huyet",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "bi_tich_cuu_doc_on_dich",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            },
+            {
+              "id": "bi_tich_dai_nhat_kim_cuong",
+              "weight": 10,
+              "minQty": 1,
+              "maxQty": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "skillUpgrade": {
+    "maxOpenTier": 6,
+    "pityMax": 5,
+    "requireRealm": "truc_co_1",
+    "consumeMaterials": false,
+    "tiers": [
+      {
+        "tier": 1,
+        "costStones": 500,
+        "successRatePct": 100.0,
+        "requireRealm": "truc_co_1",
+        "materials": []
+      },
+      {
+        "tier": 2,
+        "costStones": 1000,
+        "successRatePct": 95.0,
+        "requireRealm": "truc_co_1",
+        "materials": []
+      },
+      {
+        "tier": 3,
+        "costStones": 2000,
+        "successRatePct": 90.0,
+        "requireRealm": "truc_co_1",
+        "materials": []
+      },
+      {
+        "tier": 4,
+        "costStones": 5000,
+        "successRatePct": 80.0,
+        "requireRealm": "truc_co_1",
+        "materials": [
+          {
+            "id": "yeu_dan_cap_3",
+            "qty": 1
+          },
+          {
+            "id": "thu_hon_3",
+            "qty": 1
+          }
+        ]
+      },
+      {
+        "tier": 5,
+        "costStones": 8000,
+        "successRatePct": 70.0,
+        "requireRealm": "truc_co_1",
+        "materials": []
+      },
+      {
+        "tier": 6,
+        "costStones": 12000,
+        "successRatePct": 60.0,
+        "requireRealm": "truc_co_1",
+        "materials": []
+      },
+      {
+        "tier": 7,
+        "costStones": 30000,
+        "successRatePct": 50.0,
+        "requireRealm": "truc_co_2",
+        "materials": [
+          {
+            "id": "yeu_dan_cap_4",
+            "qty": 1
+          },
+          {
+            "id": "yeu_huyet_cap_4",
+            "qty": 1
+          }
+        ]
+      },
+      {
+        "tier": 8,
+        "costStones": 45000,
+        "successRatePct": 40.0,
+        "requireRealm": "truc_co_2",
+        "materials": []
+      },
+      {
+        "tier": 9,
+        "costStones": 80000,
+        "successRatePct": 30.0,
+        "requireRealm": "truc_co_3",
+        "materials": [
+          {
+            "id": "yeu_dan_cap_5",
+            "qty": 1
+          },
+          {
+            "id": "ngu_hanh_thao",
+            "qty": 1
+          }
+        ]
+      },
+      {
+        "tier": 10,
+        "costStones": 250000,
+        "successRatePct": 25.0,
+        "requireRealm": "truc_co_3",
+        "materials": [
+          {
+            "id": "yeu_dan_cap_6",
+            "qty": 1
+          },
+          {
+            "id": "yeu_huyet_cap_6",
+            "qty": 1
+          },
+          {
+            "id": "thu_hon_6",
+            "qty": 1
+          }
+        ]
+      }
+    ]
+  },
+  "brewMerge": [
+    {
+      "id": "ghep_yeu_dan",
+      "name": "Ghép Yêu Đan Cấp 3",
+      "outputId": "yeu_dan_cap_3",
+      "normalRatePct": 70.0,
+      "phuRatePct": 100.0,
+      "phuQty": 3
+    },
+    {
+      "id": "ghep_yeu_dan_4",
+      "name": "Ghép Yêu Đan Cấp 4",
+      "outputId": "yeu_dan_cap_4",
+      "normalRatePct": 70.0,
+      "phuRatePct": 100.0,
+      "phuQty": 3
+    },
+    {
+      "id": "ghep_yeu_dan_5",
+      "name": "Ghép Yêu Đan Cấp 5",
+      "outputId": "yeu_dan_cap_5",
+      "normalRatePct": 70.0,
+      "phuRatePct": 100.0,
+      "phuQty": 3
+    }
+  ],
+  "forge": {
+    "globalSuccessRatePct": 100.0,
+    "stoneMultiplier": 1.0,
+    "oreMultiplier": 1.0,
+    "consumeOreOnFail": false,
+    "overrides": []
+  },
+  "breakthrough": {
+    "trucCoNormalPct": 70.0,
+    "trucCoPhuPct": 100.0,
+    "trucCoPhuQty": 5,
+    "hauKyNormalPct": 70.0,
+    "hauKyPhuPct": 100.0,
+    "hauKyPhuQty": 10,
+    "ketDanNormalPct": 60.0,
+    "ketDanPhuPct": 100.0,
+    "ketDanPhuQty": 10
+  }
+}

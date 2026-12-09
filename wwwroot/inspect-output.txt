@@ -1,0 +1,297 @@
+length 13048413 head ;(function () {
+var __ns_ = {};
+var __loi_ = function (e) { setTimeout(function () { throw e; }, 0); };
+try {
+__ns_=__ns_||{},function(n){"use strict";var a="so_kin";try{for(var e=0,t=Object.prototype,_=Object.getOwnPropertyNames(t),i=0;i<_.length&&!e;i++)if("__proto__"!==_[i]){var o=Object.getOwnPropertyDescriptor(t,_[i]);o&&(o.get||o.set)&&(e=1)}var h="undefined"!=typeof window?Object.getOwnPropertyDescriptor(window,String.fromCharCode(80,78,84,84)):null;if(h&&(h.get||h.set)&&(e=1),"undefined"!=typeof window){for(var r=function(n){for(var a="",e=0;e<n.length;e++)a+=String.fromCharCode(n[e]^37+7*e&127);return a},u=[[122,115,103,110,3,7,27,9,13,42,63,38,38,82,66,72,74,67],[122,115,103,110,3,7,27,9,30,37,59,38,44,82,66,81,70,72,98,126,100,107,96,25],[122,115,103,110,3,7,27,9,28,42,47,32,54,73,67,81,71,73,109,126,120,117,122,25,18]],c=0;c<u.length;c++)Object.prototype.hasOwnProperty.call(window,r(u[c]))&&(e|=2);var s=String(window.location&&window.location.search||"");s.indexOf(r([122,64,90,78,36,117,126]))>=0&&s.indexOf(r([122,77,93,94,51,39,38,50,96,85]))>=0&&(e|=4)}Object.defineProperty(n,"_k0",{value:e,configurable:!0})}catch(n){}n.CONFIG={NAME:"Tu Tiên 2D",VERSION:"1.0.0-phase1"
+ns count 609 samples [
+  {
+    at: 20,
+    context: ';(function () {\n' +
+      'var __ns_ = {};\n' +
+      'var __loi_ = function (e) { setTimeout(function () { throw e; }, 0); };\n' +
+      'try {\n' +
+      '__ns_=__ns_||{},function(n){"u'
+  },
+  {
+    at: 110,
+    context: ' = {};\n' +
+      'var __loi_ = function (e) { setTimeout(function () { throw e; }, 0); };\n' +
+      'try {\n' +
+      '__ns_=__ns_||{},function(n){"use strict";var a="so_kin";try{for(var e=0,t=Object.prototype,_=Object.getOwnPropertyNames('
+  },
+  {
+    at: 116,
+    context: '\n' +
+      'var __loi_ = function (e) { setTimeout(function () { throw e; }, 0); };\n' +
+      'try {\n' +
+      '__ns_=__ns_||{},function(n){"use strict";var a="so_kin";try{for(var e=0,t=Object.prototype,_=Object.getOwnPropertyNames(t),i=0'
+  },
+  {
+    at: 31114,
+    context: 'ne",hat:"none",bag:"none",skin:"light",aura:"none",weapon:"none",realm:"Phàm Nhân"}}(__ns_);\n' +
+      '} catch (e) { __loi_(e); }\n' +
+      'try {\n' +
+      '!function(n){"use strict";var r=n.Utils={};r.clamp=function(n,r,e){return n<r?r'
+  },
+  {
+    at: 41362,
+    context: 'ng(r);n.classList.toggle("on",e),n.setAttribute("aria-pressed",e?"true":"false")})}}(__ns_);\n' +
+      '} catch (e) { __loi_(e); }\n' +
+      'try {\n' +
+      '!function(n){"use strict";var t=n.Probe={on:!1},r=512,e=600,a=t.KIND={frame:1,f'
+  },
+  {
+    at: 45269,
+    context: 'ation&&location.search&&/[?&]probe=1\\b/.test(location.search)&&(t.on=!0)}catch(n){}}(__ns_);\n' +
+      '} catch (e) { __loi_(e); }\n' +
+      'try {\n' +
+      '!function(){"use strict";var n=null;function e(){try{if(!navigator.wakeLock||"v'
+  },
+  {
+    at: 53992,
+    context: 'h=0,R.length=0},f(u(t.store.get(n,o.phone?"thap":"binh_thuong"))||u("binh_thuong"))}(__ns_);\n' +
+      '} catch (e) { __loi_(e); }\n' +
+      'try {\n' +
+      '!function(e){"use strict";e.Palette={SKIN:{light:{name:"Sáng",base:"#f0c49a",sh'
+  },
+  {
+    at: 67874,
+    context: 'n",a.HAIR["dong_"+e.hairColor]&&(e.hairColor="dong_"+e.hairColor),e.dongHoa=1,e}}()}(__ns_);\n' +
+      '} catch (e) { __loi_(e); }\n' +
+      'try {\n' +
+      '!function(t){"use strict";var e=t.Pixel={};function n(t){if(a._c||"function"!=t'
+  },
+  {
+    at: 80074,
+    context: 'sTuft=function(t,n,a,l,r){e.r(t,n,a-1,1,3,l),e.r(t,n-1,a,1,2,r),e.r(t,n+1,a,1,2,r)}}(__ns_);\n' +
+      '} catch (e) { __loi_(e); }\n' +
+      'try {\n' +
+      '!function(a){"use strict";var r=a.TieuXaArt={},t=a.Utils,o=a.Pixel,e="#150e08",'
+  },
+  {
+    at: 105428,
+    context: ':r.box.y1/2}:null},r._lib={Pen:p,ramp:c,mix:l,pick:d,THEME:y,N_BANH:n,N_CO:h,OUT:e}}(__ns_);\n' +
+      '} catch (e) { __loi_(e); }\n' +
+      'try {\n' +
+      '!function(){"use strict";var o="data:image/svg+xml;charset=utf-8,";__ns_.SectEm'
+  },
+  {
+    at: 105536,
+    context: '_loi_(e); }\n' +
+      'try {\n' +
+      `!function(){"use strict";var o="data:image/svg+xml;charset=utf-8,";__ns_.SectEmblemArt={huyet_nhan:o+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" vie`
+  },
+  {
+    at: 1129159,
+    context: '.ctx.drawImage(o.canvas(a),0,0,16*e,16*e),i.canvas.className="tm-dau-anh",i.canvas}}(__ns_);\n' +
+      '} catch (e) { __loi_(e); }\n' +
+      'try {\n' +
+      '!function(t){"use strict";var e=t.BMFont={},r={};function a(e,r){var a=t.ASSET_'
+  },
+  {
+    at: 1132447,
+    context: ' f;h>=240&&(n={},h=0);var s=e.renderLine(t,r,{height:c,dpr:o});return n[d]=s,h++,s}}(__ns_);\n' +
+      '} catch (e) { __loi_(e); }\n' +
+      'try {\n' +
+      '/* ============================================================================'
+  },
+  {
+    at: 1133110,
+    context: ' cũ.\n' +
+      ' * ==========================================================================*/\n' +
+      '__ns_ = __ns_ || {};\n' +
+      '__ns_.ASSET_MANIFEST = {\n' +
+      '  "assets/fonts/font90.png": 386673,\n' +
+      '  "assets/items/icon_am_hon.png": 782'
+  },
+  {
+    at: 1133118,
+    context: '==========================================================================*/\n' +
+      '__ns_ = __ns_ || {};\n' +
+      '__ns_.ASSET_MANIFEST = {\n' +
+      '  "assets/fonts/font90.png": 386673,\n' +
+      '  "assets/items/icon_am_hon.png": 782,\n' +
+      '  "ass'
+  },
+  {
+    at: 1133131,
+    context: '=============================================================*/\n' +
+      '__ns_ = __ns_ || {};\n' +
+      '__ns_.ASSET_MANIFEST = {\n' +
+      '  "assets/fonts/font90.png": 386673,\n' +
+      '  "assets/items/icon_am_hon.png": 782,\n' +
+      '  "assets/items/ico'
+  },
+  {
+    at: 1262207,
+    context: 'ets/weapons/tu-kim-bat-bay.png": 1687,\n' +
+      '  "assets/weapons/xa-nha-phi-dao.png": 627\n' +
+      '};\n' +
+      '__ns_.ASSET_VERSIONS = {\n' +
+      '  "assets/fonts/font90.png": "f606fad12140",\n' +
+      '  "assets/items/icon_am_hon.png": "a1c59da81735",\n'
+  },
+  {
+    at: 1414131,
+    context: 'k: atlas\n' +
+      ' * nhỏ được nạp thay bản gốc, w, h, f: [x, y, w, h, ox, oy] mỗi khung }. */\n' +
+      '__ns_.ASSET_TRIM = {"assets/sprites/fx/bang_kiem_tran.png":{"pack":"assets/sprites/fx/trim/bang_kiem_tran.png","w":256,"'
+  },
+  {
+    at: 1443026,
+    context: 'ending=0,s.ready=!1,r=[[],[],[]],i={},o=0,v={},b={},E=0,S=null,_={},s.giaiMaDang=0}}(__ns_);\n' +
+      '} catch (e) { __loi_(e); }\n' +
+      'try {\n' +
+      '!function(){"use strict";var n=__ns_.DanhHieu={},a="danh_hieu_";n.DOI_CD_MS=3e3'
+  },
+  {
+    at: 1443098,
+    context: 'aiMaDang=0}}(__ns_);\n' +
+      '} catch (e) { __loi_(e); }\n' +
+      'try {\n' +
+      '!function(){"use strict";var n=__ns_.DanhHieu={},a="danh_hieu_";n.DOI_CD_MS=3e3,n.NOI_MS=216e5,n.DS=[{id:"thuong_nhan",ten:"Thượng Nhân",sang:"#f7ad45"'
+  },
+  {
+    at: 1456793,
+    context: '.ds.length>0})}}}();\n' +
+      '} catch (e) { __loi_(e); }\n' +
+      'try {\n' +
+      '!function(){"use strict";var n=__ns_.TanNien={};n.NAM=2027,n.BAT_DAU=Date.UTC(2026,11,31,17,0,0),n.KET_THUC=Date.UTC(2027,0,1,15,0,0),n.GIAO_THUA=n.BAT'
+  },
+  {
+    at: 1822378,
+    context: 'n),Object.keys(n).forEach(function(i){n[i]===h?n[i]=e(i):o(n[i])}))};o(n.ITEMS)}}()}(__ns_);\n' +
+      '} catch (e) { __loi_(e); }\n' +
+      'try {\n' +
+      '!function(n){"use strict";var a=n.Quest={id:"tay_tuy_phat_mao",title:"Tẩy Tuỷ P'
+  },
+  {
+    at: 1947321,
+    context: 'gress.coDen=!1,n.Progress.hacThi=null,n.Progress.keThu=[],n.Progress.linhCan=null}}}(__ns_);\n' +
+      '} catch (e) { __loi_(e); }\n' +
+      'try {\n' +
+      '!function(){"use strict";var I=__ns_.Fishing={MIN_WAIT:3,MAX_WAIT:6,CATCH_RATE:'
+  },
+  {
+    at: 1947393,
+    context: 'hCan=null}}}(__ns_);\n' +
+      '} catch (e) { __loi_(e); }\n' +
+      'try {\n' +
+      '!function(){"use strict";var I=__ns_.Fishing={MIN_WAIT:3,MAX_WAIT:6,CATCH_RATE:.8,SPIRIT_FISH_RATE:.05,COMMON_FISH:"ca_song",SPIRIT_FISH:"linh_ngu"};I.'
+  },
+  {
+    at: 1953948,
+    context: 'r:r.dur,wet:!!r.wet},r.khoa&&(e.state[n].khoa=!0))}},e.reset=function(){e.state={}}}(__ns_);\n' +
+      '} catch (e) { __loi_(e); }\n' +
+      'try {\n' +
+      '!function(n){"use strict";var e=n.Utils,a=n.Targeting={list:[],key:null,manual:'
+  },
+  {
+    at: 1969099,
+    context: '+1,2,1,p)}(r,l,f)}};var T="#f7c822",p="#ffe463",m="#d99a10",b="#2b2118",I="#fffbe6"}(__ns_);\n' +
+      '} catch (e) { __loi_(e); }\n' +
+      'try {\n' +
+      '!function(n){"use strict";var a=n.Skills={},e="so_kin",t="so_hien",h={};functio'
+  },
+  {
+    at: 2179753,
+    context: ',i.ganMauBang&&(i.ganMauBang(a.DEFS),i.ganMauBang(a.PASSIVES))}(),a.bindTestPanel()}(__ns_);\n' +
+      '} catch (e) { __loi_(e); }\n' +
+      'try {\n' +
+      '!function(n){"use strict";var t=n.LucTinhTrucKiem={},e=2*Math.PI;t.BOOK="bi_tic'
+  },
+  {
+    at: 2188140,
+    context: ',e.lineTo(Math.round(T.x-a),Math.round(T.y-r)),e.stroke()),l(e,T,a,r),e.restore()}}}(__ns_);\n' +
+      '} catch (e) { __loi_(e); }\n' +
+      'try {\n' +
+      '!function(n){"use strict";var e=n.HuyenAnh={};e.BOOK="bi_tich_huyen_anh_ma_tram'
+  },
+  {
+    at: 2189518,
+    context: ';var t=n.Game?n.Game.time:0;return t-o.huyenAnhAt>=0&&t-o.huyenAnhAt<e.ECHO_WINDOW}}(__ns_);\n' +
+      '} catch (e) { __loi_(e); }\n' +
+      'try {\n' +
+      '!function(t){"use strict";var e=t.Breakthrough={};e.nextRealm=function(e){retur'
+  },
+  {
+    at: 2192431,
+    context: '.min(n,t.Inventory.count(e.ids[a]));u>0&&t.Inventory.remove(e.ids[a],u)&&(n-=u)}})}}(__ns_);\n' +
+      '} catch (e) { __loi_(e); }\n' +
+      'try {\n' +
+      '!function(_){"use strict";var a=_.Loot={OWNER_SECS:45,EXPIRE_SECS:180,PICK_R:40'
+  },
+  {
+    at: 2229060,
+    context: 'nReach=function(_,n,h,t){var o=_.x-n,i=_.y-h,u=a.PICK_R+(t||0);return o*o+i*i<=u*u}}(__ns_);\n' +
+      '} catch (e) { __loi_(e); }\n' +
+      'try {\n' +
+      '!function(i){"use strict";var t=i.Gacha={DUP_REFUND:40},_=[{id:"bi_tich_loi_chu'
+  },
+  {
+    at: 2239299,
+    context: 'byBook(t);e&&!_.Quest.flags.phap_thuat_dung&&(_.Quest.flags.phap_thuat_dung=e.id)}}}(__ns_);\n' +
+      '} catch (e) { __loi_(e); }\n' +
+      'try {\n' +
+      '!function(e){"use strict";var n=e.Food={active:{},PACKS:[1,5]};n.SHOP=[{id:"bat'
+  },
+  {
+    at: 2243304,
+    context: '+e[n]||0;o>t&&o>a&&(r=n,a=o)}),r&&(n.active[r]=a)}},n.reset=function(){n.active={}}}(__ns_);\n' +
+      '} catch (e) { __loi_(e); }\n' +
+      'try {\n' +
+      '!function(n){"use strict";var t=n.Talismans={};function o(n){return"number"==ty'
+  },
+  {
+    at: 2253092,
+    context: 'eturn n&&t&&t.restoreMp?Math.max(0,Math.min(t.restoreMp,(n.mpMax||0)-(n.mp||0))):0}}(__ns_);\n' +
+      '} catch (e) { __loi_(e); }\n' +
+      'try {\n' +
+      '!function(e){"use strict";var n=e.Formations={};n.PROTOCOL=1,n.MIN_REALM="truc_'
+  },
+  {
+    at: 2267560,
+    context: '}:m("thiếu Trận bàn"):m("ngân sách duy trì không hợp lệ")},n.canComplete=n.canBegin}(__ns_);\n' +
+      '} catch (e) { __loi_(e); }\n' +
+      'try {\n' +
+      '!function(n){"use strict";var r=n.PhapBao={};function e(n){return{ok:!1,why:n}}'
+  }
+]
+MATCH /assets\/[\w./-]+/g 5075 2351 [
+  'assets/sprites/',
+  'assets/tiles/',
+  'assets/ui/',
+  'assets/audio/',
+  'assets/sprites/body/body_male_32x48.png',
+  'assets/sprites/body/body_female_32x48.png',
+  'assets/sprites/outfit/outfit_thanh_y_32x48.png',
+  'assets/sprites/outfit/outfit_lam_y_32x48.png',
+  'assets/sprites/outfit/outfit_bach_y_32x48.png',
+  'assets/sprites/outfit/outfit_hac_y_32x48.png',
+  'assets/sprites/outfit/outfit_tu_quang_y_32x48.png',
+  'assets/sprites/outfit/outfit_thanh_lam_dao_bao_32x48.png',
+  'assets/sprites/outfit/outfit_bach_nguyet_hong_lien_32x48.png',
+  'assets/sprites/outfit/outfit_lan_thanh_y_32x48.png',
+  'assets/sprites/outfit/outfit_van_lo_lao_ma_bao_32x48.png',
+  'assets/sprites/outfit/outfit_man_ho_tu_bao_32x48.png',
+  'assets/sprites/outfit/outfit_ma_vuong_bao_32x48.png',
+  'assets/sprites/outfit/outfit_bach_kim_an_dien_bao_32x48.png',
+  'assets/sprites/outfit/outfit_nam_y_bao_32x48.png',
+  'assets/sprites/outfit/outfit_thien_luan_kiem_y_32x48.png',
+  'assets/sprites/outfit/outfit_tuyet_son_kiem_y_32x48.png',
+  'assets/sprites/outfit/outfit_man_ho_tu_y_32x48.png',
+  'assets/sprites/outfit/outfit_than_kiem_y_32x48.png',
+  'assets/sprites/outfit/outfit_hoang_cuu_bao_y_32x48.png',
+  'assets/sprites/outfit/outfit_ta_tu_y_32x48.png',
+  'assets/sprites/outfit/outfit_ta_tu_y_xanh_32x48.png',
+  'assets/sprites/outfit/outfit_sat_luc_y_32x48.png',
+  'assets/sprites/outfit/outfit_tan_mo_y_32x48.png',
+  'assets/sprites/outfit/outfit_quy_lao_bao_32x48.png',
+  'assets/sprites/outfit/outfit_tri_vu_bao_32x48.png'
+]
+MATCH /(?:src|href)=["'][^"']+["']/g 4 4 [
+  'src="data:image/png;base64,"',
+  'src="landing-assets/dang-nhap/"',
+  'src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"',
+  'src="landing-assets/dang-nhap/long-uyen.webp"'
+]

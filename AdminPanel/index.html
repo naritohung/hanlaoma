@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MANAGER TUTIEN2D — Quản Trị Máy Chủ</title>
+<link rel="stylesheet" href="app.css?v=5">
+</head>
+<body>
+
+<div id="offlineOverlay" class="offline-overlay" hidden>
+  <div class="offline-card">
+    <div class="offline-head">
+      <img src="bearlogo.png" alt="BEAR DEV" class="offline-logo" onerror="this.style.display='none'">
+      <div>
+        <h2>MANAGER TUTIEN2D</h2>
+        <span class="offline-pill"><i class="dot-off"></i> Chưa kết nối Local IPC</span>
+      </div>
+    </div>
+    <p id="offlineMsg" class="offline-desc">Máy chủ <strong>TuTien2D_Server</strong> hiện chưa chạy hoặc đang khởi động. Bấm nút bên dưới để tự bật máy chủ và kết nối tự động.</p>
+    <div class="offline-actions">
+      <button type="button" id="btnStartSrv" class="btn btn-primary btn-lg">Khởi động TuTien2D_Server</button>
+      <button type="button" id="btnReconnect" class="btn btn-ghost btn-lg">Thử kết nối lại</button>
+    </div>
+    <div class="offline-foot">Bản quyền thuộc beardev · Kết nối nội bộ qua Windows Named Pipe (không mở cổng web)</div>
+  </div>
+</div>
+
+<div id="appShell" class="app-shell">
+  <aside class="master-sidebar" id="masterSidebar">
+    <div class="sb-brand">
+      <div class="sb-logo" title="MANAGER TUTIEN2D">
+        <img src="bearlogo.png" alt="BEAR DEV" onerror="this.style.display='none'">
+      </div>
+      <div class="sb-brand-txt">
+        <strong>MANAGER TUTIEN2D</strong>
+        <span>Quản trị máy chủ</span>
+      </div>
+      <button type="button" id="btnCollapseSb" class="sb-collapse-btn" title="Thu gọn / Mở rộng menu">
+        <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+    </div>
+
+    <nav class="sb-nav" id="masterNav">
+      <div class="sb-sec">Tổng quan</div>
+      <button type="button" class="sb-item on" data-nav="dash">
+        <span class="sb-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg></span>
+        <span class="sb-lbl">Bảng điều khiển</span>
+      </button>
+      <button type="button" class="sb-item" data-nav="taikhoan">
+        <span class="sb-ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.4 1.7-2 3-2s2.4.6 3 2"/><path d="M14 10h4M14 14h3"/></svg></span>
+        <span class="sb-lbl">Tài khoản</span>
+        <em id="cnt_taikhoan" class="sb-cnt" hidden>0</em>
+      </button>
+      <button type="button" class="sb-item" data-nav="nguoichoi">
+        <span class="sb-ico"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <span class="sb-lbl">Nhân vật</span>
+        <em id="cnt_nguoichoi" class="sb-cnt" hidden>0</em>
+      </button>
+
+      <div class="sb-sec">Vận hành</div>
+      <button type="button" class="sb-item" data-nav="boss">
+        <span class="sb-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span>
+        <span class="sb-lbl">Boss Thế Giới</span>
+        <em id="cnt_boss" class="sb-cnt" hidden>0</em>
+      </button>
+      <button type="button" class="sb-item" data-nav="giftcode">
+        <span class="sb-ico"><svg viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg></span>
+        <span class="sb-lbl">Giftcode</span>
+        <em id="cnt_gift" class="sb-cnt" hidden>0</em>
+      </button>
+      <button type="button" class="sb-item" data-nav="sect">
+        <span class="sb-ico"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+        <span class="sb-lbl">Tông Môn</span>
+        <em id="cnt_sect" class="sb-cnt" hidden>0</em>
+      </button>
+      <button type="button" class="sb-item" data-nav="rates">
+        <span class="sb-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6M5.6 5.6l4.2 4.2M14.2 14.2l4.2 4.2M18.4 5.6l-4.2 4.2M9.8 14.2l-4.2 4.2"/></svg></span>
+        <span class="sb-lbl">Vòng Quay &amp; Đập Đồ</span>
+      </button>
+
+      <div class="sb-sec">Dữ liệu &amp; Tài nguyên</div>
+      <button type="button" class="sb-item" data-nav="gamedata">
+        <span class="sb-ico"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></span>
+        <span class="sb-lbl">Dữ liệu Game</span>
+      </button>
+      <button type="button" class="sb-item" data-nav="res">
+        <span class="sb-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span>
+        <span class="sb-lbl">Tài nguyên (RES)</span>
+        <em id="cnt_res" class="sb-cnt" hidden>0</em>
+      </button>
+      <button type="button" class="sb-item" data-nav="anticheat">
+        <span class="sb-ico"><svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></span>
+        <span class="sb-lbl">Phiên WS &amp; Anti-Cheat</span>
+        <em id="cnt_ac" class="sb-cnt warn" hidden>0</em>
+      </button>
+    </nav>
+
+    <div class="sb-footer">
+      <div class="bear-sig-card">
+        <img src="bearlogo.png" alt="BEAR DEV" class="bear-sig-logo" onerror="this.style.display='none'">
+        <div class="bear-sig-meta">
+          <div class="bear-sig-title">BEAR DEV</div>
+          <div class="bear-sig-desc">Bản quyền thuộc beardev</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 id="pageTitle" class="page-title">Bảng điều khiển</h1>
+      </div>
+      <div class="topbar-right">
+        <div id="statusBadge" class="srv-pill">
+          <span class="dot"></span>
+          <span id="trangThai">Đang chạy</span>
+          <span class="srv-sep"></span>
+          <span id="subMeta" class="srv-sub">Local IPC · tutien2d</span>
+        </div>
+        <button id="btnThemeToggle" class="btn btn-icon" title="Đổi giao diện Sáng / Tối">
+          <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button id="btnRefresh" class="btn btn-ghost" title="Làm mới">
+          <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+          <span>Làm mới</span>
+        </button>
+        <button id="btnSaveAll" class="btn btn-primary">
+          <svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          <span>Lưu CSDL</span>
+        </button>
+      </div>
+    </header>
+
+    <section id="view-dash" class="view active view-scroll">
+      <div class="dash-wrap">
+        <div id="maintLiveAlert" class="maint-live-alert" hidden>
+          <span id="maintLiveText">Máy chủ đang đếm ngược bảo trì...</span>
+          <button type="button" id="btnCancelMaintLive" class="btn btn-danger">Hủy bảo trì</button>
+        </div>
+
+        <div class="stat-strip">
+          <div class="stat-card">
+            <div class="stat-head"><span>Người chơi trực tuyến</span><em id="kpiPort">:41740</em></div>
+            <div id="kpiOnlineVal" class="stat-val">0 Online</div>
+            <div id="kpiOnlineSub" class="stat-sub">0 phiên WS · 44 bản đồ</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-head"><span>Tài nguyên Server</span><em id="kpiProto">Proto 28</em></div>
+            <div id="kpiSysVal" class="stat-val">0 MB</div>
+            <div id="kpiSysSub" class="stat-sub">Uptime 0s · 0 luồng</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-head"><span>Tài khoản &amp; Nhân vật</span><em>tutien2d</em></div>
+            <div id="kpiCommVal" class="stat-val">0 tài khoản</div>
+            <div id="kpiCommSub" class="stat-sub">0 nhân vật · 0 tông môn</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-head"><span>Vận hành &amp; Bảo mật</span><em id="kpiRateTag">x1 / x1</em></div>
+            <div id="kpiBossVal" class="stat-val">0 Boss sống</div>
+            <div id="kpiBossSub" class="stat-sub">Giftcode: 0 · Anti-Cheat: 0</div>
+          </div>
+        </div>
+
+        <div class="dash-mid-grid">
+          <div class="adm-card">
+            <div class="adm-card-head">
+              <h3>Điều khiển máy chủ trực tiếp</h3>
+              <span id="snapUpdated" class="muted">Đang đồng bộ...</span>
+            </div>
+            <div class="quick-act-grid">
+              <button type="button" class="qact-btn" id="cmdBroadcast"><span>Phát thông báo In-Game</span></button>
+              <button type="button" class="qact-btn" id="cmdRates"><span id="lblCmdRates">EXP &amp; Linh Thạch (x1 / x1)</span></button>
+              <button type="button" class="qact-btn" id="cmdRespawnBoss"><span>Triệu hồi toàn bộ Boss</span></button>
+              <button type="button" class="qact-btn" id="cmdFlushGc"><span>Lưu CSDL &amp; Dọn RAM</span></button>
+              <button type="button" class="qact-btn" id="cmdSiteConfig"><span>Cấu hình Web &amp; Link Zalo/FB</span></button>
+              <button type="button" class="qact-btn" id="cmdEnvSetup"><span>Cài Môi Trường (.NET 8 &amp; WebView2)</span></button>
+              <button type="button" class="qact-btn danger" id="cmdMaint"><span>Bảo trì đếm ngược...</span></button>
+              <button type="button" class="qact-btn danger" id="cmdKickAll"><span>Kick toàn bộ phiên</span></button>
+            </div>
+          </div>
+
+          <div class="adm-card adm-card-flush">
+            <div class="adm-card-head">
+              <h3>Trạng thái hệ thống &amp; CSDL</h3>
+              <span class="muted">C# .NET 8 · Local IPC</span>
+            </div>
+            <div id="diagGrid" class="sys-kv-list"></div>
+          </div>
+        </div>
+
+        <div class="dash-2col">
+          <div class="adm-card adm-card-flush">
+            <div class="adm-card-head"><h3>Top 10 Tu Vi (BXH)</h3></div>
+            <div class="grid-wrap">
+              <table class="grid">
+                <thead><tr><th style="width:42px">#</th><th>Đạo hiệu</th><th>Cảnh giới</th><th class="num">Đạo Hạnh</th><th class="num">Linh Thạch</th></tr></thead>
+                <tbody id="tbTopPower"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="adm-card adm-card-flush">
+            <div class="adm-card-head"><h3>Cảnh báo Anti-Cheat gần nhất</h3></div>
+            <div class="grid-wrap">
+              <table class="grid">
+                <thead><tr><th>Nhân vật</th><th>Vi phạm</th><th>Chi tiết</th><th>Thời gian</th></tr></thead>
+                <tbody id="tbRecentAc"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-taikhoan" class="view view-scroll">
+      <div class="panel-wrap">
+        <div class="toolbar">
+          <input id="qUsers" class="inp-search" placeholder="Tìm ID, username hoặc email...">
+          <button id="btnSearchUsers" class="btn btn-ghost">Tìm</button>
+          <button id="btnNewUser" class="btn btn-primary">+ Tạo tài khoản</button>
+        </div>
+        <div class="adm-card adm-card-flush">
+          <div class="grid-wrap">
+            <table class="grid">
+              <thead><tr><th style="width:64px">ID</th><th>Tài khoản &amp; Nhân vật</th><th>Mật khẩu</th><th>Quyền (Role)</th><th>Trạng thái</th><th>IP gần nhất</th><th style="width:215px">Thao tác</th></tr></thead>
+              <tbody id="tbUsers"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-nguoichoi" class="view view-scroll">
+      <div class="panel-wrap">
+        <div class="toolbar">
+          <input id="qChars" class="inp-search" placeholder="Tìm tên nhân vật, UserID hoặc Map...">
+          <button id="btnSearchChars" class="btn btn-ghost">Tìm</button>
+        </div>
+        <div class="adm-card adm-card-flush">
+          <div class="grid-wrap">
+            <table class="grid">
+              <thead><tr><th style="width:64px">UID</th><th>Đạo hiệu</th><th>Trạng thái</th><th>Cảnh giới / Level</th><th>Nhiệm vụ</th><th class="num">Đạo Hạnh</th><th class="num">Linh Thạch</th><th>Vị trí</th><th style="width:285px">Thao tác</th></tr></thead>
+              <tbody id="tbChars"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-boss" class="view view-scroll">
+      <div class="panel-wrap">
+        <div class="toolbar">
+          <button id="btnRespawnAllBoss" class="btn btn-primary">Triệu hồi tất cả Boss ngay</button>
+          <button id="btnReloadBoss" class="btn btn-ghost">Làm mới</button>
+        </div>
+        <div class="adm-card adm-card-flush">
+          <div class="grid-wrap">
+            <table class="grid">
+              <thead><tr><th>Boss Thế Giới</th><th>Bản đồ</th><th class="num">Cấp</th><th class="num">HP</th><th>Trạng thái</th><th style="width:130px">Thao tác</th></tr></thead>
+              <tbody id="tbBosses"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-giftcode" class="view view-scroll">
+      <div class="panel-wrap">
+        <div class="toolbar">
+          <button id="btnNewGift" class="btn btn-primary">+ Tạo Giftcode mới</button>
+          <button id="btnReloadGift" class="btn btn-ghost">Làm mới</button>
+        </div>
+        <div class="adm-card adm-card-flush">
+          <div class="grid-wrap">
+            <table class="grid">
+              <thead><tr><th style="width:56px">ID</th><th>Mã Giftcode</th><th class="num">Linh Thạch</th><th class="num">Đạo Hạnh</th><th>Vật phẩm thưởng</th><th class="num">Đã dùng</th><th>Trạng thái</th><th style="width:140px">Thao tác</th></tr></thead>
+              <tbody id="tbGifts"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-sect" class="view view-scroll">
+      <div class="panel-wrap">
+        <div class="toolbar">
+          <button id="btnReloadSect" class="btn btn-ghost">Làm mới Tông Môn</button>
+        </div>
+        <div class="adm-card adm-card-flush">
+          <div class="grid-wrap">
+            <table class="grid">
+              <thead><tr><th style="width:56px">ID</th><th>Tên Tông Môn</th><th>Phe</th><th>Tông Chủ (ID)</th><th class="num">Cấp</th><th class="num">Thành viên</th><th style="width:110px">Thao tác</th></tr></thead>
+              <tbody id="tbSects"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-rates" class="view view-scroll">
+      <div class="panel-wrap">
+        <div class="toolbar rates-toolbar">
+          <div class="seg-tabs" id="ratesTabs">
+            <button type="button" class="seg on" data-rt="gacha">Tàng Kinh Các (Bí Tịch)</button>
+            <button type="button" class="seg" data-rt="thanbinh">Thần Binh Luân</button>
+            <button type="button" class="seg" data-rt="boxes">Mở Hộp / Rương</button>
+            <button type="button" class="seg" data-rt="upgrade">Đập Đồ &amp; Đột Phá</button>
+          </div>
+          <div class="rates-toolbar-actions">
+            <span id="ratesDirtyBadge" class="badge amber" hidden>Chưa lưu thay đổi</span>
+            <button type="button" id="btnReloadRatesCfg" class="btn btn-ghost">Tải lại</button>
+            <button type="button" id="btnResetRatesCfg" class="btn btn-danger">Mặc định</button>
+            <button type="button" id="btnSaveRatesCfg" class="btn btn-primary">Lưu &amp; Áp dụng ngay</button>
+          </div>
+        </div>
+        <div id="ratesBody" class="rates-body"></div>
+      </div>
+    </section>
+
+    <section id="view-gamedata" class="view view-scroll">
+      <div class="panel-wrap">
+        <div class="toolbar">
+          <div class="seg-tabs" id="gdTabs">
+            <button type="button" class="seg on" data-gd="items" id="tabGdItems">Vật phẩm</button>
+            <button type="button" class="seg" data-gd="maps" id="tabGdMaps">Bản đồ</button>
+            <button type="button" class="seg" data-gd="enemies" id="tabGdEnemies">Quái &amp; Boss</button>
+            <button type="button" class="seg" data-gd="skills" id="tabGdSkills">Kỹ năng</button>
+            <button type="button" class="seg" data-gd="realms" id="tabGdRealms">Cảnh giới</button>
+          </div>
+          <input id="qGd" class="inp-search" placeholder="Lọc theo mã ID, tên hoặc chỉ số...">
+          <button id="btnAddGdItem" type="button" class="btn btn-success">+ Thêm trang bị</button>
+          <button id="btnReloadGdSql" class="btn btn-primary">Nạp lại từ MySQL</button>
+        </div>
+        <div id="gdItemCatBar" class="cat-filter-bar"></div>
+        <div class="adm-card adm-card-flush">
+          <div class="grid-wrap">
+            <table class="grid">
+              <thead id="thGd"></thead>
+              <tbody id="tbGd"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-res" class="view view-scroll">
+      <div class="panel-wrap">
+        <div class="toolbar">
+          <div class="seg-tabs" id="resTabs">
+            <button type="button" class="seg on" data-cat="items">Vật phẩm</button>
+            <button type="button" class="seg" data-cat="mobs">Quái &amp; NPC</button>
+            <button type="button" class="seg" data-cat="weapons">Vũ khí</button>
+            <button type="button" class="seg" data-cat="ui">Skill &amp; UI</button>
+            <button type="button" class="seg" data-cat="pets">Linh sủng</button>
+            <button type="button" class="seg" data-cat="costumes">Trang phục</button>
+            <button type="button" class="seg" data-cat="fx">Hiệu ứng FX</button>
+            <button type="button" class="seg" data-cat="objects">Map Objects</button>
+            <button type="button" class="seg" data-cat="audio">Âm thanh</button>
+          </div>
+          <input id="qRes" class="inp-search" placeholder="Tìm tên file RES...">
+          <span id="resSummary" class="muted">Đang tải tài nguyên...</span>
+        </div>
+        <div id="resGrid" class="res-grid"></div>
+      </div>
+    </section>
+
+    <section id="view-anticheat" class="view view-scroll">
+      <div class="panel-wrap">
+        <div class="adm-card adm-card-flush">
+          <div class="adm-card-head">
+            <h3>Phiên WebSocket đang kết nối</h3>
+            <button id="btnReloadSessions" class="btn btn-ghost btn-mini">Làm mới</button>
+          </div>
+          <div class="grid-wrap">
+            <table class="grid">
+              <thead><tr><th>Session</th><th>IP</th><th>Tài khoản</th><th>Nhân vật</th><th>Bản đồ</th><th class="num">Điểm vi phạm</th><th class="num">Online (s)</th><th style="width:90px">Thao tác</th></tr></thead>
+              <tbody id="tbSessions"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="adm-card adm-card-flush">
+          <div class="adm-card-head">
+            <h3>Nhật ký Anti-Cheat (tutien2d.anticheat_logs)</h3>
+            <button id="btnClearAc" class="btn btn-danger btn-mini">Xóa toàn bộ log</button>
+          </div>
+          <div class="grid-wrap">
+            <table class="grid">
+              <thead><tr><th>ID</th><th>UID</th><th>Nhân vật</th><th>Loại vi phạm</th><th>Chi tiết</th><th>IP</th><th>Thời gian</th></tr></thead>
+              <tbody id="tbAcLogs"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div id="modalBackdrop" class="modal-backdrop" hidden>
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="modalTitle">Chỉnh sửa</h3>
+      <button type="button" id="modalClose" class="btn-x">&times;</button>
+    </div>
+    <div id="modalBody" class="modal-body"></div>
+    <div class="modal-foot">
+      <button type="button" id="modalCancel" class="btn btn-ghost">Đóng</button>
+      <button type="button" id="modalOk" class="btn btn-primary">Lưu thay đổi</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+<script src="app.js?v=5"></script>
+</body>
+</html>

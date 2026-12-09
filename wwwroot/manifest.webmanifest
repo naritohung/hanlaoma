@@ -1,0 +1,27 @@
+{
+  "id": "/",
+  "name": "Tu Tiên Origin",
+  "short_name": "Tu Tiên Origin",
+  "description": "MMORPG pixel tu tiên cày cuốc.",
+  "lang": "vi",
+  "start_url": "/",
+  "scope": "/",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#171310",
+  "theme_color": "#171310",
+  "icons": [
+    {
+      "src": "/assets/website/logo-256.png?v=tto2",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/website/logo-512.png?v=tto2",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,1304 @@
+{
+  "v": "20261206_1",
+  "d": {
+    "truc_diep_boi": {
+      "spBonus": 6,
+      "bpBonus": 10
+    },
+    "tu_linh_ngoc_boi": {
+      "spBonus": 8,
+      "mpBonus": 20
+    },
+    "ngung_than_boi": {
+      "spBonus": 15,
+      "mpBonus": 35
+    },
+    "tu_tinh_duong_than_boi": {
+      "spBonus": 46,
+      "mpBonus": 115,
+      "spRegen": 2.1
+    },
+    "lang_hon_duong_than_boi": {
+      "spBonus": 49,
+      "mpBonus": 120,
+      "spRegen": 2.3,
+      "mpRegen": 3.4
+    },
+    "tam_yeu_linh_boi": {
+      "spBonus": 52,
+      "mpBonus": 125,
+      "spRegen": 2.4,
+      "mpRegen": 3.6
+    },
+    "hac_viem_lang_boi": {
+      "hpBonus": 145,
+      "spBonus": 68,
+      "mpBonus": 170,
+      "spRegen": 3.2,
+      "mpRegen": 4.7
+    },
+    "boi_xa_nhan": {
+      "spBonus": 9
+    },
+    "boi_thach_tam": {
+      "spBonus": 9,
+      "bpBonus": 15
+    },
+    "boi_trach_vu": {
+      "mpBonus": 20
+    },
+    "boi_huyet_xich": {
+      "hpBonus": 20,
+      "mpBonus": 20
+    },
+    "boi_yeu_vuong_tan": {
+      "spBonus": 10,
+      "mpBonus": 25
+    },
+    "truc_kiem": {
+      "atkBonus": 8
+    },
+    "truc_con": {
+      "atkBonus": 8
+    },
+    "luc_tinh_kiem": {
+      "atkBonus": 59
+    },
+    "thanh_huyen_kiem": {
+      "atkBonus": 34
+    },
+    "quat_phong": {
+      "atkBonus": 34,
+      "poison": {
+        "chance": 0.25,
+        "time": 3,
+        "dps": 10
+      }
+    },
+    "cung_linh": {
+      "atkBonus": 48
+    },
+    "huyet_ma_liem": {
+      "atkBonus": 56,
+      "lifesteal": {
+        "pct": 0.13,
+        "pvp": 0.06
+      }
+    },
+    "huyet_ma_phu": {
+      "atkBonus": 59,
+      "lifesteal": {
+        "pct": 0.13,
+        "pvp": 0.06
+      }
+    },
+    "huyen_thiet_phu": {
+      "atkBonus": 59
+    },
+    "ma_tri_mac": {
+      "atkBonus": 59
+    },
+    "tu_van_phien": {
+      "atkBonus": 59
+    },
+    "hac_vu_ma_phien": {
+      "atkBonus": 74
+    },
+    "thanh_tieu_ngoc_cam": {
+      "atkBonus": 74
+    },
+    "man_tuong_quyen_sao": {
+      "atkBonus": 59,
+      "hpBonus": 95,
+      "bpBonus": 70
+    },
+    "pha_son_chuy": {
+      "atkBonus": 74,
+      "hpBonus": 120,
+      "bpBonus": 85
+    },
+    "tung_van_dai_dao": {
+      "atkBonus": 74,
+      "hpBonus": 120,
+      "bpBonus": 85
+    },
+    "huyen_thiet_trong_kiem": {
+      "atkBonus": 59,
+      "hpBonus": 95,
+      "bpBonus": 70
+    },
+    "mi_huong_linh": {
+      "atkBonus": 59,
+      "spRegen": 2.1,
+      "mpRegen": 3.1
+    },
+    "huyet_lien_tram": {
+      "atkBonus": 74,
+      "spRegen": 2.6,
+      "mpRegen": 3.9
+    },
+    "dao_hoa_cham": {
+      "atkBonus": 74,
+      "spRegen": 2.6,
+      "mpRegen": 3.9
+    },
+    "thanh_minh_kiem": {
+      "atkBonus": 94,
+      "phanQuang": {
+        "every": 4,
+        "pct": 0.35
+      },
+      "wound": {
+        "time": 3,
+        "dps": 28,
+        "heal": 0.35
+      }
+    },
+    "dan_hon_dang": {
+      "atkBonus": 94,
+      "fear": {
+        "chance": 0.16,
+        "time": 1.5
+      }
+    },
+    "hang_ma_xu": {
+      "atkBonus": 94,
+      "hpBonus": 155,
+      "bpBonus": 110,
+      "phanChan": {
+        "pct": 0.2,
+        "pvp": 0.12
+      }
+    },
+    "hong_lang": {
+      "atkBonus": 94,
+      "spRegen": 3.3,
+      "mpRegen": 5,
+      "trien": {
+        "cham": 0.7,
+        "time": 2.5,
+        "so": 3,
+        "cua": 5,
+        "troi": 1.5,
+        "cd": 1
+      }
+    },
+    "hao_nhien_truc_gian": {
+      "atkBonus": 74,
+      "mpOnHit": 13
+    },
+    "bach_van_phat_tran": {
+      "atkBonus": 94,
+      "spRegen": 3.3,
+      "mpRegen": 5,
+      "mpOnHit": 17
+    },
+    "huyet_dao": {
+      "atkBonus": 94,
+      "lifesteal": {
+        "pct": 0.17,
+        "pvp": 0.09
+      }
+    },
+    "huyet_kich": {
+      "atkBonus": 74,
+      "lifesteal": {
+        "pct": 0.15,
+        "pvp": 0.07
+      }
+    },
+    "thanh_xa_truong": {
+      "atkBonus": 59,
+      "hpBonus": 95,
+      "bpBonus": 70
+    },
+    "xa_nha_phi_dao": {
+      "atkBonus": 74,
+      "hpBonus": 120,
+      "bpBonus": 85
+    },
+    "phi_thuy_doc_ho": {
+      "atkBonus": 94,
+      "hpBonus": 155,
+      "bpBonus": 110,
+      "giamNhan": 0.17
+    },
+    "kim_hoan_tich_truong": {
+      "atkBonus": 74,
+      "hpBonus": 120,
+      "bpBonus": 85
+    },
+    "tu_kim_bat": {
+      "atkBonus": 59,
+      "hpBonus": 95,
+      "bpBonus": 70
+    },
+    "o_kim_phat_chau": {
+      "atkBonus": 94,
+      "hpBonus": 155,
+      "bpBonus": 110,
+      "resistBonus": 0.21
+    },
+    "bich_viem_tram_dao": {
+      "atkBonus": 94,
+      "lifesteal": {
+        "pct": 0.17,
+        "pvp": 0.09
+      }
+    },
+    "thiet_kiem": {
+      "atkBonus": 16
+    },
+    "huyet_kiem": {
+      "atkBonus": 70,
+      "lifesteal": {
+        "pct": 0.14,
+        "pvp": 0.07
+      }
+    },
+    "bich_nguc_ta_dao": {
+      "atkBonus": 74
+    },
+    "thiet_dao": {
+      "atkBonus": 16
+    },
+    "thiet_thuong": {
+      "atkBonus": 16
+    },
+    "thiet_cot_nha_no": {
+      "atkBonus": 34
+    },
+    "luc_doc_cham": {
+      "atkBonus": 34
+    },
+    "phi_dao": {
+      "atkBonus": 53,
+      "wound": {
+        "time": 3,
+        "dps": 16,
+        "heal": 0.35
+      }
+    },
+    "sao_ngoc_luu": {
+      "atkBonus": 53
+    },
+    "truc_tieu": {
+      "atkBonus": 34
+    },
+    "xich_viem_song_kich": {
+      "atkBonus": 34,
+      "xuyenKich": {
+        "mult": 1.35,
+        "max": 3,
+        "nghi": 1,
+        "wound": {
+          "time": 3,
+          "dps": 10,
+          "heal": 0.35
+        }
+      }
+    },
+    "bach_loi_tien": {
+      "atkBonus": 56,
+      "thunder": {
+        "chance": 0.22,
+        "mult": 1.35
+      }
+    },
+    "nhuyen_tien": {
+      "atkBonus": 34
+    },
+    "hoa_kim_thuong": {
+      "atkBonus": 76,
+      "burn": {
+        "time": 3,
+        "dps": 22
+      }
+    },
+    "hoang_loi_thuong": {
+      "atkBonus": 74,
+      "thunder": {
+        "chance": 0.22,
+        "mult": 1.35
+      }
+    },
+    "bi_tich_dan_linh": {
+      "mpRegen": 0.6
+    },
+    "mu_bach_van": {
+      "hpBonus": 15,
+      "mpBonus": 20,
+      "bpBonus": 10
+    },
+    "mu_tieu_dao": {
+      "hpBonus": 15,
+      "mpBonus": 20,
+      "bpBonus": 10
+    },
+    "mu_tieu_dao_linh": {
+      "hpBonus": 55,
+      "mpBonus": 65,
+      "bpBonus": 40
+    },
+    "mu_tu_lien": {
+      "hpBonus": 15,
+      "mpBonus": 20,
+      "bpBonus": 10
+    },
+    "mu_nguyet_bach": {
+      "hpBonus": 15,
+      "mpBonus": 20,
+      "bpBonus": 10
+    },
+    "lan_thanh_trum_dau": {
+      "hpBonus": 110,
+      "mpBonus": 125,
+      "bpBonus": 80
+    },
+    "dong_hoang_chung": {
+      "hpBonus": 110,
+      "bpBonus": 80,
+      "chuong": {
+        "below": 0.35,
+        "pct": 0.28,
+        "time": 4
+      }
+    },
+    "bich_linh_ho": {
+      "hpBonus": 110,
+      "bpBonus": 80,
+      "phapBao": {
+        "below": 0.35,
+        "pct": 0.28
+      }
+    },
+    "huyen_bang_kinh": {
+      "hpBonus": 110,
+      "bpBonus": 80,
+      "phapBao": {
+        "mult": 0.75,
+        "time": 4
+      }
+    },
+    "giap_moc_tam": {
+      "bpBonus": 20,
+      "resistBonus": 0.05
+    },
+    "moc_linh_giap": {
+      "hpBonus": 95,
+      "bpBonus": 65,
+      "resistBonus": 0.09
+    },
+    "hoang_lan_giap": {
+      "hpBonus": 170,
+      "bpBonus": 115,
+      "resistBonus": 0.14
+    },
+    "giao_long_giap": {
+      "hpBonus": 190,
+      "bpBonus": 125,
+      "resistBonus": 0.16,
+      "longGiap": {
+        "phan": 0.18,
+        "phanNguoi": 0.1,
+        "mien": 0.12
+      }
+    },
+    "con_bang_giap": {
+      "hpBonus": 180,
+      "bpBonus": 120,
+      "resistBonus": 0.15
+    },
+    "phong_dia_giap": {
+      "hpBonus": 230,
+      "bpBonus": 150,
+      "resistBonus": 0.18,
+      "boDo": {
+        "below": 0.3,
+        "pct": 0.25,
+        "cham": 0.65,
+        "chamNguoi": 0.75
+      }
+    },
+    "phong_dia_boi": {
+      "hpBonus": 135,
+      "spBonus": 62,
+      "mpBonus": 150,
+      "spRegen": 2.9,
+      "mpRegen": 4.3,
+      "boDo": {
+        "below": 0.3,
+        "pct": 0.25,
+        "cham": 0.65,
+        "chamNguoi": 0.75
+      }
+    },
+    "phong_dia_ngoa": {
+      "bpBonus": 95,
+      "resistBonus": 0.18,
+      "boDo": {
+        "below": 0.3,
+        "pct": 0.25,
+        "cham": 0.65,
+        "chamNguoi": 0.75
+      }
+    },
+    "phong_dia_gioi": {
+      "hpBonus": 135,
+      "spRegen": 2.9,
+      "mpRegen": 4.3,
+      "boDo": {
+        "below": 0.3,
+        "pct": 0.25,
+        "cham": 0.65,
+        "chamNguoi": 0.75
+      }
+    },
+    "thu_tuong_giap": {
+      "hpBonus": 35,
+      "bpBonus": 25,
+      "resistBonus": 0.05
+    },
+    "xuyen_son_thiet_giap": {
+      "hpBonus": 30,
+      "bpBonus": 20,
+      "resistBonus": 0.05
+    },
+    "giap_xa_lan": {
+      "hpBonus": 35,
+      "bpBonus": 20
+    },
+    "giap_thach_phien": {
+      "bpBonus": 20
+    },
+    "giap_trach_thao": {
+      "bpBonus": 20,
+      "resistBonus": 0.05
+    },
+    "giap_huyet_xich": {
+      "hpBonus": 35,
+      "bpBonus": 20
+    },
+    "giap_yeu_vuong_tan": {
+      "hpBonus": 35,
+      "bpBonus": 25,
+      "resistBonus": 0.05
+    },
+    "giay_tat_phong": {
+      "hasteProc": {
+        "mult": 1.25,
+        "time": 3
+      }
+    },
+    "giay_xich_viem": {
+      "hanhNgoa": {
+        "pct": 0.14,
+        "time": 3
+      }
+    },
+    "giay_thanh_moc": {
+      "hanhNgoa": {
+        "run": 0.18,
+        "pct": 0.14,
+        "time": 3
+      }
+    },
+    "giay_huyen_nham": {
+      "hanhNgoa": {
+        "still": 0.08,
+        "pct": 0.14,
+        "time": 3
+      }
+    },
+    "ngoa_thach_de": {
+      "bpBonus": 15
+    },
+    "ngoa_trach_thao": {
+      "resistBonus": 0.05
+    },
+    "ngoa_huyet_xich": {
+      "hpBonus": 20
+    },
+    "ngoa_yeu_vuong_tan": {
+      "hpBonus": 20
+    },
+    "nhan_tu_than": {
+      "spRegen": 0.4
+    },
+    "nhan_lang_tam": {
+      "spRegen": 0.4,
+      "mpRegen": 0.6
+    },
+    "nhan_xich_viem": {
+      "linhGioi": {
+        "every": 5,
+        "pct": 0.12
+      },
+      "mpRegen": 3,
+      "spRegen": 2
+    },
+    "nhan_huyen_nham": {
+      "linhGioi": {
+        "pct": 0.12,
+        "time": 3
+      },
+      "mpRegen": 3,
+      "spRegen": 2
+    },
+    "nhan_thanh_moc": {
+      "linhGioi": {
+        "pct": 0.12
+      },
+      "mpRegen": 3,
+      "spRegen": 2
+    },
+    "nhan_xa_nha": {
+      "spBonus": 9
+    },
+    "nhan_thach_cot": {
+      "bpBonus": 15
+    },
+    "nhan_trach_linh": {
+      "mpBonus": 20
+    },
+    "nhan_huyet_xich": {
+      "hpBonus": 20
+    },
+    "nhan_yeu_vuong_tan": {
+      "hpBonus": 20,
+      "spBonus": 10,
+      "mpBonus": 25
+    },
+    "phi_diep": {
+      "mpRegen": 0.6
+    },
+    "lam_phi_kiem": {
+      "mpRegen": 2.8
+    },
+    "xich_phi_kiem": {
+      "mpRegen": 2.8
+    },
+    "luc_phi_kiem": {
+      "mpRegen": 2.8
+    },
+    "kim_phi_kiem": {
+      "mpRegen": 3
+    },
+    "tham_than": {
+      "mpRegen": 3.1
+    },
+    "huyet_nguyet_ung": {
+      "mpRegen": 3.1
+    },
+    "phong_loi_si": {
+      "mpRegen": 3.8
+    },
+    "phong_song_si": {
+      "mpRegen": 3.8
+    },
+    "ngua_hac_tho": {
+      "fly": {
+        "voLua": {
+          "burnTime": 3,
+          "dpsCoef": 0.35
+        }
+      },
+      "mpRegen": 0.6
+    },
+    "hac_tien": {
+      "mpRegen": 3.1
+    },
+    "phi_hanh_ho_lo": {
+      "mpRegen": 2.8
+    },
+    "lam_linh_quan": {
+      "phanDon": 0.13
+    },
+    "duoc_y_boi": {
+      "spBonus": 6
+    }
+  },
+  "c": {
+    "hoa_cau": {
+      "coef": 1.61,
+      "effect": {
+        "dpsCoef": 0.24
+      }
+    },
+    "phong_nhan": {
+      "coef": 0.56
+    },
+    "bang_thau": {
+      "coef": 0.43,
+      "effect": {
+        "mult": 0.55
+      }
+    },
+    "dia_thich": {
+      "coef": 1.78
+    },
+    "xich_chan": {
+      "coef": 2.27
+    },
+    "kim_mang": {
+      "coef": 1.56,
+      "effect": {
+        "dpsCoef": 0.24,
+        "heal": 0.25
+      }
+    },
+    "thanh_dang": {
+      "coef": 1.83,
+      "lifesteal": {
+        "pct": 0.16,
+        "max": 0.6,
+        "pvp": 0.08
+      }
+    },
+    "thuy_tien": {
+      "coef": 1.67,
+      "effect": {
+        "mult": 0.55
+      }
+    },
+    "loi_xa": {
+      "coef": 1.67,
+      "effect": {
+        "chance": 0.35
+      }
+    },
+    "ngu_kiem_thuat": {
+      "coef": 1.61
+    },
+    "dinh_than": {
+      "coef": 1.94,
+      "effect": {
+        "chance": 0.35
+      }
+    },
+    "kim_chung_trao": {
+      "coef": 3.15
+    },
+    "su_tu_hong": {
+      "coef": 3.15
+    },
+    "ngu_kiem_sat": {
+      "coef": 2.54,
+      "lifesteal": {
+        "pct": 0.16,
+        "max": 0.6,
+        "pvp": 0.08
+      }
+    },
+    "huyet_kiem_tran": {
+      "coef": 2.69,
+      "lifesteal": {
+        "pct": 0.16,
+        "max": 0.6,
+        "pvp": 0.08
+      }
+    },
+    "van_kiem_quy_tong": {
+      "coef": 3.06
+    },
+    "cuu_huyet_kiem_tran": {
+      "coef": 2.77,
+      "lifesteal": {
+        "pct": 0.16,
+        "max": 0.6,
+        "pvp": 0.08
+      }
+    },
+    "kim_thuong_giang_the": {
+      "coef": 2.27,
+      "effect": [
+        {
+          "dpsCoef": 0.24
+        },
+        {}
+      ]
+    },
+    "loi_thuong_quan_dia": {
+      "coef": 2.62
+    },
+    "ngu_loi_thuong_vu": {
+      "coef": 3.36,
+      "effect": {
+        "mult": 0.55
+      }
+    },
+    "ngu_hoa_thuong_vu": {
+      "coef": 3.36,
+      "effect": {
+        "dpsCoef": 0.32
+      }
+    },
+    "tieu_canh_kiem_tran": {
+      "coef": 3.51
+    },
+    "huyet_nguyet_luan_liem": {
+      "coef": 3.51,
+      "lifesteal": {
+        "pct": 0.16,
+        "max": 0.6,
+        "pvp": 0.08
+      }
+    },
+    "anh_dao_phong_tran": {
+      "coef": 3.51,
+      "kemGiam": {
+        "pct": 0.22
+      }
+    },
+    "kim_long_phap_tuong": {
+      "coef": 4.25,
+      "bienHinh": {
+        "giap": 0.28,
+        "khang": {
+          "truc_co_3": 0.41
+        },
+        "giamThuong": 0.41
+      }
+    },
+    "thanh_lam_kiem_tru": {
+      "coef": 2.47,
+      "effect": {
+        "mult": 0.55
+      }
+    },
+    "anh_ky_phu": {
+      "coef": 1.94,
+      "effect": {
+        "chance": 0.35
+      }
+    },
+    "bang_kiem_tran": {
+      "coef": 2.77,
+      "shatterBonus": 0.41,
+      "effect": [
+        {
+          "chance": 0.35
+        },
+        {
+          "mult": 0.55
+        }
+      ]
+    },
+    "bang_kiem_luan": {
+      "coef": 2.77,
+      "effect": {
+        "mult": 0.55
+      }
+    },
+    "tien_vu": {
+      "coef": 2.16,
+      "effect": {
+        "chance": 0.5,
+        "dpsCoef": 0.24,
+        "heal": 0.25
+      }
+    },
+    "tram_ma": {
+      "coef": 1.94,
+      "linhAn": {
+        "bonus": 0.3
+      },
+      "effect": {
+        "chance": 0.5,
+        "dpsCoef": 0.24
+      }
+    },
+    "ma_bao_an": {
+      "coef": 3.21,
+      "effect": {
+        "dpsCoef": 0.32
+      }
+    },
+    "ma_hon_phe": {
+      "coef": 2.99,
+      "effect": {
+        "dpsCoef": 0.32
+      }
+    },
+    "cuu_u_ma_trao": {
+      "coef": 3.51
+    },
+    "phi_long_tai_thien": {
+      "coef": 3.51
+    },
+    "hoanh_tao_mac_ngan": {
+      "coef": 2.54
+    },
+    "son_ha_nhap_hoa": {
+      "coef": 2.77
+    },
+    "tu_van_cuong_phong": {
+      "coef": 2.59
+    },
+    "tu_van_ma_vuc": {
+      "coef": 2.69
+    },
+    "cuu_u_hac_trao": {
+      "coef": 2.4
+    },
+    "hac_vu_xuyen_tam": {
+      "coef": 2.17
+    },
+    "thanh_long_ngam": {
+      "coef": 2.17
+    },
+    "cuu_thien_lien_am": {
+      "coef": 2.4
+    },
+    "bich_nguc_giang_dao": {
+      "coef": 3.66,
+      "effect": {
+        "chance": 0.35
+      }
+    },
+    "bich_viem_doan_son": {
+      "coef": 3.66
+    },
+    "ngoc_luu_chan_am": {
+      "coef": 2.54,
+      "effect": {
+        "mult": 0.55
+      }
+    },
+    "huyet_mau_xuyen_tam": {
+      "coef": 2.4,
+      "hienHuyet": 0.41
+    },
+    "huyet_hai_phien_thien": {
+      "coef": 2.99,
+      "hienHuyet": 0.41
+    },
+    "huyet_chu_phe_mach": {
+      "coef": 3.21,
+      "giaHoTro": 0.15,
+      "hienHuyet": 0.41,
+      "huyetChu": {
+        "phan": 0.25,
+        "them": 0.41,
+        "hoi": 0.25
+      }
+    },
+    "huyet_te_ma_dong": {
+      "coef": 3.51,
+      "hienHuyet": 0.41,
+      "lifesteal": {
+        "pct": 0.16,
+        "max": 0.6,
+        "pvp": 0.08
+      }
+    },
+    "huyet_co_phe_tam": {
+      "coef": 3.66,
+      "hienHuyet": 0.41
+    },
+    "huyet_anh_tam_cham": {
+      "coef": 2.25,
+      "hienHuyet": 0.41
+    },
+    "huyet_ti_trien_than": {
+      "coef": 2.17,
+      "hienHuyet": 0.41
+    },
+    "nguyet_quang": {
+      "coef": 3.36,
+      "effect": {
+        "heal": 0.25
+      }
+    },
+    "huyet_nguyet_am_thuc": {
+      "coef": 3.36,
+      "lifesteal": {
+        "pct": 0.16,
+        "max": 0.6,
+        "pvp": 0.08
+      }
+    },
+    "kim_quang_cu_kiem": {
+      "coef": 2.77
+    },
+    "ngu_sac_than_chuong": {
+      "coef": 4.25,
+      "effect": [
+        {
+          "dpsCoef": 0.32,
+          "heal": 0.25
+        },
+        {
+          "chance": 0.35
+        }
+      ]
+    },
+    "am_huyet_ma_chuong": {
+      "coef": 4.25,
+      "effect": {
+        "dpsCoef": 0.32,
+        "heal": 0.25
+      }
+    },
+    "thanh_an_ho_the": {
+      "coef": 4.25,
+      "vanAp": 0.41
+    },
+    "thien_thu_giang_the": {
+      "coef": 3.51,
+      "vanAp": 0.41
+    },
+    "truc_gian_tam_tinh": {
+      "coef": 3.06,
+      "vanAp": 0.41
+    },
+    "chu_phe_dinh_toi": {
+      "coef": 3.36,
+      "chuPhe": {
+        "st": 0.41
+      }
+    },
+    "hao_nhien_thuan": {
+      "coef": 4.25,
+      "vanAp": 0.41
+    },
+    "thien_dia_vi_ky": {
+      "coef": 3.51,
+      "vanAp": 0.41,
+      "effect": {
+        "mult": 0.55
+      }
+    },
+    "hoa_dia_vi_lao": {
+      "coef": 2.17,
+      "vanAp": 0.41,
+      "giaHoTro": 0.15
+    },
+    "mac_truc_binh_phong": {
+      "coef": 2.4,
+      "vanAp": 0.41,
+      "macTruc": {
+        "rut": 0.41
+      },
+      "giaHoTro": 0.15
+    },
+    "thanh_long_ngam_nho": {
+      "coef": 2.77,
+      "vanAp": 0.41
+    },
+    "son_ha_nhap_hoa_nho": {
+      "coef": 2.77,
+      "vanAp": 0.41
+    },
+    "giang_son_nhu_hoa": {
+      "coef": 4.25
+    },
+    "huyet_buc_chuong": {
+      "coef": 1.56,
+      "effect": {
+        "chance": 0.5,
+        "dpsCoef": 0.24,
+        "heal": 0.25
+      }
+    },
+    "huyet_liem_tram": {
+      "coef": 1.72,
+      "lifesteal": {
+        "pct": 0.16,
+        "max": 0.6,
+        "pvp": 0.08
+      }
+    },
+    "tu_anh_phuoc_tien": {
+      "coef": 2.77
+    },
+    "xich_ma_hoa_than": {
+      "bienHinh": {
+        "minAttack": 0.41,
+        "giap": 0.28,
+        "lifesteal": {
+          "pct": 0.16,
+          "pvp": 0.08
+        }
+      }
+    },
+    "kim_cuong_hoa_than": {
+      "bienHinh": {
+        "minAttack": 0.41,
+        "giap": 0.28,
+        "lifesteal": {
+          "pct": 0.16,
+          "pvp": 0.08
+        }
+      }
+    },
+    "man_tuong_phap_than": {
+      "bienHinh": {
+        "giap": 0.28,
+        "lifesteal": {
+          "pct": 0.16,
+          "pvp": 0.08
+        },
+        "khang": {
+          "truc_co_1": 0.41,
+          "truc_co_2": 0.41,
+          "truc_co_3": 0.41
+        }
+      }
+    },
+    "kinh_hoa_thuy_nguyet": {
+      "bienHinh": {
+        "lifesteal": {
+          "pvp": 0.08
+        }
+      }
+    },
+    "hong_tu_doat_menh": {
+      "lifesteal": {
+        "pvp": 0.08
+      }
+    },
+    "mong_diep_me_tran": {
+      "vung": {
+        "cham": 0.6,
+        "ngu": 0.6
+      }
+    },
+    "thien_ma_lien_vu": {
+      "lifesteal": {
+        "pvp": 0.08
+      }
+    },
+    "huyet_lien_ky": {
+      "dauSen": {
+        "phan": 0.25,
+        "khep": 1.2
+      }
+    },
+    "nhiep_hon_linh": {
+      "effect": [
+        {
+          "mult": 0.55
+        },
+        {}
+      ]
+    },
+    "ho_diep_phe_tam": {
+      "lifesteal": {
+        "pvp": 0.08
+      }
+    },
+    "xich_ma_hoa_than_huyet": {
+      "bienHinh": {
+        "lifesteal": {
+          "pvp": 0.08
+        }
+      },
+      "hienHuyet": 0.41
+    },
+    "huyet_nguyet_am_thuc_huyet": {
+      "lifesteal": {
+        "pvp": 0.08
+      },
+      "hienHuyet": 0.41
+    },
+    "am_huyet_ma_chuong_huyet": {
+      "hienHuyet": 0.41,
+      "lifesteal": {
+        "pvp": 0.08
+      }
+    },
+    "huyet_nguyet_luan_liem_huyet": {
+      "lifesteal": {
+        "pvp": 0.08
+      },
+      "hienHuyet": 0.41
+    },
+    "kim_thien_doc_than": {
+      "bienHinh": {
+        "minAttack": 0.41,
+        "giap": 0.28
+      }
+    },
+    "thanh_xa_tho_tin": {
+      "coef": 4.25,
+      "vung": {
+        "coef": 4.25,
+        "cham": 0.6
+      },
+      "giaDoc": 0.15,
+      "giaKhongChe": 0.15
+    },
+    "van_doc_chuong_vu": {
+      "coef": 2.77,
+      "vung": {
+        "coef": 2.77
+      },
+      "giaDoc": 0.15,
+      "giaHoTro": 0.15
+    },
+    "thuc_kim_trung_trieu": {
+      "coef": 2.62,
+      "giaDoc": 0.15,
+      "giaKhongChe": 0.15
+    },
+    "doan_truong_doc_trach": {
+      "coef": 3.36,
+      "docCham": {
+        "mult": 1.25
+      },
+      "giaDoc": 0.15,
+      "giaKhongChe": 0.15
+    },
+    "van_xa_quat_dia": {
+      "coef": 3.51,
+      "docDoc": {
+        "slow": 0.41
+      },
+      "giaDoc": 0.15,
+      "giaKhongChe": 0.15
+    },
+    "hu_kim_chuong": {
+      "coef": 3.51,
+      "giaDoc": 0.15,
+      "giaHoTro": 0.15
+    },
+    "bich_lan_phi_cham": {
+      "coef": 2.17,
+      "hoaNgoc": {
+        "coef": 2.17,
+        "manh": 0.41
+      },
+      "giaDoc": 0.15,
+      "giaKhongChe": 0.15
+    },
+    "loan_kinh_co": {
+      "coef": 3.36,
+      "docCham": {
+        "mult": 1.25
+      },
+      "giaDoc": 0.15,
+      "giaKhongChe": 0.15
+    },
+    "ngu_doc_trieu_tong": {
+      "coef": 4.25,
+      "giaDoc": 0.15
+    },
+    "cuu_doc_on_dich": {
+      "coef": 3.51,
+      "giaDoc": 0.15
+    },
+    "thanh_tam_chu": {
+      "coef": 4.25,
+      "thanhChu": {
+        "hoi": 0.25,
+        "hoiMot": 0.41
+      }
+    },
+    "bach_bat_niem_chau": {
+      "coef": 2.77
+    },
+    "hang_ma_tich_truong": {
+      "coef": 3.06,
+      "nhanQua": {
+        "phan": 0.25,
+        "hoan": 0.25,
+        "san": 0.15,
+        "tran": 0.6,
+        "sanQuai": 0.15
+      }
+    },
+    "phap_luan_toan_chuong": {
+      "coef": 3.51
+    },
+    "phan_am_tran": {
+      "nhapDinh": {
+        "sanMot": 0.15,
+        "moLai": 1.2
+      }
+    },
+    "thien_hoa_loan_truy": {
+      "hoaVu": {
+        "cham": 0.6,
+        "dinh": 1.2,
+        "no": 1.2,
+        "yen": 1.2
+      }
+    },
+    "tran_ma_phan_chung": {
+      "effect": {
+        "mult": 0.55
+      },
+      "coef": 4.25
+    },
+    "van_phat_trieu_tong": {
+      "lienTri": {
+        "hoi": 0.25
+      }
+    },
+    "bang_son_quyen": {},
+    "thien_quan_truy": {},
+    "ham_thien_thu": {},
+    "toai_nhac_chuy": {},
+    "lien_hoan_bach_quyen": {},
+    "toan_phong_thoi": {},
+    "cu_thach_thien_giang": {},
+    "xich_nhat_quyen_an": {},
+    "khai_bi_chuong": {},
+    "to_hong_phuoc": {},
+    "mi_huong_dan": {},
+    "diep_anh_bo": {},
+    "pham_am_su_hong": {},
+    "nhat_chi_thien": {},
+    "dai_nhat_kim_cuong": {}
+  },
+  "b": {
+    "kim_quang_chao": {
+      "amountCoef": 1.5
+    },
+    "moc_xuan": {
+      "amountCoef": 1.5
+    },
+    "tu_linh": {
+      "pct": 0.1
+    },
+    "ho_tam": {
+      "below": 0.35,
+      "reduce": 0.22
+    },
+    "phong_hanh": {
+      "healPct": 0.15
+    },
+    "kiem_y": {
+      "bonus": 0.12
+    },
+    "bang_tam": {
+      "reduce": 0.22
+    },
+    "hoa_mach": {
+      "chance": 0.22
+    },
+    "tho_thuan": {
+      "amount": 0.15
+    },
+    "moc_sinh": {
+      "hpPct": 0.15,
+      "mpPct": 0.15
+    },
+    "tinh_tam": {
+      "discount": 0.15
+    },
+    "ma_khi": {
+      "heavy": 0.15,
+      "reduce": 0.22
+    },
+    "cat_tuong": {
+      "pct": 0.07,
+      "below": 0.35
+    },
+    "thao_duoc": {
+      "pct": 0.07,
+      "below": 0.35
+    }
+  }
+}
