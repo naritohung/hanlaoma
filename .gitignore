@@ -5,7 +5,7 @@ TuTien2D.Panel/bin/
 TuTien2D.Panel/obj/
 
 # Runtime logs & WebView2 browser profile cache
-logging/
+/logging/
 TuTien2D.Panel/webview2-data/
 TuTien2D.Panel/webview2-fixed/
 
