@@ -36,6 +36,7 @@ namespace TuTien2D_Server.Application.Threading
             {
                 var rows = CharacterDB.GetTopLeaderboard(20);
                 lock (_lock) _cachedTop = rows;
+                Handlers.Character.ChienBangHandler.TickSettlement();
             }
             catch (Exception ex)
             {

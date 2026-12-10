@@ -9,6 +9,9 @@ using TuTien2D_Server.Application.Main;
 using TuTien2D_Server.Application.Manager;
 using TuTien2D_Server.DatabaseManager;
 using TuTien2D_Server.DatabaseManager.Player;
+using TuTien2D_Server.Model.Data;
+using TuTien2D_Server.Model.Map;
+using TuTien2D_Server.Model.Monster;
 using CharModel = TuTien2D_Server.Model.Character.Character;
 
 namespace TuTien2D_Server.Application.Handlers.Character
@@ -33,9 +36,233 @@ namespace TuTien2D_Server.Application.Handlers.Character
             public int HpMax;
             public long StartedAtMs;
             public long ExpireAtMs;
+            public long StallSinceMs;
+            public string CartMobId;
+            public MonsterMap CartMob;
+            public Zone CurrentZone;
         }
 
+        private static long _escortCartSeq;
         private static readonly ConcurrentDictionary<string, EscortRun> ActiveEscorts = new ConcurrentDictionary<string, EscortRun>();
+        private static readonly HashSet<string> EscortRouteMaps = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            "thanh_truc_lam", "tan_vien", "bai_da_hang_gio", "mo_linh_thach", "thach_phong_thung_lung", "bat_quai_thach_phan"
+        };
+        private static readonly HashSet<string> EscortSafeMaps = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            "thanh_truc_lam", "tan_vien", "bat_quai_thach_phan"
+        };
+
+        public static bool IsEscortSafeMap(string mapId) => !string.IsNullOrEmpty(mapId) && EscortSafeMaps.Contains(mapId);
+
+        private static void SpawnCartInZone(CharModel ch, EscortRun run, Zone zone)
+        {
+            if (ch == null || run == null || zone == null) return;
+            DespawnCart(run, -3);
+
+            int dir = ch.Dir < 0 ? -1 : 1;
+            double sx = ch.X - dir * 36.0;
+            double sy = ch.Y;
+            string cartType = "tieu_xa_" + run.Grade;
+            string cartId = $"tieu_xa_{ch.Uid}_{System.Threading.Interlocked.Increment(ref _escortCartSeq)}";
+
+            var tpl = Cache.Gi().Enemies.TryGetValue(cartType, out var existingTpl)
+                ? existingTpl
+                : new EnemyTemplate { Id = cartType, Name = "Tiêu Xa", Hp = run.HpMax, Level = 15, RespawnSec = 0 };
+
+            var cart = new MonsterMap
+            {
+                Id = cartId,
+                Type = cartType,
+                Template = tpl,
+                HomeX = sx,
+                HomeY = sy,
+                X = sx,
+                Y = sy,
+                TargetX = sx,
+                TargetY = sy,
+                Dir = dir,
+                State = "idle",
+                Hp = Math.Max(1, run.Hp),
+                HpMax = Math.Max(1, run.HpMax),
+                Dead = false,
+                IsEscortCart = true,
+                EscortOwnerUid = ch.Uid
+            };
+
+            lock (zone.Monsters)
+            {
+                zone.Monsters.Add(cart);
+            }
+            run.CartMob = cart;
+            run.CartMobId = cartId;
+            run.CurrentZone = zone;
+
+            zone.ZoneHandler.Broadcast(Service.Spawn(cart));
+        }
+
+        private static void DespawnCart(EscortRun run, int reasonCode = -4)
+        {
+            if (run == null) return;
+            var zone = run.CurrentZone;
+            var cart = run.CartMob;
+            string cartId = run.CartMobId;
+            run.CartMob = null;
+            run.CartMobId = null;
+            run.CurrentZone = null;
+
+            if (zone != null && !string.IsNullOrEmpty(cartId))
+            {
+                lock (zone.Monsters)
+                {
+                    if (cart != null) cart.Dead = true;
+                    zone.Monsters.RemoveAll(m => m != null && m.Id == cartId);
+                }
+                zone.ZoneHandler.Broadcast(Service.Kill(cartId, null, reasonCode));
+            }
+        }
+
+        public static void OnJoinZone(CharModel ch, Zone zone)
+        {
+            if (ch == null || zone == null) return;
+            if (!ActiveEscorts.TryGetValue(ch.Uid, out var run)) return;
+
+            long nowMs = ServerUtils.CurrentTimeMillis();
+            if (nowMs >= run.ExpireAtMs)
+            {
+                ActiveEscorts.TryRemove(ch.Uid, out _);
+                DespawnCart(run, -4);
+                ch.SaveData["coChien"] = "";
+                ch.CharacterHandler.SendMessage(new Message("vantieu", new { act = "het", ly = "het_gio", co = "" }));
+                return;
+            }
+
+            if (!EscortRouteMaps.Contains(zone.Map.Id))
+            {
+                ActiveEscorts.TryRemove(ch.Uid, out _);
+                DespawnCart(run, -4);
+                ch.SaveData["coChien"] = "";
+                ch.CharacterHandler.SendMessage(new Message("vantieu", new { act = "het", ly = "roi_tuyen", co = "" }));
+                return;
+            }
+
+            ch.Fly = 0;
+            SpawnCartInZone(ch, run, zone);
+            ch.CharacterHandler.SendMessage(new Message("vantieu", new
+            {
+                act = "st",
+                hang = run.Grade,
+                heSo = run.SpeedMult,
+                han = Math.Max(1000, run.ExpireAtMs - nowMs),
+                hp = run.Hp,
+                hm = run.HpMax,
+                dung = 0,
+                co = "do"
+            }));
+        }
+
+        public static void OnLeaveZone(CharModel ch, Zone oldZone)
+        {
+            if (ch == null || oldZone == null) return;
+            if (ActiveEscorts.TryGetValue(ch.Uid, out var run) && run.CurrentZone == oldZone)
+            {
+                DespawnCart(run, -3);
+            }
+        }
+
+        public static void OnEscortCartDestroyed(MonsterMap cart, CharModel attacker)
+        {
+            if (cart == null || string.IsNullOrEmpty(cart.EscortOwnerUid)) return;
+            if (ActiveEscorts.TryRemove(cart.EscortOwnerUid, out var run))
+            {
+                DespawnCart(run, -1);
+                var owner = ClientManager.Gi().GetCharacter(run.Uid);
+                if (owner != null)
+                {
+                    owner.SaveData["coChien"] = "";
+                    owner.CharacterHandler.SendMessage(new Message("vantieu", new { act = "het", ly = "vo", co = "" }));
+                    owner.CharacterHandler.PushState("vantieu_vo");
+                }
+                if (attacker != null && attacker.Uid != run.Uid)
+                {
+                    int lootStones = run.Grade switch { "vang" => 1800, "do" => 1100, "luc" => 650, _ => 350 };
+                    attacker.Stones += lootStones;
+                    attacker.Dirty = true;
+                    attacker.CharacterHandler.PushState("vantieu_cuop");
+                }
+            }
+        }
+
+        public static void TickVanTieuZone(Zone zone, long nowMs, double dtSec)
+        {
+            if (zone == null || ActiveEscorts.IsEmpty) return;
+            foreach (var kv in ActiveEscorts)
+            {
+                var run = kv.Value;
+                if (run == null || run.CurrentZone != zone || run.CartMob == null || run.CartMob.Dead) continue;
+
+                if (nowMs >= run.ExpireAtMs)
+                {
+                    if (ActiveEscorts.TryRemove(run.Uid, out _))
+                    {
+                        DespawnCart(run, -4);
+                        var expiredOwner = ClientManager.Gi().GetCharacter(run.Uid);
+                        if (expiredOwner != null)
+                        {
+                            expiredOwner.SaveData["coChien"] = "";
+                            expiredOwner.CharacterHandler.SendMessage(new Message("vantieu", new { act = "het", ly = "het_gio", co = "" }));
+                        }
+                    }
+                    continue;
+                }
+
+                if (!zone.Characters.TryGetValue(run.Uid, out var owner) || owner == null)
+                {
+                    DespawnCart(run, -3);
+                    continue;
+                }
+
+                var cart = run.CartMob;
+                run.Hp = cart.Hp;
+                double dx = owner.X - cart.X;
+                double dy = owner.Y - cart.Y;
+                double dist = Math.Sqrt(dx * dx + dy * dy);
+
+                if (dist > 38.0 && dist <= 340.0)
+                {
+                    double baseSpd = dist > 95.0 ? 225.0 : 178.0;
+                    double step = baseSpd * Math.Max(0.84, run.SpeedMult) * dtSec;
+                    double move = Math.Min(step, dist - 34.0);
+                    if (move > 0.1)
+                    {
+                        cart.X += (dx / dist) * move;
+                        cart.Y += (dy / dist) * move;
+                        if (Math.Abs(dx) > 0.5) cart.Dir = dx >= 0 ? 1 : -1;
+                        cart.State = "chase";
+                    }
+                    run.StallSinceMs = 0;
+                }
+                else if (dist > 340.0)
+                {
+                    cart.State = "idle";
+                    if (run.StallSinceMs == 0) run.StallSinceMs = nowMs;
+                    else if (nowMs - run.StallSinceMs >= 120_000)
+                    {
+                        if (ActiveEscorts.TryRemove(run.Uid, out _))
+                        {
+                            DespawnCart(run, -4);
+                            owner.SaveData["coChien"] = "";
+                            owner.CharacterHandler.SendMessage(new Message("vantieu", new { act = "het", ly = "bo_xe", co = "" }));
+                        }
+                    }
+                }
+                else
+                {
+                    cart.State = "idle";
+                    run.StallSinceMs = 0;
+                }
+            }
+        }
         private static readonly string[] RedGoldDrops =
         {
             "ma_tri_mac", "tu_van_phien", "manh_yeu_dan_cap_3", "man_tuong_quyen_sao",
@@ -79,7 +306,7 @@ namespace TuTien2D_Server.Application.Handlers.Character
             if (cmd.StartsWith("thienlao.", StringComparison.OrdinalIgnoreCase))
                 return HandleThienLao(ch, rid, cmd, args, nowMs);
             if (cmd.StartsWith("chienbang.", StringComparison.OrdinalIgnoreCase))
-                return HandleChienBang(ch, rid, cmd, args);
+                return ChienBangHandler.TryHandle(ch, rid, cmd, args);
             return false;
         }
 
@@ -153,6 +380,9 @@ namespace TuTien2D_Server.Application.Handlers.Character
                         ch.Dirty = true;
                         h.PushState("vantieu_nhan");
 
+                        // Spawn thực thể Xe Tiêu vật lý ngay cạnh người chơi!
+                        if (ch.Zone != null) SpawnCartInZone(ch, run, ch.Zone);
+
                         h.SendMessage(Service.Ack(rid, true, toast: $"Đã nhận Tiêu Kỳ ({grade.ToUpperInvariant()}) — kéo tới Bảnh Tiên Sinh ở Thành Thăng Long!"));
                         h.SendMessage(new Message("vantieu", new
                         {
@@ -181,6 +411,7 @@ namespace TuTien2D_Server.Application.Handlers.Character
                             return true;
                         }
                         ActiveEscorts.TryRemove(ch.Uid, out _);
+                        DespawnCart(run, -2);
 
                         int rewardLt = run.Grade switch
                         {
@@ -243,7 +474,8 @@ namespace TuTien2D_Server.Application.Handlers.Character
 
                 case "vantieu.bo":
                     {
-                        ActiveEscorts.TryRemove(ch.Uid, out _);
+                        if (ActiveEscorts.TryRemove(ch.Uid, out var cancelled))
+                            DespawnCart(cancelled, -4);
                         ch.SaveData["coChien"] = "";
                         h.SendMessage(new Message("vantieu", new { act = "het", ly = "bo", co = "" }));
                         h.SendMessage(Service.Ack(rid, true, toast: "Đã hủy chuyến Vận Tiêu."));

@@ -108,6 +108,10 @@ namespace TuTien2D_Server.Application.Manager
                         ch.Zone?.ZoneHandler.LeaveZone(ch);
                         PartyManager.Gi().OnDisconnect(ch);
                         DuelManager.Gi().OnLeaveMapOrDisconnect(ch, "thoát game");
+                        Handlers.Character.ChienBangHandler.OnLeaveOrDisconnect(ch);
+                        Handlers.Character.DaiPhuDuelHandler.OnLeaveOrDisconnect(ch);
+                        Handlers.Character.TournamentHandler.OnLeaveOrDisconnect(ch);
+                        Handlers.Character.HonBayHandler.OnLeaveOrDisconnect(ch);
                         CharacterDB.Update(ch);
                     }
                     catch (Exception ex)

@@ -866,7 +866,24 @@ namespace TuTien2D_Server.Application.Main
             }
 
             if (method == "GET" && path.Equals("/api/admin/anticheat", StringComparison.OrdinalIgnoreCase))
-                return (200, new { ok = true, logs = QueryAntiCheatLogs(100), reports = QueryReports(50) });
+                return (200, new { ok = true, enabled = AntiCheatDB.Enabled, logs = QueryAntiCheatLogs(100), reports = QueryReports(50) });
+
+            if (method == "POST" && path.Equals("/api/admin/anticheat/toggle", StringComparison.OrdinalIgnoreCase))
+            {
+                bool next = body.Value<bool?>("enabled") ?? !AntiCheatDB.Enabled;
+                AntiCheatDB.SetEnabled(next);
+                var (savedOk, saveErr) = SiteConfigStore.SaveServerBool("anti-cheat", next);
+                Server.Gi().Logger.Print($"[Panel] Anti-Cheat -> {(next ? "BẬT" : "TẮT")}" + (savedOk ? " (đã lưu config.json)" : $" (chỉ áp dụng RAM: {saveErr})"));
+                return (200, new
+                {
+                    ok = true,
+                    enabled = next,
+                    savedToConfig = savedOk,
+                    message = next
+                        ? "Đã BẬT hệ thống Anti-Cheat!"
+                        : "Đã TẮT hệ thống Anti-Cheat (đã gỡ toàn bộ điểm cảnh báo & khóa tạm)."
+                });
+            }
 
             if (method == "POST" && path.Equals("/api/admin/anticheat/clear", StringComparison.OrdinalIgnoreCase))
             {
@@ -993,6 +1010,7 @@ namespace TuTien2D_Server.Application.Main
                 onlinePlayers = ClientManager.Gi().CurrentPlayers, sessions = ClientManager.Gi().Sessions.Count,
                 mapsCount = MapManager.Gi().Maps.Count, usersCount, charsCount,
                 sectsCount = SectManager.Gi().Sects.Count, giftCount, anticheatCount = acCount,
+                antiCheatEnabled = AntiCheatDB.Enabled,
                 bossTotal = bosses.Count, bossAlive = aliveBosses, expUp = cfg.ExpUp, stoneUp = cfg.StoneUp,
                 maintActive = Maintenance.Gi().IsStart, maintMinutes = Maintenance.Gi().TimeCount,
                 topPower = topRaw.Select(t => new { name = t.Name, realmId = t.RealmId, exp = t.Exp, stones = t.Stones }).ToList(),
@@ -1061,10 +1079,15 @@ namespace TuTien2D_Server.Application.Main
             if (targetStage <= 18) { flags.Remove("qua_hat_gd18"); }
             if (targetStage <= 19) { flags.Remove("tan_tu_chien_bang_xong"); }
             if (targetStage <= 20) { flags.Remove("qua_hang_dong"); flags.Remove("hang_dong_da_lay_ruong"); flags.Remove("ren_vu_khi_chinh"); }
-            if (targetStage <= 21) { flags.Remove("huyet_sac_boss"); }
+            if (targetStage <= 21) { flags.Remove("huyet_sac_boss"); flags.Remove("dai_hoi_thang"); flags.Remove("dai_hoi_tham_gia"); }
             if (targetStage <= 22) { flags.Remove("thang_dai_phu"); flags.Remove("dai_phu_dau_xong"); }
             if (targetStage <= 23) { flags.Remove("ha_xich_long"); flags.Remove("bao_cong_xich_long"); }
-            if (targetStage <= 24) { flags.Remove("dung_dan_ngu_hanh"); }
+            if (targetStage <= 24)
+            {
+                flags.Remove("luyen_dan_ngu_hanh");
+                flags.Remove("dung_dan_ngu_hanh");
+                if (ch.SaveData["food"] is JObject foodObj) foodObj.Remove("dan_ngu_hanh");
+            }
             if (targetStage <= 25) { flags.Remove("van_tieu_giao"); }
             if (targetStage <= 26) { flags.Remove("co_tong_mon"); }
             if (targetStage <= 27) { flags.Remove("dot_pha_chieu_1"); }
@@ -1072,8 +1095,8 @@ namespace TuTien2D_Server.Application.Main
             if (targetStage <= 29) { flags.Remove("ca_van_can"); flags.Remove("bao_cong_tay_tam"); }
             if (targetStage <= 30) { flags.Remove("ha_toc_truong"); }
             if (targetStage <= 31) { flags.Remove("ha_hoang_cuu_bao"); }
-            if (targetStage <= 32) { flags.Remove("doc_am_hieu"); }
-            if (targetStage <= 33) { flags.Remove("giao_chuyen_dau"); }
+            if (targetStage <= 32) { flags.Remove("hoi_trung_ky"); flags.Remove("gap_an_may"); flags.Remove("gap_an_may_gu"); flags.Remove("doc_am_hieu"); }
+            if (targetStage <= 33) { flags.Remove("giao_chuyen_dau"); flags.Remove("hac_phuc_kich"); }
             if (targetStage <= 34) { flags.Remove("doi_huyet_ngoc_chi"); flags.Remove("ha_linh_ho"); flags.Remove("ha_ma_bao"); }
             if (targetStage <= 36) { flags.Remove("tieu_do_giao"); flags.Remove("ha_tq_bien_di"); flags.Remove("bao_cong_lap_cong_hau_ky"); }
             if (targetStage <= 39) { flags.Remove("bao_cong_nop_le_ket_dan"); }
@@ -1106,7 +1129,7 @@ namespace TuTien2D_Server.Application.Main
             }
             if (targetStage > 19) flags["tan_tu_chien_bang_xong"] = true;
             if (targetStage > 20) { flags["qua_hang_dong"] = true; flags["ren_vu_khi_chinh"] = true; }
-            if (targetStage > 21) flags["huyet_sac_boss"] = true;
+            if (targetStage > 21) { flags["huyet_sac_boss"] = true; flags["dai_hoi_thang"] = true; }
             if (targetStage > 22) flags["thang_dai_phu"] = true;
             if (targetStage > 23) { flags["ha_xich_long"] = true; flags["bao_cong_xich_long"] = true; }
             if (targetStage > 24) flags["dung_dan_ngu_hanh"] = true;
@@ -1115,7 +1138,7 @@ namespace TuTien2D_Server.Application.Main
             if (targetStage > 30) flags["ha_toc_truong"] = true;
             if (targetStage > 31) flags["ha_hoang_cuu_bao"] = true;
             if (targetStage > 32) flags["doc_am_hieu"] = true;
-            if (targetStage > 33) flags["giao_chuyen_dau"] = true;
+            if (targetStage > 33) { flags["giao_chuyen_dau"] = true; flags["hac_phuc_kich"] = 3; }
             if (targetStage > 34) { flags["doi_huyet_ngoc_chi"] = true; flags["ha_linh_ho"] = true; }
             if (targetStage > 36) flags["bao_cong_lap_cong_hau_ky"] = true;
             if (targetStage > 39) flags["bao_cong_nop_le_ket_dan"] = true;

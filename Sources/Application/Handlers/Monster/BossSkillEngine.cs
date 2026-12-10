@@ -273,29 +273,30 @@ namespace TuTien2D_Server.Application.Handlers.Monster
                 }
             },
 
-            // ========== 6. THẦN THÚ XÍCH LONG — RỒNG LỬA QUÉT NGANG (Phun Lửa Quét 90° + 4 Viêm Trụ Đuổi Chân + Vòng Lửa + Mưa Lửa) ==========
+            // ========== 6. THẦN THÚ XÍCH LONG — HỎA LONG ĐẰNG KHÔNG (Bay Phun Biển Lửa Toàn Đài + Phun Lửa Quét 90° + Chồm Đập Cánh + 4 Viêm Trụ) ==========
             ["than_thu_xich_long"] = new BossProfile
             {
-                GlobalMinMs = 6000, GlobalMaxMs = 8800,
-                HasTuyetChieu = true, TcType = "mua_lua", TcCdMs = 24000, TcWindMs = 2500, TcRadius = 225, TcDmgMul = 1.90,
+                GlobalMinMs = 5200, GlobalMaxMs = 7600,
+                HasTuyetChieu = false,
                 SignatureMoves = new[]
                 {
-                    new SigMove("boss_xich_long_hoatru", "sweep_breath", "Xích Long Phần Thiên", "LỬA RỒNG QUÉT 90° · CHẠY NGƯỢC CHIỀU", "cone", 0, 245, 1.45, 1100, atTarget: false, cdMs: 14500, halfWidth: 44),
-                    new SigMove("boss_xich_long_hoatru", "stalking_eruptions", "Viêm Trụ Truy Hồn", "4 CỘT LỬA ĐUỔI CHÂN · CHẠY LIÊN TỤC", "disk", 0, 92, 1.35, 840, atTarget: true, cdMs: 16000, count: 4),
-                    new SigMove("boss_hac_cau_liet_hoa", "ring_blast", "Long Viêm Phần Trận", "VÀO TÂM XANH HOẶC RA XA", "ring", 0, 172, 1.65, 1300, atTarget: false, cdMs: 15000, innerRadius: 72)
+                    new SigMove("boss_xich_long_hoatru", "sky_inferno", "Xích Long Đằng Không · Phần Địa", "RỒNG BAY PHUN LỬA TOÀN ĐÀI · RỜI KHU VỰC ĐỎ", "disk", 0, 228, 1.90, 1650, atTarget: false, cdMs: 19500, count: 3),
+                    new SigMove("boss_xich_long_hoatru", "sweep_breath", "Xích Long Phần Thiên", "LỬA RỒNG QUÉT 90° · CHẠY NGƯỢC CHIỀU", "cone", 0, 215, 1.45, 1100, atTarget: false, cdMs: 13500, halfWidth: 46),
+                    new SigMove("boss_hac_cau_liet_hoa", "ring_blast", "Long Dực Phần Chấn", "CHỒM THÂN ĐẬP CÁNH · VÀO TÂM XANH HOẶC RA RÌA", "ring", 0, 182, 1.60, 1250, atTarget: false, cdMs: 14000, innerRadius: 68),
+                    new SigMove("boss_xich_long_hoatru", "stalking_eruptions", "Viêm Trụ Truy Hồn", "4 CỘT LỬA ĐUỔI CHÂN · CHẠY LIÊN TỤC", "disk", 0, 88, 1.35, 840, atTarget: true, cdMs: 15500, count: 4)
                 }
             },
 
-            // ========== 7. HOÀNG CỬU BẢO — TÀ SOÁI HUYẾT ĐAO (Tốc Biến Huyết Trảm + 6 Lưỡi Đao Hội Tụ + Tà Hỏa/Kim Kiếm Gốc) ==========
+            // ========== 7. HOÀNG CỬU BẢO — TÀ SOÁI LÔI ĐÌNH (Kỹ năng 1: Lôi Quang Trảm · Kỹ năng 2: Thiên Đỉnh Phong · Kỹ năng 3: Gáy Ò Ó O) ==========
             ["hoang_cuu_bao"] = new BossProfile
             {
-                GlobalMinMs = 6000, GlobalMaxMs = 8800,
-                HasTaHoa = true,
+                GlobalMinMs = 4200, GlobalMaxMs = 6400,
+                HasTaHoa = false,
                 SignatureMoves = new[]
                 {
-                    new SigMove("boss_huyet_sat_lien", "blink_ambush", "Huyết Ảnh Thuấn Trảm", "TỐC BIẾN SAU LƯNG · RỜI NGAY", "disk", 4, 116, 1.60, 950, atTarget: true, cdMs: 14000),
-                    new SigMove("boss_huyet_sat_lien", "converging_orbit", "Huyết Liên Lục Trảm", "6 HUYẾT ĐAO HỘI TỤ · RỜI TÂM", "disk", 4, 114, 1.65, 1150, atTarget: true, cdMs: 15000, count: 6),
-                    new SigMove("boss_huyet_sat_lien", "barrage_volley", "Huyết Nguyệt Loạn Trảm", "5 LƯỠI ĐAO BAY · LÁCH KHE", "rays", 4, 275, 1.45, 950, atTarget: false, cdMs: 13500, halfWidth: 42, count: 5)
+                    new SigMove("boss_hcb_loi_quang", "sweep_breath", "Lôi Quang Trảm", "KỸ NĂNG 1 · LÔI QUANG TRẢM — QUẠT RỒNG CHÉM SÉT 90°", "cone", 6, 215, 1.50, 1050, atTarget: false, cdMs: 9500, halfWidth: 46),
+                    new SigMove("boss_hcb_thien_dinh", "converging_orbit", "Thiên Đỉnh Phong", "KỸ NĂNG 2 · THIÊN ĐỈNH PHONG — 6 CỘT THIÊN LÔI GIÁNG THẾ", "disk", 6, 128, 1.65, 1200, atTarget: true, cdMs: 11500, count: 6),
+                    new SigMove("boss_hcb_gay_ooo", "ring_blast", "Gáy Ò Ó O", "KỸ NĂNG 3 · GÁY Ò Ó O — LINH KÊ HOÀNG KIM BÙNG SẤM SÉT", "ring", 6, 200, 1.80, 1350, atTarget: false, cdMs: 14000, innerRadius: 52)
                 }
             },
 
@@ -515,13 +516,38 @@ namespace TuTien2D_Server.Application.Handlers.Monster
                 var mob = zone.MonsterHandler.GetMonster(imp.MobId);
                 if (mob == null || mob.Dead) continue;
 
+                // Thần Thú Xích Long chỉ gây sát thương quanh đài Long Uyên (<= 255px từ tâm đài)
+                var scopedPlayers = string.Equals(mob.Type, "than_thu_xich_long", StringComparison.OrdinalIgnoreCase)
+                    ? players.Where(p => ((p.X - mob.HomeX) * (p.X - mob.HomeX) + (p.Y - mob.HomeY) * (p.Y - mob.HomeY)) <= 255.0 * 255.0).ToArray()
+                    : players;
+
                 if (imp.Kind == "disk")
                 {
-                    DealIsoDiskDamage(players, imp.X, imp.Y, imp.Radius, imp.Damage, imp.MobId);
+                    DealIsoDiskDamage(scopedPlayers, imp.X, imp.Y, imp.Radius, imp.Damage, imp.MobId);
+                }
+                else if (imp.Kind == "knockback_disk")
+                {
+                    DealIsoDiskDamage(scopedPlayers, imp.X, imp.Y, imp.Radius, imp.Damage, imp.MobId);
+                    // Hất/đẩy lùi nhẹ ra ngoài tâm vụ nổ (Ngũ Kim Kê / Thiên Đỉnh Phong / Cuồng Nộ)
+                    double r2 = imp.Radius * imp.Radius;
+                    foreach (var p in scopedPlayers)
+                    {
+                        if (p.Downed) continue;
+                        double dxk = p.X - imp.X;
+                        double dyk = p.Y - imp.Y;
+                        double isoD2 = dxk * dxk + (dyk * 2.0) * (dyk * 2.0);
+                        if (isoD2 <= r2)
+                        {
+                            double len = Math.Sqrt(dxk * dxk + dyk * dyk);
+                            if (len < 1) { dxk = (ServerUtils.RandomNumber(0, 2) == 0 ? 1 : -1); dyk = 0; len = 1; }
+                            p.X += (int)Math.Round((dxk / len) * 26.0);
+                            p.Y += (int)Math.Round((dyk / len) * 14.0);
+                        }
+                    }
                 }
                 else if (imp.Kind == "ring")
                 {
-                    DealIsoRingDamage(players, imp.X, imp.Y, imp.InnerRadius, imp.Radius, imp.Damage, imp.MobId);
+                    DealIsoRingDamage(scopedPlayers, imp.X, imp.Y, imp.InnerRadius, imp.Radius, imp.Damage, imp.MobId);
                 }
                 else if (imp.Kind == "dash_exec")
                 {
@@ -529,7 +555,7 @@ namespace TuTien2D_Server.Application.Handlers.Monster
                     mob.X = imp.DestX;
                     mob.Y = imp.DestY;
                     if (Math.Abs(imp.DestX - imp.X) > 1) mob.Dir = imp.DestX >= imp.X ? 1 : -1;
-                    DealIsoLineDamage(players, imp.X, imp.Y, imp.AngleRad, imp.Radius, imp.HalfWidth, imp.Damage, imp.MobId);
+                    DealIsoLineDamage(scopedPlayers, imp.X, imp.Y, imp.AngleRad, imp.Radius, imp.HalfWidth, imp.Damage, imp.MobId);
                 }
                 else if (imp.Kind == "blink_exec")
                 {
@@ -537,17 +563,17 @@ namespace TuTien2D_Server.Application.Handlers.Monster
                     mob.X = imp.DestX;
                     mob.Y = imp.DestY;
                     if (Math.Abs(imp.X - imp.DestX) > 1) mob.Dir = imp.X >= imp.DestX ? 1 : -1;
-                    DealIsoDiskDamage(players, imp.X, imp.Y, imp.Radius, imp.Damage, imp.MobId);
+                    DealIsoDiskDamage(scopedPlayers, imp.X, imp.Y, imp.Radius, imp.Damage, imp.MobId);
                 }
                 else if (imp.Kind == "line")
                 {
-                    DealIsoLineDamage(players, imp.X, imp.Y, imp.AngleRad, imp.Radius, imp.HalfWidth, imp.Damage, imp.MobId);
+                    DealIsoLineDamage(scopedPlayers, imp.X, imp.Y, imp.AngleRad, imp.Radius, imp.HalfWidth, imp.Damage, imp.MobId);
                 }
                 else if (imp.Kind == "rays" && imp.RayAngles != null)
                 {
                     // Kiểm tra từng tia đạn bay — đứng đúng khe giữa 2 tia đạn KHÔNG bị trúng!
                     var hitSet = new HashSet<string>();
-                    foreach (var p in players)
+                    foreach (var p in scopedPlayers)
                     {
                         if (p.Downed || hitSet.Contains(p.Uid)) continue;
                         double dx = p.X - imp.X;
@@ -570,7 +596,7 @@ namespace TuTien2D_Server.Application.Handlers.Monster
                 {
                     double ca = Math.Cos(imp.AngleRad);
                     double sa = Math.Sin(imp.AngleRad);
-                    foreach (var p in players)
+                    foreach (var p in scopedPlayers)
                     {
                         if (p.Downed) continue;
                         double dx = p.X - imp.X;
@@ -599,7 +625,7 @@ namespace TuTien2D_Server.Application.Handlers.Monster
                 {
                     // Hút nhẹ người chơi đang đứng trong vùng xoáy về phía tâm (vẫn dễ dàng chạy thoát!)
                     double r2 = imp.Radius * imp.Radius;
-                    foreach (var p in players)
+                    foreach (var p in scopedPlayers)
                     {
                         if (p.Downed) continue;
                         double dx = imp.X - p.X;
@@ -697,6 +723,24 @@ namespace TuTien2D_Server.Application.Handlers.Monster
             if (zone == null || mob == null || mob.Dead || chase == null || chase.Downed) return false;
             var prof = ResolveProfile(mob);
             if (prof == null) return false;
+
+            // 0. TÀ SOÁI HOÀNG CỬU BẢO — CƠ CHẾ BOSS 3 GIAI ĐOẠN RIÊNG BIỆT (100-70% · 70-30% · 30-0% CUỒNG NỘ + NGŨ KIM KÊ)
+            if (string.Equals(mob.Type, "hoang_cuu_bao", StringComparison.OrdinalIgnoreCase))
+            {
+                return TryTickHoangCuuBao(zone, mob, players, chase, Math.Max(4, mob.Template.ContactDmg), nowMs);
+            }
+
+            // Thần Thú Xích Long chỉ thi triển kỹ năng với mục tiêu trong phạm vi đài Long Uyên (<= 245px từ tâm đài)
+            if (string.Equals(mob.Type, "than_thu_xich_long", StringComparison.OrdinalIgnoreCase))
+            {
+                double chaseHomeDistSq = (chase.X - mob.HomeX) * (chase.X - mob.HomeX) + (chase.Y - mob.HomeY) * (chase.Y - mob.HomeY);
+                if (chaseHomeDistSq > 245.0 * 245.0)
+                {
+                    mob.TcWindEndMs = 0;
+                    return false;
+                }
+                players = players.Where(p => ((p.X - mob.HomeX) * (p.X - mob.HomeX) + (p.Y - mob.HomeY) * (p.Y - mob.HomeY)) <= 255.0 * 255.0).ToArray();
+            }
 
             int baseDmg = Math.Max(4, mob.Template.ContactDmg);
             double dx = chase.X - mob.X;
@@ -1070,6 +1114,419 @@ namespace TuTien2D_Server.Application.Handlers.Monster
             return picked.SkipNormalLoop;
         }
 
+        // =========================================================================
+        // TÀ SOÁI HOÀNG CỬU BẢO — KHÓA MỐC MÁU 3 GIAI ĐOẠN (100–70% · 70–30% · 30–0% CUỒNG NỘ)
+        // Đảm bảo người chơi đánh mạnh tới đâu vẫn thấy rõ đủ 3 giai đoạn máu + chuyển pha!
+        // =========================================================================
+        public static int ClampHoangCuuBaoPhaseDamage(Zone zone, MonsterMap mob, int dmg, long nowMs)
+        {
+            if (zone == null || mob == null || mob.Dead || mob.HpMax <= 0) return dmg;
+            if (!string.Equals(mob.Type, "hoang_cuu_bao", StringComparison.OrdinalIgnoreCase)) return dmg;
+
+            // Miễn thương ngắn khi đang diễn cảnh chuyển pha (1.6s GĐ 2 / 2.0s GĐ 3)
+            if (mob.SkillCooldowns.TryGetValue("hcb_phase_invuln", out long invUntil) && nowMs < invUntil)
+                return 0;
+
+            int baseDmg = Math.Max(4, mob.Template?.ContactDmg ?? 45);
+            int ox = (int)Math.Round(mob.X);
+            int oy = (int)Math.Round(mob.Y);
+
+            // 1. Chuyển Giai Đoạn 1 -> Giai Đoạn 2 tại mốc 70% HP!
+            int gate70 = Math.Max(1, (int)Math.Ceiling(mob.HpMax * 0.70));
+            if (!mob.SkillCooldowns.ContainsKey("hcb_phase2_done") && mob.Hp - dmg <= gate70)
+            {
+                mob.SkillCooldowns["hcb_phase2_done"] = 1;
+                mob.SkillCooldowns["hcb_phase_invuln"] = nowMs + 1600;
+                mob.SkillCooldowns["hcb_force_skill"] = 2; // Ép tung ngay Thiên Đỉnh Phong khi vào GĐ 2!
+                mob.SkillCooldowns.Remove("hcb_sk2");
+                mob.State = "idle";
+                mob.ActiveSkillEndMs = nowMs + 1500;
+                mob.NextAnySkillAtMs = nowMs + 1600;
+
+                zone.ZoneHandler.Broadcast(Service.Act(new
+                {
+                    id = mob.Id,
+                    k = "mob_skill",
+                    t = mob.Type,
+                    sk = "boss_hcb_phase2",
+                    mk = "hcb_phase2",
+                    sh = "disk",
+                    pj = 6,
+                    lbl = "GIAI ĐOẠN 2 · LÔI ĐÌNH NGHIÊM TÚC!",
+                    hint = "70% HP · HOÀNG CỬU BẢO BẮT ĐẦU NGHIÊM TÚC — MỞ KHÓA THIÊN ĐỈNH PHONG!",
+                    x = ox,
+                    y = oy,
+                    tx = ox,
+                    ty = oy,
+                    r = 155,
+                    w = 1500,
+                    phase = 2,
+                    enraged = false
+                }));
+                Character.LamLangHandler.BroadcastPhaseBanner(
+                    zone,
+                    "GIAI ĐOẠN 2 · LÔI ĐÌNH NGHIÊM TÚC (70% HP)",
+                    "Hoàng Cửu Bảo thu thái độ khinh thường — liên tục triệu hồi Thiên Đỉnh Phong!",
+                    nowMs
+                );
+                EnqueueImpact(zone, new PendingImpact
+                {
+                    MobId = mob.Id,
+                    MobType = mob.Type,
+                    TriggerAtMs = nowMs + 780,
+                    Kind = "knockback_disk",
+                    X = ox,
+                    Y = oy,
+                    Radius = 148,
+                    Damage = Math.Max(1, (int)Math.Round(baseDmg * 0.60))
+                });
+                return Math.Max(0, mob.Hp - gate70);
+            }
+
+            // 2. Chuyển Giai Đoạn 2 -> Giai Đoạn 3 (CUỒNG NỘ) tại mốc 30% HP!
+            int gate30 = Math.Max(1, (int)Math.Ceiling(mob.HpMax * 0.30));
+            if (mob.SkillCooldowns.ContainsKey("hcb_phase2_done")
+                && !mob.SkillCooldowns.ContainsKey("hcb_enraged")
+                && mob.Hp - dmg <= gate30)
+            {
+                mob.SkillCooldowns["hcb_enraged"] = 1;
+                mob.SkillCooldowns["hcb_phase_invuln"] = nowMs + 2050;
+                mob.SkillCooldowns["hcb_force_skill"] = 3; // Ép tung ngay GÁY Ò Ó O CUỒNG NỘ!
+                mob.SkillCooldowns.Remove("hcb_sk3");
+                mob.State = "idle";
+                mob.ActiveSkillEndMs = nowMs + 1950;
+                mob.NextAnySkillAtMs = nowMs + 2050;
+
+                zone.ZoneHandler.Broadcast(Service.Act(new
+                {
+                    id = mob.Id,
+                    k = "mob_skill",
+                    t = mob.Type,
+                    sk = "boss_hcb_cuong_no",
+                    mk = "hcb_enrage",
+                    sh = "disk",
+                    pj = 6,
+                    lbl = "GIAI ĐOẠN 3 · TÀ SOÁI CUỒNG NỘ!",
+                    hint = "30% HP · CẮM QUẠT TRIỆU ĐẠI KIM KÊ — GÁY Ò Ó O CUỒNG NỘ!",
+                    x = ox,
+                    y = oy,
+                    tx = ox,
+                    ty = oy,
+                    r = 190,
+                    w = 1900,
+                    phase = 3,
+                    enraged = true
+                }));
+                Character.LamLangHandler.BroadcastPhaseBanner(
+                    zone,
+                    "GIAI ĐOẠN 3 · TÀ SOÁI CUỒNG NỘ (30% HP)",
+                    "Hoàng Cửu Bảo cắm quạt triệu Đại Kim Kê — chuẩn bị hứng chịu GÁY Ò Ó O!",
+                    nowMs
+                );
+                EnqueueImpact(zone, new PendingImpact
+                {
+                    MobId = mob.Id,
+                    MobType = mob.Type,
+                    TriggerAtMs = nowMs + 1100,
+                    Kind = "knockback_disk",
+                    X = ox,
+                    Y = oy,
+                    Radius = 175,
+                    Damage = Math.Max(1, (int)Math.Round(baseDmg * 0.90))
+                });
+                return Math.Max(0, mob.Hp - gate30);
+            }
+
+            return dmg;
+        }
+
+        // =========================================================================
+        // TÀ SOÁI HOÀNG CỬU BẢO — BOSS 3 GIAI ĐOẠN (100–70% · 70–30% · 30–0% CUỒNG NỘ)
+        // + Kỹ năng 1: Lôi Quang Trảm (tầm xa nhanh, sắc bén; Cuồng Nộ bắn song trảm)
+        // + Kỹ năng 2: Thiên Đỉnh Phong (mây đen tím + 6 cột sét + sét trung tâm bạo phát)
+        // + Kỹ năng 3: GÁY Ò Ó O (6 giai đoạn Ngũ Kim Kê 360° + Đại Kim Kê Bạo Phát)
+        // + Kỹ năng phụ: Biến Mất (hóa lông vũ vàng, để bóng phân thân chỉnh kính, tốc biến sau lưng)
+        // =========================================================================
+        private static bool TryTickHoangCuuBao(Zone zone, MonsterMap mob, CharModel[] players, CharModel chase, int baseDmg, long nowMs)
+        {
+            double hpPct = mob.HpMax > 0 ? (double)mob.Hp / mob.HpMax : 1.0;
+            bool enraged = mob.SkillCooldowns.ContainsKey("hcb_enraged") || hpPct <= 0.30;
+            bool phase2 = enraged || mob.SkillCooldowns.ContainsKey("hcb_phase2_done") || hpPct <= 0.70;
+            int phase = enraged ? 3 : (phase2 ? 2 : 1);
+            int ox = (int)Math.Round(mob.X);
+            int oy = (int)Math.Round(mob.Y);
+            double dx = chase.X - mob.X;
+            double dy = chase.Y - mob.Y;
+            double dist = Math.Sqrt(dx * dx + dy * dy);
+            if (Math.Abs(dx) > 0.5) mob.Dir = dx >= 0 ? 1 : -1;
+
+            // Đang trong cảnh chuyển pha (bất tử tạm) -> đứng yên tụ lực
+            if (mob.SkillCooldowns.TryGetValue("hcb_phase_invuln", out long invUntil) && nowMs < invUntil)
+            {
+                mob.State = "idle";
+                return true;
+            }
+
+            if (mob.AttackTelegraph) return false;
+            if (nowMs < mob.ActiveSkillEndMs) return false;
+            if (mob.NextAnySkillAtMs == 0)
+            {
+                mob.NextAnySkillAtMs = nowMs + 1600;
+                return false;
+            }
+            if (nowMs < mob.NextAnySkillAtMs) return false;
+
+            bool Ready(string key) => !mob.SkillCooldowns.TryGetValue(key, out long until) || nowMs >= until;
+            void LockHcb(long activeMs)
+            {
+                mob.ActiveSkillEndMs = nowMs + activeMs;
+                int minGap = phase == 3 ? 2100 : (phase == 2 ? 2600 : 3200);
+                int maxGap = phase == 3 ? 3200 : (phase == 2 ? 3800 : 4400);
+                mob.NextAnySkillAtMs = mob.ActiveSkillEndMs + ServerUtils.RandomNumber(minGap, maxGap);
+            }
+
+            long forcedSkill = 0;
+            if (mob.SkillCooldowns.TryGetValue("hcb_force_skill", out long fs) && fs > 0)
+            {
+                forcedSkill = fs;
+                mob.SkillCooldowns.Remove("hcb_force_skill");
+            }
+
+            var weighted = new List<(string Key, int Weight, Func<bool> Cast)>(4);
+
+            // Kỹ năng 1: Lôi Quang Trảm (nổi bật ở GĐ 1: 100-70%, vẫn dùng xuyên suốt và Cường Hóa ở GĐ 3)
+            if (forcedSkill == 0 && Ready("hcb_sk1") && dist <= 340)
+            {
+                int w1 = phase == 1 ? 6 : (phase == 2 ? 2 : 3);
+                weighted.Add(("hcb_sk1", w1, () =>
+                {
+                    mob.SkillCooldowns["hcb_sk1"] = nowMs + (enraged ? 5200 : 5800);
+                    double ang = Math.Atan2((chase.Y - mob.Y) * 2.0, chase.X - mob.X);
+                    int angMrad = (int)Math.Round(ang * 1000.0);
+                    int wind = enraged ? 560 : 660;
+                    double range = enraged ? 265 : 245;
+                    int dmg1 = Math.Max(1, (int)Math.Round(baseDmg * (enraged ? 1.65 : 1.38)));
+                    zone.ZoneHandler.Broadcast(Service.Act(new
+                    {
+                        id = mob.Id,
+                        k = "mob_skill",
+                        t = mob.Type,
+                        sk = "boss_hcb_loi_quang",
+                        mk = "hcb_loi_quang",
+                        sh = "line",
+                        pj = 6,
+                        lbl = enraged ? "Lôi Quang Trảm · Song Kiếm" : "Lôi Quang Trảm",
+                        hint = enraged ? "2 LƯỠI SÉT HOÀNG KIM LIÊN TIẾP · NÉ NGANG!" : "LƯỠI KIẾM LÔI QUANG TẦM XA · NÉ NGANG!",
+                        x = ox,
+                        y = oy,
+                        tx = chase.X,
+                        ty = chase.Y,
+                        r = (int)range,
+                        hw = 46,
+                        ang = angMrad,
+                        w = wind,
+                        phase = phase,
+                        enraged = enraged
+                    }));
+                    EnqueueImpact(zone, new PendingImpact
+                    {
+                        MobId = mob.Id, MobType = mob.Type,
+                        TriggerAtMs = nowMs + wind,
+                        Kind = "line", X = ox, Y = oy, AngleRad = ang, Radius = range, HalfWidth = 46, Damage = dmg1
+                    });
+                    EnqueueImpact(zone, new PendingImpact
+                    {
+                        MobId = mob.Id, MobType = mob.Type,
+                        TriggerAtMs = nowMs + wind + 160,
+                        Kind = "disk", X = chase.X, Y = chase.Y, Radius = 78, Damage = Math.Max(1, (int)Math.Round(dmg1 * 0.45))
+                    });
+                    if (enraged)
+                    {
+                        EnqueueImpact(zone, new PendingImpact
+                        {
+                            MobId = mob.Id, MobType = mob.Type,
+                            TriggerAtMs = nowMs + wind + 440,
+                            Kind = "line", X = ox, Y = oy, AngleRad = ang, Radius = range + 15, HalfWidth = 50, Damage = Math.Max(1, (int)Math.Round(dmg1 * 0.85))
+                        });
+                    }
+                    mob.LastHitAtMs = nowMs + wind + (enraged ? 520 : 250);
+                    LockHcb(wind + (enraged ? 900 : 650));
+                    return false;
+                }));
+            }
+
+            // Kỹ năng 2: Thiên Đỉnh Phong (CHỈ MỞ KHÓA TỪ GĐ 2: 70-30%, ép tung ngay khi chạm 70%!)
+            if ((forcedSkill == 2) || (forcedSkill == 0 && phase >= 2 && Ready("hcb_sk2") && dist <= 360))
+            {
+                int w2 = phase == 2 ? 6 : 3;
+                weighted.Add(("hcb_sk2", w2, () =>
+                {
+                    mob.SkillCooldowns["hcb_sk2"] = nowMs + (enraged ? 7800 : 8600);
+                    int cx = chase.X;
+                    int cy = chase.Y;
+                    int wind = enraged ? 920 : 1050;
+                    var outerPts = new List<(int x, int y)>(4);
+                    var innerPts = new List<(int x, int y)>(4);
+                    double baseAng = ServerUtils.RandomDouble() * Math.PI * 2;
+                    for (int i = 0; i < 3; i++)
+                    {
+                        double a1 = baseAng + (i * Math.PI * 2 / 3.0);
+                        outerPts.Add((cx + (int)Math.Round(Math.Cos(a1) * 112), cy + (int)Math.Round(Math.Sin(a1) * 62)));
+                        double a2 = a1 + Math.PI / 3.0;
+                        innerPts.Add((cx + (int)Math.Round(Math.Cos(a2) * 68), cy + (int)Math.Round(Math.Sin(a2) * 38)));
+                    }
+                    var allPts = new List<object>();
+                    foreach (var p in outerPts) allPts.Add(new { x = p.x, y = p.y, wave = 1 });
+                    foreach (var p in innerPts) allPts.Add(new { x = p.x, y = p.y, wave = 2 });
+                    allPts.Add(new { x = cx, y = cy, wave = 3 });
+
+                    zone.ZoneHandler.Broadcast(Service.Act(new
+                    {
+                        id = mob.Id,
+                        k = "mob_skill",
+                        t = mob.Type,
+                        sk = "boss_hcb_thien_dinh",
+                        mk = "hcb_thien_dinh",
+                        sh = "disk",
+                        pj = 6,
+                        lbl = enraged ? "Thiên Đỉnh Phong · Cửu Thiên Kiếp" : "Thiên Đỉnh Phong",
+                        hint = "THIÊN KIẾP GIÁNG LÂM · TRÁNH CỘT SÉT VÀ VỤ NỔ TRUNG TÂM!",
+                        x = ox,
+                        y = oy,
+                        tx = cx,
+                        ty = cy,
+                        r = enraged ? 165 : 148,
+                        w = wind,
+                        pts = allPts,
+                        phase = phase,
+                        enraged = enraged
+                    }));
+                    int dmgWave = Math.Max(1, (int)Math.Round(baseDmg * (enraged ? 1.25 : 1.05)));
+                    int dmgCore = Math.Max(1, (int)Math.Round(baseDmg * (enraged ? 1.75 : 1.45)));
+                    EnqueueImpact(zone, new PendingImpact { MobId = mob.Id, MobType = mob.Type, TriggerAtMs = nowMs + wind, Kind = "points", Points = outerPts, Radius = 58, Damage = dmgWave });
+                    EnqueueImpact(zone, new PendingImpact { MobId = mob.Id, MobType = mob.Type, TriggerAtMs = nowMs + wind + 480, Kind = "points", Points = innerPts, Radius = 58, Damage = dmgWave });
+                    EnqueueImpact(zone, new PendingImpact { MobId = mob.Id, MobType = mob.Type, TriggerAtMs = nowMs + wind + 1020, Kind = "knockback_disk", X = cx, Y = cy, Radius = enraged ? 148 : 122, Damage = dmgCore });
+                    mob.LastHitAtMs = nowMs + wind + 1150;
+                    LockHcb(wind + 1550);
+                    return false;
+                }));
+            }
+
+            // Kỹ năng 3: GÁY Ò Ó O — NGŨ KIM KÊ AOE 360° (chủ lực ở GĐ 3, mở khóa từ GĐ 2, ép tung ngay khi chạm 30%!)
+            if ((forcedSkill == 3) || (forcedSkill == 0 && phase >= 2 && Ready("hcb_sk3") && dist <= 340))
+            {
+                int w3 = phase == 3 ? 7 : 2;
+                weighted.Add(("hcb_sk3", w3, () =>
+                {
+                    mob.SkillCooldowns["hcb_sk3"] = nowMs + (enraged ? 12500 : 16500);
+                    mob.State = "idle";
+                    zone.ZoneHandler.Broadcast(Service.Act(new
+                    {
+                        id = mob.Id,
+                        k = "mob_skill",
+                        t = mob.Type,
+                        sk = "boss_hcb_gay_ooo",
+                        mk = "hcb_ngu_kim_ke",
+                        sh = "disk",
+                        pj = 6,
+                        lbl = enraged ? "GÁY Ò Ó O · NGŨ KIM KÊ CUỒNG NỘ" : "GÁY Ò Ó O · NGŨ KIM KÊ",
+                        hint = "NGŨ KIM KÊ LOẠN VŨ 360° · CHẠY XA ĐẠI KIM KÊ BẠO PHÁT!",
+                        x = ox,
+                        y = oy,
+                        tx = chase.X,
+                        ty = chase.Y,
+                        r = 235,
+                        ir = 46,
+                        w = 1350,
+                        phase = phase,
+                        enraged = enraged
+                    }));
+                    EnqueueImpact(zone, new PendingImpact { MobId = mob.Id, MobType = mob.Type, TriggerAtMs = nowMs + 1250, Kind = "knockback_disk", X = ox, Y = oy, Radius = 148, Damage = Math.Max(1, (int)Math.Round(baseDmg * 0.55)) });
+                    EnqueueImpact(zone, new PendingImpact { MobId = mob.Id, MobType = mob.Type, TriggerAtMs = nowMs + 2650, Kind = "ring", X = ox, Y = oy, InnerRadius = 42, Radius = 205, Damage = Math.Max(1, (int)Math.Round(baseDmg * 0.65)) });
+                    EnqueueImpact(zone, new PendingImpact { MobId = mob.Id, MobType = mob.Type, TriggerAtMs = nowMs + 3550, Kind = "ring", X = ox, Y = oy, InnerRadius = 42, Radius = 210, Damage = Math.Max(1, (int)Math.Round(baseDmg * 0.68)) });
+                    EnqueueImpact(zone, new PendingImpact { MobId = mob.Id, MobType = mob.Type, TriggerAtMs = nowMs + 4550, Kind = "knockback_disk", X = ox, Y = oy, Radius = 192, Damage = Math.Max(1, (int)Math.Round(baseDmg * 0.95)) });
+                    EnqueueImpact(zone, new PendingImpact { MobId = mob.Id, MobType = mob.Type, TriggerAtMs = nowMs + 5650, Kind = "knockback_disk", X = ox, Y = oy, Radius = 238, Damage = Math.Max(1, (int)Math.Round(baseDmg * (enraged ? 1.60 : 1.38))) });
+                    if (enraged)
+                    {
+                        EnqueueImpact(zone, new PendingImpact { MobId = mob.Id, MobType = mob.Type, TriggerAtMs = nowMs + 6250, Kind = "knockback_disk", X = ox, Y = oy, Radius = 248, Damage = Math.Max(1, (int)Math.Round(baseDmg * 0.90)) });
+                    }
+                    mob.LastHitAtMs = nowMs + (enraged ? 6500 : 5900);
+                    LockHcb(enraged ? 6900 : 6350);
+                    return true;
+                }));
+            }
+
+            // Kỹ năng phụ: Biến Mất (hóa đàn lông vũ vàng, để lại bóng phân thân chỉnh kính, tốc biến sau lưng chém bất ngờ)
+            if (forcedSkill == 0 && Ready("hcb_bien_mat") && dist <= 320)
+            {
+                weighted.Add(("hcb_bien_mat", 2, () =>
+                {
+                    mob.SkillCooldowns["hcb_bien_mat"] = nowMs + (enraged ? 8500 : 10200);
+                    int behindDir = chase.X >= mob.X ? 1 : -1;
+                    double destX = chase.X + behindDir * 44;
+                    double destY = chase.Y;
+                    int wind = 780;
+                    int dmgB = Math.Max(1, (int)Math.Round(baseDmg * (enraged ? 1.50 : 1.28)));
+                    zone.ZoneHandler.Broadcast(Service.Act(new
+                    {
+                        id = mob.Id,
+                        k = "mob_skill",
+                        t = mob.Type,
+                        sk = "boss_hcb_bien_mat",
+                        mk = "hcb_bien_mat",
+                        sh = "disk",
+                        pj = 6,
+                        lbl = "Biến Mất · Lông Vũ Hoàng Kim",
+                        hint = "BÓNG PHÂN THÂN ĐÁNH LỪA · COI CHỪNG SAU LƯNG!",
+                        x = ox,
+                        y = oy,
+                        tx = chase.X,
+                        ty = chase.Y,
+                        dx = (int)Math.Round(destX),
+                        dy = (int)Math.Round(destY),
+                        r = 112,
+                        w = wind,
+                        phase = phase,
+                        enraged = enraged
+                    }));
+                    EnqueueImpact(zone, new PendingImpact
+                    {
+                        MobId = mob.Id, MobType = mob.Type,
+                        TriggerAtMs = nowMs + wind,
+                        Kind = "blink_exec",
+                        X = chase.X, Y = chase.Y,
+                        DestX = destX, DestY = destY,
+                        Radius = 112, Damage = dmgB
+                    });
+                    mob.LastHitAtMs = nowMs + wind + 350;
+                    LockHcb(wind + 850);
+                    return true;
+                }));
+            }
+
+            if (weighted.Count == 0) return false;
+
+            var pool = weighted;
+            if (weighted.Count > 1 && !string.IsNullOrEmpty(mob.LastSkillKey))
+            {
+                var nonRepeat = weighted.Where(x => x.Key != mob.LastSkillKey).ToList();
+                if (nonRepeat.Count > 0) pool = nonRepeat;
+            }
+
+            int totalW = pool.Sum(x => x.Weight);
+            int roll = ServerUtils.RandomNumber(0, Math.Max(1, totalW));
+            var chosen = pool[0];
+            int acc = 0;
+            foreach (var opt in pool)
+            {
+                acc += opt.Weight;
+                if (roll < acc) { chosen = opt; break; }
+            }
+
+            mob.LastSkillKey = chosen.Key;
+            return chosen.Cast();
+        }
+
         private static void ExecuteSignatureMechanic(
             Zone zone,
             MonsterMap mob,
@@ -1439,6 +1896,54 @@ namespace TuTien2D_Server.Application.Handlers.Monster
                     EnqueueImpact(zone, new PendingImpact { MobId = mob.Id, MobType = mob.Type, TriggerAtMs = nowMs + move.WindMs, Kind = "disk", X = cx, Y = cy, Radius = move.Radius, Damage = dmg });
                     mob.LastHitAtMs = nowMs + move.WindMs + 250;
                     lockAfterSkill(move.WindMs + 1000);
+                    break;
+                }
+
+                case "sky_inferno":
+                {
+                    // CHIÊU DIỆN RỘNG NHẤT CỦA XÍCH LONG:
+                    // Rồng bay vọt lên cao giữa Đài Long Uyên (1.65s vỗ cánh gồng lửa) rồi phun biển lửa thẳng xuống đất 3 đợt liên tiếp!
+                    int cx = (int)Math.Round(mob.HomeX);
+                    int cy = (int)Math.Round(mob.HomeY);
+                    int waves = Math.Clamp(move.Count, 2, 4);
+                    zone.ZoneHandler.Broadcast(Service.Act(new
+                    {
+                        id = mob.Id,
+                        k = "mob_skill",
+                        t = mob.Type,
+                        sk = move.Key,
+                        mk = "sky_inferno",
+                        sh = "disk",
+                        pj = move.ProjIdx,
+                        cnt = waves,
+                        lbl = move.Label,
+                        hint = move.Hint,
+                        x = ox,
+                        y = oy,
+                        tx = cx,
+                        ty = cy,
+                        r = (int)Math.Round(move.Radius),
+                        w = move.WindMs
+                    }));
+                    int waveDmg = Math.Max(1, (int)Math.Round(dmg * 0.58));
+                    for (int wv = 0; wv < waves; wv++)
+                    {
+                        EnqueueImpact(zone, new PendingImpact
+                        {
+                            MobId = mob.Id,
+                            MobType = mob.Type,
+                            TriggerAtMs = nowMs + move.WindMs + wv * 440L,
+                            Kind = "disk",
+                            X = cx,
+                            Y = cy,
+                            Radius = move.Radius,
+                            Damage = waveDmg
+                        });
+                    }
+                    long fullDur = move.WindMs + (waves - 1) * 440L + 900L;
+                    mob.LastHitAtMs = nowMs + fullDur - 300;
+                    mob.State = "idle";
+                    lockAfterSkill(fullDur);
                     break;
                 }
 

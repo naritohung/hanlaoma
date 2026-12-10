@@ -15310,7 +15310,7 @@
       "shield": 20,
       "speedMult": 1,
       "duration": 10,
-      "cost": 50
+      "cost": 250
     },
     "phu_toc_hanh": {
       "id": "toc_hanh",
@@ -15322,7 +15322,7 @@
       "shield": 0,
       "speedMult": 1.3,
       "duration": 8,
-      "cost": 50
+      "cost": 80
     },
     "phu_han_bang": {
       "id": "han_bang",
@@ -15334,7 +15334,7 @@
       "shield": 0,
       "speedMult": 1,
       "duration": 0,
-      "cost": 50
+      "cost": 120
     },
     "phu_loi_dong": {
       "id": "loi_dong",
@@ -15346,7 +15346,7 @@
       "shield": 0,
       "speedMult": 1,
       "duration": 0,
-      "cost": 50
+      "cost": 500
     },
     "phu_hoa": {
       "id": "hoa_phu",
@@ -15358,7 +15358,7 @@
       "shield": 0,
       "speedMult": 1,
       "duration": 0,
-      "cost": 50
+      "cost": 300
     },
     "phu_tho_don": {
       "id": "tho_don",
@@ -15370,7 +15370,7 @@
       "shield": 0,
       "speedMult": 1,
       "duration": 0,
-      "cost": 50
+      "cost": 200
     },
     "phu_kim_o": {
       "id": "kim_o",
@@ -15382,7 +15382,7 @@
       "shield": 0,
       "speedMult": 1,
       "duration": 0,
-      "cost": 50
+      "cost": 2000
     },
     "phu_kim_long": {
       "id": "kim_long",
@@ -15394,7 +15394,7 @@
       "shield": 0,
       "speedMult": 1,
       "duration": 12,
-      "cost": 50
+      "cost": 2000
     }
   },
   "seedPacks": {

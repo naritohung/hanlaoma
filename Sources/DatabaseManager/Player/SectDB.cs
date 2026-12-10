@@ -10,44 +10,69 @@ namespace TuTien2D_Server.DatabaseManager.Player
     /// </summary>
     public static class SectDB
     {
+        public static string NormalizePhe(string phe)
+        {
+            var low = (phe ?? "").Trim().ToLowerInvariant();
+            if (low == "ma" || low == "ma_dao") return "ma_dao";
+            return "chinh_dao";
+        }
+
         public static List<Sect> LoadAll()
         {
             var list = new List<Sect>();
             using var conn = DbContext.gI().OpenData();
             using var cmd = conn.CreateCommand();
-            cmd.CommandText = "SELECT `id`, `name`, `phe`, `leader_id`, `level`, `exp`, `slogan`, `members_json` FROM `sects`;";
+            cmd.CommandText = "SELECT `id`, `name`, `phe`, `leader_id`, `level`, `exp`, `slogan`, `members_json`, `created_at` FROM `sects`;";
             using var r = cmd.ExecuteReader();
             while (r.Read())
             {
                 var membersRaw = r.GetString("members_json");
+                long createdMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+                try
+                {
+                    if (!r.IsDBNull(r.GetOrdinal("created_at")))
+                    {
+                        var dt = r.GetDateTime("created_at");
+                        createdMs = new DateTimeOffset(DateTime.SpecifyKind(dt, DateTimeKind.Utc)).ToUnixTimeMilliseconds();
+                    }
+                }
+                catch { }
                 list.Add(new Sect
                 {
                     Id = r.GetInt32("id"),
                     Name = r.GetString("name"),
-                    Phe = r.GetString("phe"),
+                    Phe = NormalizePhe(r.GetString("phe")),
                     LeaderUid = r.GetInt32("leader_id").ToString(),
                     Level = r.GetInt32("level"),
                     Exp = r.GetInt64("exp"),
                     Slogan = r.GetString("slogan"),
+                    CreatedAtMs = createdMs,
                     Members = JsonConvert.DeserializeObject<List<SectMember>>(membersRaw) ?? new()
                 });
             }
             return list;
         }
 
-        public static Sect Create(string name, string phe, string leaderUid, string leaderName, string leaderRealm)
+        public static Sect Create(string name, string phe, string leaderUid, string leaderName, string leaderRealm, string slogan = "", string emblem = "kiem")
         {
+            string cleanSlogan = (slogan ?? "").Trim();
+            if (cleanSlogan.Length > 100) cleanSlogan = cleanSlogan.Substring(0, 100);
+            if (string.IsNullOrEmpty(cleanSlogan)) cleanSlogan = "Tu tiên vấn đạo";
+            string cleanEmblem = string.IsNullOrWhiteSpace(emblem) ? "kiem" : emblem.Trim();
+
             var sect = new Sect
             {
                 Name = name,
-                Phe = string.IsNullOrEmpty(phe) ? "chinh" : phe,
+                Phe = NormalizePhe(phe),
                 LeaderUid = leaderUid,
                 Level = 1,
                 Exp = 0,
-                Slogan = "Tu tiên vấn đạo",
+                Slogan = cleanSlogan,
+                Emblem = cleanEmblem,
+                CreatedAtMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
                 Members = new List<SectMember>
                 {
-                    new SectMember { Uid = leaderUid, Name = leaderName, Role = "tong_chu", Realm = leaderRealm }
+                    new SectMember { Uid = leaderUid, Name = leaderName, Role = "tong_chu", Realm = leaderRealm, Contribution = 0 }
                 }
             };
             using var conn = DbContext.gI().OpenData();
@@ -63,6 +88,15 @@ namespace TuTien2D_Server.DatabaseManager.Player
             cmd.Parameters.AddWithValue("@m", JsonConvert.SerializeObject(sect.Members));
             sect.Id = Convert.ToInt32(cmd.ExecuteScalar());
             return sect;
+        }
+
+        public static void Delete(int sectId)
+        {
+            using var conn = DbContext.gI().OpenData();
+            using var cmd = conn.CreateCommand();
+            cmd.CommandText = "DELETE FROM `sects` WHERE `id`=@id;";
+            cmd.Parameters.AddWithValue("@id", sectId);
+            cmd.ExecuteNonQuery();
         }
 
         public static void Update(Sect sect)

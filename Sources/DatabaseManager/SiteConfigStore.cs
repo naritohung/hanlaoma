@@ -91,5 +91,30 @@ namespace TuTien2D_Server.DatabaseManager
                 }
             }
         }
+
+        public static (bool ok, string error) SaveServerBool(string key, bool value)
+        {
+            if (string.IsNullOrWhiteSpace(key)) return (false, "Khóa cấu hình rỗng.");
+            lock (_lock)
+            {
+                try
+                {
+                    var path = ServerUtils.ProjectDir("config.json");
+                    var root = File.Exists(path) ? JObject.Parse(File.ReadAllText(path, Encoding.UTF8)) : new JObject();
+                    if (root["server"] is not JObject sv)
+                    {
+                        sv = new JObject();
+                        root["server"] = sv;
+                    }
+                    sv[key] = value;
+                    File.WriteAllText(path, root.ToString(Formatting.Indented), new UTF8Encoding(false));
+                    return (true, null);
+                }
+                catch (Exception ex)
+                {
+                    return (false, ex.Message);
+                }
+            }
+        }
     }
 }

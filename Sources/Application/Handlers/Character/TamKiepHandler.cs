@@ -106,7 +106,20 @@ namespace TuTien2D_Server.Application.Handlers.Character
             lock (ch.InventoryLock)
             {
                 var bag = ItemHandler.EnsureObj(ch.SaveData, "bag");
-                if (tier == "hau")
+                if (tier == "trung")
+                {
+                    if (!isAdmin && ItemHandler.GetBagCount(bag, "ngung_nguyen_dan") < 1)
+                    {
+                        h.SendMessage(Service.Ack(rid, false, why: "thieu_dan", toast: "Cần có Ngưng Nguyên Đan trong túi."));
+                        return;
+                    }
+                    if (!isAdmin && QuestHandler.GetMaxSkillBreakthroughTier(ch) < 3)
+                    {
+                        h.SendMessage(Service.Ack(rid, false, why: "thieu_chieu", toast: "Cần đột phá ít nhất 1 chiêu lên Tầng 3 trước khi độ Tâm Kiếp Trung Kỳ."));
+                        return;
+                    }
+                }
+                else if (tier == "hau")
                 {
                     if (!isAdmin && ItemHandler.GetBagCount(bag, "dinh_co_dan") < 1)
                     {
@@ -446,6 +459,8 @@ namespace TuTien2D_Server.Application.Handlers.Character
 
                 if (trial.Tier == "trung")
                 {
+                    if (!isAdmin)
+                        ItemHandler.ConsumeBagItem(ch, "ngung_nguyen_dan", 1, consumeBoundFirst: true);
                     ch.Exp = Math.Max(0, ch.Exp - cur.ExpMax);
                     ch.RealmId = "truc_co_2";
                     ch.SaveData["lenCanhLuc"] = nowMs;
@@ -495,7 +510,7 @@ namespace TuTien2D_Server.Application.Handlers.Character
                     chance = Math.Min(98, chance + failCount * 10);
 
                     flags.Remove("thang_tam_kiep_ket_dan");
-                    bool ok = ServerUtils.RandomNumber(0, 100) < chance;
+                    bool ok = isAdmin || ServerUtils.RandomNumber(0, 100) < chance;
                     if (ok)
                     {
                         ch.Exp = Math.Max(0, ch.Exp - cur.ExpMax);

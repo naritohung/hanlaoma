@@ -1,1072 +1,253 @@
 /* ============================================================================
- * THẦN THÚ · XÍCH LONG — 60 FPS LIVE UV-MAPPED SERPENTINE DRAGON ENGINE
- * - Sử dụng đúng kiến trúc render thân rồng đa đốt UV-mapped 60 FPS như Giao Long
- *   (đầu 3 góc độ xoay mượt: ngang / chính diện / lưng, thân vảy rồng 440 đốt uốn
- *   lượn theo vật lý dây sống, vây lưng hoàng kim, 4 móng vuốt hoàng kim, bờm lửa
- *   cổ, đuôi phượng lửa, vân hỏa mây vờn, Xích Long Châu phát quang & tàn lửa bay).
- * - Tách riêng hoàn toàn với Giao Long (Chính Đảo) và Bạch Ngọc Kim Long (Tản Viên).
+ * THẦN THÚ · XÍCH LONG — 12-FRAME FLYING & SKILL-CASTING DRAGON ENGINE
+ * - Sprite-sheet 12 frame (4x3, mỗi ô 480x360):
+ *   `assets/sprites/mob/xich_long_sheet_v2.png?v=xls4`
+ *   - Hàng 0 (F0..F3): Idle đứng oai vệ, Idle nâng cánh, Bước A, Bước B
+ *   - Hàng 1 (F4..F7): Chồm 2 chân gầm há miệng (F4), Đập cánh vồ xuống (F5),
+ *                      Khạc hỏa diễm quét ngang (F6), Vồ vuốt đánh thường (F7)
+ *   - Hàng 2 (F8..F11): Bay vỗ cánh LÊN (F8), Bay vỗ cánh XUỐNG (F9),
+ *                       Bay cúi đầu phun biển lửa xuống đất A/B (F10, F11)
+ * - 3 hoạt ảnh chiêu thức đặc trưng đồng bộ trực tiếp với `BossSkillEngine.cs`:
+ *   1. `sky_inferno` (Xích Long Đằng Không · Phần Địa — diện rộng nhất 228px):
+ *      Rồng cất cánh bay lên cao, vỗ cánh gồng lửa rồi phun cột biển lửa thẳng
+ *      xuống đốt toàn bộ mặt Đài Long Uyên (3 đợt sóng lửa), sau đó hạ cánh!
+ *   2. `sweep_breath` (Xích Long Phần Thiên):
+ *      Chồm người gầm tụ hỏa (F4) -> hạ thấp khạc luồng hỏa diễm quét ngang 90° (F6).
+ *   3. `ring_blast` (Long Dực Phần Chấn) & `stalking_eruptions` (Viêm Trụ Truy Hồn):
+ *      Chồm 2 chân sau bung cánh gầm trời (F4) -> đập cánh tạo vòng bão lửa (F5).
+ * - Khử hoàn toàn nhấp nháy: 100% đục, đồng bộ FPS game (`nowSec`), làm mượt tốc độ/hướng.
  * ============================================================================ */
 (function () {
   'use strict';
 
-  var SEG_N = 440; // Hoành tráng & uyển chuyển trên Long Đàn Long Uyên Cốc
-  var HEAD_SCALE = 1.45;
+  var TWO_PI = Math.PI * 2;
+  var SHEET_SRC = 'assets/sprites/mob/xich_long_sheet_v2.png?v=xls4';
+  var COLS = 4;
+  var CELL_W = 480;
+  var CELL_H = 360;
+  var DRAW_W = 304;
+  var DRAW_H = 228;
+  var BAR_Y = 208;
 
-  function packRGBA(hex, alpha) {
-    var r = parseInt(hex.substr(1, 2), 16);
-    var g = parseInt(hex.substr(3, 2), 16);
-    var b = parseInt(hex.substr(5, 2), 16);
-    return (((alpha === void 0 ? 255 : alpha) << 24) | (b << 16) | (g << 8) | r) >>> 0;
+  // Neo vẽ từng hàng (Row 0 & 1 neo theo chân dưới; Row 2 bay trên không neo tâm thân)
+  function getFrameAnchor(f) {
+    if (f >= 8) return { ax: 0.50, ay: 0.56 };
+    if (f === 4 || f === 5) return { ax: 0.50, ay: 0.92 };
+    if (f === 6) return { ax: 0.51, ay: 0.90 };
+    return { ax: 0.44, ay: 0.91 };
   }
 
-  function packList(arr) {
-    return arr.map(function (c) { return packRGBA(c); });
+  // Tọa độ tương đối mắt (ex, ey) & miệng (mx, my) theo tỉ lệ DRAW_W/DRAW_H tính từ neo khi quay TRÁI
+  var FRAME_POINTS = [
+    { ex: -0.22, ey: -0.55, mx: -0.26, my: -0.50 }, // F0: Idle đứng
+    { ex: -0.22, ey: -0.57, mx: -0.26, my: -0.52 }, // F1: Idle nâng cánh
+    { ex: -0.24, ey: -0.52, mx: -0.28, my: -0.47 }, // F2: Bước A
+    { ex: -0.24, ey: -0.53, mx: -0.28, my: -0.48 }, // F3: Bước B
+    { ex: -0.22, ey: -0.56, mx: -0.25, my: -0.49 }, // F4: Chồm gầm há miệng
+    { ex: -0.25, ey: -0.49, mx: -0.28, my: -0.42 }, // F5: Đập cánh vồ xuống
+    { ex: -0.34, ey: -0.42, mx: -0.37, my: -0.34 }, // F6: Khạc lửa quét ngang
+    { ex: -0.25, ey: -0.47, mx: -0.29, my: -0.42 }, // F7: Vồ vuốt đánh thường
+    { ex: -0.34, ey: -0.04, mx: -0.38, my:  0.02 }, // F8: Bay cánh LÊN
+    { ex: -0.31, ey: -0.10, mx: -0.35, my: -0.04 }, // F9: Bay cánh XUỐNG
+    { ex: -0.34, ey:  0.14, mx: -0.35, my:  0.23 }, // F10: Bay phun lửa xuống A
+    { ex: -0.34, ey:  0.16, mx: -0.35, my:  0.25 }  // F11: Bay phun lửa xuống B
+  ];
+
+  var IDLE_SEQ = [0, 1];
+  var WALK_SEQ = [0, 2, 1, 3];
+  var FLY_FLAP_SEQ = [8, 9];
+  var FLY_BREATH_SEQ = [10, 11];
+  var STRIKE_SEQ = [4, 7, 7, 2];
+
+  var sheetImg = null;
+  var sheetLoaded = false;
+
+  function preloadAssets() {
+    if (sheetImg || typeof Image === 'undefined') return;
+    sheetImg = new Image();
+    sheetImg.onload = function () { sheetLoaded = true; };
+    sheetImg.src = SHEET_SRC;
   }
 
-  // Bảng màu Xích Long Hoàng Kim (Imperial Ruby-Crimson & 24K Solar-Gold)
-  var f = packList(['#220604', '#460b07', '#76120c', '#a81c10', '#d42c16', '#f25420', '#ff8e36', '#ffe08c']);
-  var h = f[0]; // 1px viền mực đỏ đen sắc nét
-  var iPal = packList(['#4a2406', '#8c4a0e', '#c97a16', '#eca628', '#ffd45c', '#fff6c8']); // vảy bụng hoàng kim
-  var vPal = packList(['#541604', '#a8320c', '#e66414', '#ff9e24', '#ffd954', '#fff9cf']); // vây lưng, đuôi lửa, Long Châu, tàn lửa
-  var uPal = packList(['#3a1c04', '#7a420a', '#bd7616', '#eba92c', '#ffdb6e', '#fff6cc']); // móng vuốt hoàng kim
-  var lPal = packList(['#5c1208', '#b82c12', '#f5761e', '#ffe278']); // bờm lửa cổ
-  var mPal = packList(['#782410', '#d96c28', '#ffb65c', '#fff0c2']); // vân hỏa mây lượn quanh thân
-
-  var cShadow = packRGBA('#240604', 94);
-  var cMouthDark = packRGBA('#2c0408');
-  var cMouthMid = packRGBA('#c82820');
-  var cMouthHi = packRGBA('#ff7048');
-  var cFang = packRGBA('#fff9eb');
-  var cEye = packRGBA('#ffe048');
-  var cEyeHi = packRGBA('#fffad0');
-  var cPupil = packRGBA('#7a0806');
-  var cWhisker = packRGBA('#ffe9a8');
-
-  var b = new Float32Array(SEG_N + 1);
-  var I = new Float32Array(SEG_N + 1);
-  var A = new Float32Array(SEG_N + 1);
-  var tx = new Float32Array(SEG_N + 1);
-  var ty = new Float32Array(SEG_N + 1);
-  var q = new Float32Array(SEG_N + 1);
-  var L = new Float32Array(SEG_N + 1);
-
-  var E = null, F = null, N = null, C = null, D = null;
-  var S = 0, T = 0, O = 0, R = 0, U = 0, Y = 0;
-  var glowList = [];
-
-  function fract(x) { return x - Math.floor(x); }
-  function hash2(x, y) {
-    var v = 43758.5453 * Math.sin(127.1 * x + 311.7 * y);
-    return v - Math.floor(v);
-  }
-  function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
-  function wrapAng(a) {
-    while (a > Math.PI) a -= 2 * Math.PI;
-    while (a < -Math.PI) a += 2 * Math.PI;
-    return a;
-  }
-
-  function bodyRadius(frac) {
-    if (frac < 0.07) return 14 * (0.68 + 4.6 * frac);
-    if (frac < 0.42) return 14 * (1 - 0.06 * Math.sin(9 * (frac - 0.07)));
-    var u = (frac - 0.42) / 0.58;
-    return 14 * Math.max(0.1, 0.96 - u * u * 0.86);
-  }
-
-  function initSpine(st, e) {
-    st.hx = st.px = e.x;
-    st.hy = st.py = e.y;
-    st.vx = st.vy = 0;
-    st.v = 0;
-    st.om = 0;
-    st.goc = e.dir < 0 ? Math.PI : 0;
-    st.gv = st.goc;
-    st.lat = e.dir < 0;
-    st.quay = 0;
-    st.idlePhase = st.seed;
-    var back = st.goc + Math.PI;
-    var px = e.x, py = e.y;
-    st.cx[0] = px;
-    st.cy[0] = py;
-    for (var k = 1; k < SEG_N; k++) {
-      var ang = back + 0.92 * Math.sin(k / 108);
-      px += Math.cos(ang);
-      py += Math.sin(ang);
-      st.cx[k] = px;
-      st.cy[k] = py;
+  function makeEmbers(seed) {
+    var list = [];
+    for (var i = 0; i < 20; i++) {
+      var s = Math.sin(seed * 13.7 + i * 7.3) * 43758.5453;
+      var r1 = s - Math.floor(s);
+      var s2 = Math.sin(seed * 29.1 + i * 11.9) * 43758.5453;
+      var r2 = s2 - Math.floor(s2);
+      list.push({
+        ox: (r1 - 0.5) * 212,
+        oy: -24 - r2 * 144,
+        vx: (r2 - 0.5) * 22,
+        vy: -(28 + r1 * 36),
+        phase: r1,
+        sz: r2 > 0.58 ? 3 : 2
+      });
     }
+    return list;
   }
 
   function getState(e, nowSec) {
-    var st = e._xl;
-    if (!st) {
-      st = e._xl = {
-        cx: new Float32Array(SEG_N),
-        cy: new Float32Array(SEG_N),
-        hx: 0, hy: 0, goc: 0, v: 0, om: 0,
-        px: 0, py: 0, vx: 0, vy: 0,
-        gv: 0, lat: false, quay: 0,
-        tg: false, canLuc: -9,
-        dt: 0, tLast: nowSec,
-        chet: e.dead ? -99 : -1,
-        seed: 6 * hash2(e.homeX || 3, e.homeY || 7),
-        idlePhase: 0,
-        stillTime: 0
+    if (!e._xl) {
+      var seed = Math.random() * 100;
+      e._xl = {
+        seed: seed,
+        hx: e.x,
+        hy: e.y,
+        lastSrvX: e.x,
+        lastSrvY: e.y,
+        smoothSpeed: 0,
+        isMoving: false,
+        stopHoldUntil: 0,
+        dir: (e.dir || -1) < 0 ? -1 : 1,
+        dirLockUntil: 0,
+        frame: 0,
+        walkPhase: 0,
+        hoverY: 0,
+        roar: 0,
+        chet: -1,
+        lastT: nowSec,
+        lastFlinchAt: -10,
+        embers: makeEmbers(seed),
+        mieng: null,
+        // Trạng thái kỹ năng đồng bộ với BossSkillEngine.cs
+        actKind: '',       // 'sky_inferno' | 'sweep_breath' | 'wing_slam' | 'stalk_roar' | 'strike'
+        actStart: 0,
+        actWindEnd: 0,
+        actBreathEnd: 0,
+        actEnd: 0,
+        actTx: e.x,
+        actTy: e.y,
+        actR: 220,
+        actAng: Math.PI,
+        actSweepDir: 1,
+        actHwDeg: 45,
+        shockwaves: []
       };
-      if (!e.dead) initSpine(st, e);
     }
-    return st;
+    return e._xl;
   }
 
-  function stepPhysics(e, st, nowSec) {
-    var dt = clamp(nowSec - st.tLast, 0, 0.1);
-    st.tLast = nowSec;
-    st.dt = dt;
-    if (e.dead) {
-      if (st.chet === -1) st.chet = nowSec;
-      return;
-    }
-    if (st.chet !== -1) {
-      st.chet = -1;
-      initSpine(st, e);
-      return;
-    }
+  function queueSkillAnim(e, pkt) {
+    if (!e || !pkt || pkt.__xlQueued) return;
+    pkt.__xlQueued = true;
+    e._xlPendingSkill = pkt;
+  }
 
-    var ex = e.x, ey = e.y;
-    if (dt > 0) {
-      var dvx = (ex - st.px) / dt;
-      var dvy = (ey - st.py) / dt;
-      if (dvx * dvx + dvy * dvy > 90000) dvx = dvy = 0;
-      var alpha = Math.min(1, 2 * dt);
-      st.vx += (dvx - st.vx) * alpha;
-      st.vy += (dvy - st.vy) * alpha;
-    }
-    st.px = ex;
-    st.py = ey;
+  function triggerSkillAnim(e, pkt, nowSec) {
+    if (!e || e.dead) return;
+    var st = getState(e, nowSec);
+    var mk = (pkt && pkt.mk) || '';
+    var sk = (pkt && pkt.sk) || 'basic_strike';
+    if (sk === 'mob_hop' || mk === 'mob_hop') return;
 
-    var rawDx = ex - st.hx;
-    var rawDy = ey - st.hy;
-    if (rawDx * rawDx + rawDy * rawDy > 176400) {
-      initSpine(st, e);
-      return;
+    var ox = (pkt && isFinite(+pkt.x) && +pkt.x !== 0) ? +pkt.x : st.hx;
+    var oy = (pkt && isFinite(+pkt.y) && +pkt.y !== 0) ? +pkt.y : st.hy;
+    var tx = (pkt && isFinite(+pkt.tx) && +pkt.tx !== 0) ? +pkt.tx : ox;
+    var ty = (pkt && isFinite(+pkt.ty) && +pkt.ty !== 0) ? +pkt.ty : oy;
+    var dx = tx - ox;
+    if (Math.abs(dx) > 6 && mk !== 'sky_inferno') {
+      st.dir = dx > 0 ? 1 : -1;
+      st.dirLockUntil = nowSec + 0.45;
     }
 
-    var isTele = e.attackState === 'telegraph' || (e.novaWind > 0) || (e.tcWind > 0);
-    if (isTele && !st.tg) st.canLuc = nowSec;
-    st.tg = isTele;
-    if (dt <= 0) return;
+    var windSec = Math.max(0.2, ((pkt && +pkt.w) || 0) / 1000);
+    var angRad = (pkt && isFinite(+pkt.ang))
+      ? (+pkt.ang / 1000.0)
+      : Math.atan2((ty - oy) * 2.0, dx || (st.dir >= 0 ? 1 : -1));
 
-    var srvSpd = Math.sqrt(st.vx * st.vx + st.vy * st.vy);
-    var inCombatOrbit = srvSpd < 12;
-    if (inCombatOrbit) st.stillTime = Math.min(3, st.stillTime + dt);
-    else st.stillTime = Math.max(0, st.stillTime - dt * 3);
+    st.actTx = tx;
+    st.actTy = ty;
+    st.actR = Math.max(80, (pkt && +pkt.r) || 180);
+    st.actAng = angRad;
+    st.actSweepDir = (pkt && +pkt.sd) < 0 ? -1 : 1;
+    st.actHwDeg = Math.max(20, (pkt && +pkt.hw) || 45);
 
-    // Khi Xích Long trấn giữ trên Long Đàn (đứng yên / chờ đánh), lượn hình số 8 uy nghi
-    // quanh tâm đàn (bán kính ~52x26px) để thân rồng 440 đốt luôn uốn sóng sống động 60 FPS!
-    var orbitBlend = clamp((st.stillTime - 0.15) / 0.85, 0, 1);
-    st.idlePhase += dt * 0.72;
-    var txPos = ex + Math.cos(st.idlePhase) * 56 * orbitBlend;
-    var tyPos = ey + Math.sin(st.idlePhase * 2) * 24 * orbitBlend;
+    if (mk === 'sky_inferno') {
+      // HOẠT ẢNH 1 (CHIÊU DIỆN RỘNG NHẤT): Bay lên cao -> phun biển lửa xuống đất -> hạ cánh!
+      var waves = Math.max(2, (pkt && +pkt.cnt) || 3);
+      var breathDur = (waves - 1) * 0.44 + 0.65; // ~1.53s phun lửa liên tục xuống mặt đài
+      var landDur = 0.52;
+      st.actKind = 'sky_inferno';
+      st.actStart = nowSec;
+      st.actWindEnd = nowSec + windSec;
+      st.actBreathEnd = st.actWindEnd + breathDur;
+      st.actEnd = st.actBreathEnd + landDur;
 
-    var gx = txPos + 0.15 * st.vx - st.hx;
-    var gy = tyPos + 0.15 * st.vy - st.hy;
-    var dist = Math.sqrt(gx * gx + gy * gy);
-    var angErr = dist > 0.5 ? wrapAng(Math.atan2(gy, gx) - st.goc) : 0;
-    var cosErr = Math.cos(angErr);
-
-    var targetSpd;
-    if (dist <= 16 || (cosErr < 0 && dist < 44)) {
-      targetSpd = Math.max(orbitBlend * 34, srvSpd * Math.max(0, cosErr) * Math.min(1, dist / 16));
+      // Sóng cất cánh + 3 sóng biển lửa + sóng hạ cánh
+      st.shockwaves.push({ t0: nowSec + 0.14, dur: 0.55, maxR: 120, col: '255,148,42', x: st.hx, y: st.hy });
+      for (var wv = 0; wv < waves; wv++) {
+        st.shockwaves.push({
+          t0: st.actWindEnd + wv * 0.44,
+          dur: 0.72,
+          maxR: st.actR,
+          col: wv === 0 ? '255,216,92' : '255,96,24',
+          x: tx,
+          y: ty
+        });
+      }
+      st.shockwaves.push({ t0: st.actEnd - 0.12, dur: 0.50, maxR: 130, col: '255,130,36', x: st.hx, y: st.hy });
+    } else if (mk === 'sweep_breath') {
+      // HOẠT ẢNH 2: Chồm người gầm tụ hỏa -> hạ thấp khạc luồng hỏa diễm quét ngang 90°!
+      st.actKind = 'sweep_breath';
+      st.actStart = nowSec;
+      st.actWindEnd = nowSec + windSec;
+      st.actBreathEnd = st.actWindEnd + 1.05;
+      st.actEnd = st.actBreathEnd;
+      st.shockwaves.push({ t0: st.actWindEnd, dur: 0.60, maxR: 115, col: '255,112,28', x: ox, y: oy });
+    } else if (mk === 'ring_blast') {
+      // HOẠT ẢNH 3: Chồm 2 chân sau gầm trời bung cánh -> đập cánh bùng vòng bão lửa!
+      st.actKind = 'wing_slam';
+      st.actStart = nowSec;
+      st.actWindEnd = nowSec + windSec;
+      st.actBreathEnd = st.actWindEnd + 0.85;
+      st.actEnd = st.actBreathEnd;
+      st.shockwaves.push({ t0: st.actWindEnd, dur: 0.70, maxR: st.actR, col: '255,144,38', x: tx, y: ty });
+      st.shockwaves.push({ t0: st.actWindEnd + 0.14, dur: 0.65, maxR: st.actR * 0.82, col: '255,222,108', x: tx, y: ty });
+    } else if (mk === 'stalking_step' || mk === 'stalking_eruptions') {
+      // HOẠT ẢNH 3B: Chồm người gầm gọi cột lửa đuổi chân (chỉ làm mới nếu chưa đang gầm)
+      if (st.actKind !== 'sky_inferno' && nowSec >= st.actEnd - 0.25) {
+        st.actKind = 'stalk_roar';
+        st.actStart = nowSec;
+        st.actWindEnd = nowSec + Math.min(0.55, windSec);
+        st.actBreathEnd = st.actWindEnd + 0.65;
+        st.actEnd = st.actBreathEnd;
+      }
     } else {
-      targetSpd = srvSpd * Math.max(0, cosErr) + 3 * (dist - 16);
-      if (cosErr < 0.85 && targetSpd < 36) targetSpd = 36;
+      // Đòn đánh thường cận chiến: chồm vồ vuốt lửa
+      if (st.actKind === 'sky_inferno' && nowSec < st.actEnd) return;
+      st.actKind = 'strike';
+      st.actStart = nowSec;
+      st.actWindEnd = nowSec + Math.min(0.18, windSec);
+      st.actBreathEnd = st.actWindEnd + 0.56;
+      st.actEnd = st.actBreathEnd;
     }
-    if (targetSpd > 260) targetSpd = 260;
 
-    st.v += (targetSpd - st.v) * Math.min(1, 5 * dt);
-    var maxTurn = Math.max(0.8, st.v / 26);
-    st.om += (clamp(5 * angErr, -maxTurn, maxTurn) - st.om) * Math.min(1, 8 * dt);
-    st.om = clamp(st.om, -maxTurn, maxTurn);
-    st.goc = wrapAng(st.goc + st.om * dt);
-    st.hx += Math.cos(st.goc) * st.v * dt;
-    st.hy += Math.sin(st.goc) * st.v * dt;
-
-    var cx = st.cx, cy = st.cy;
-    cx[0] = st.hx;
-    cy[0] = st.hy;
-    for (var k = 1; k < SEG_N; k++) {
-      var rx = cx[k] - cx[k - 1];
-      var ry = cy[k] - cy[k - 1];
-      var rl = Math.sqrt(rx * rx + ry * ry);
-      if (rl < 1e-4) { rx = 1; ry = 0; rl = 1; }
-      cx[k] = cx[k - 1] + rx / rl;
-      cy[k] = cy[k - 1] + ry / rl;
-    }
+    while (st.shockwaves.length > 10) st.shockwaves.shift();
   }
 
-  function computeTangents(len, xs, ys, from, to) {
-    for (var k = from; k < to; k++) {
-      var k0 = k < 5 ? 0 : k - 5;
-      var k1 = k + 5 > len - 1 ? len - 1 : k + 5;
-      var dx = xs[k0] - xs[k1];
-      var dy = ys[k0] - ys[k1];
-      var l = Math.sqrt(dx * dx + dy * dy) || 1;
-      tx[k] = dx / l;
-      ty[k] = dy / l;
-    }
-  }
-
-  function putPx(x, y, col) {
-    if (x >= 0 && y >= 0 && x < O && y < R) {
-      C[(0 | x) + (0 | y) * S] = col;
-    }
-  }
-
-  function strokeCapsule(x0, y0, x1, y1, r0, r1, fillCol, outCol) {
-    var len = Math.sqrt((x1 - x0) * (x1 - x0) + (y1 - y0) * (y1 - y0));
-    var steps = Math.max(1, Math.ceil(len));
-    for (var pass = outCol ? 0 : 1; pass < 2; pass++) {
-      for (var k = 0; k <= steps; k++) {
-        var frac = k / steps;
-        var rad = r0 + (r1 - r0) * frac + (pass === 0 ? 1 : 0);
-        var px = x0 + (x1 - x0) * frac;
-        var py = y0 + (y1 - y0) * frac;
-        var ir = Math.ceil(rad);
-        for (var dy = -ir; dy <= ir; dy++) {
-          for (var dx = -ir; dx <= ir; dx++) {
-            if (dx * dx + dy * dy <= rad * rad + 0.3) {
-              putPx(px + dx, py + dy, pass === 0 ? outCol : fillCol);
-            }
-          }
-        }
-      }
-    }
-  }
-
-  // Direct Image Loader (độc lập với manifest, tự nạp ngay lập tức!)
-  var HEAD_SPRITES = [
-    { path: 'assets/sprites/fx/xich_long_head.png?v=xl1',       w: 152, h: 119, ax: 27, ay: 72, img: null, px: null },
-    { path: 'assets/sprites/fx/xich_long_head_front.png?v=xl1', w: 114, h: 137, ax: 57, ay: 59, img: null, px: null },
-    { path: 'assets/sprites/fx/xich_long_head_back.png?v=xl1',  w: 108, h: 122, ax: 54, ay: 94, img: null, px: null }
-  ];
-  var BODY_SPRITE = { path: 'assets/sprites/fx/xich_long_body.png?v=xl1', img: null, px: null };
-
-  function preloadAssets() {
-    if (typeof Image === 'undefined') return;
-    for (var k = 0; k < HEAD_SPRITES.length; k++) {
-      (function (item) {
-        if (item.img) return;
-        var im = new Image();
-        item.img = im;
-        im.onload = function () {
-          try {
-            var cv = document.createElement('canvas');
-            cv.width = item.w; cv.height = item.h;
-            var cx = cv.getContext('2d', { willReadFrequently: true });
-            cx.imageSmoothingEnabled = false;
-            cx.drawImage(im, 0, 0, item.w, item.h);
-            item.px = new Uint32Array(cx.getImageData(0, 0, item.w, item.h).data.buffer);
-          } catch (_e) {}
-        };
-        im.src = item.path;
-      })(HEAD_SPRITES[k]);
-    }
-    if (!BODY_SPRITE.img) {
-      var bim = new Image();
-      BODY_SPRITE.img = bim;
-      bim.onload = function () {
-        try {
-          var cv = document.createElement('canvas');
-          cv.width = 192; cv.height = 64;
-          var cx = cv.getContext('2d', { willReadFrequently: true });
-          cx.imageSmoothingEnabled = false;
-          cx.drawImage(bim, 0, 0, 192, 64);
-          BODY_SPRITE.px = new Uint32Array(cx.getImageData(0, 0, 192, 64).data.buffer);
-        } catch (_e) {}
-      };
-      bim.src = BODY_SPRITE.path;
-    }
-  }
-
-  function headsReady() {
-    if (!HEAD_SPRITES[0].img) preloadAssets();
-    return !!(HEAD_SPRITES[0].px && HEAD_SPRITES[1].px && HEAD_SPRITES[2].px);
-  }
-
-  function sampleBodyTex(tex, arcLen, vCoord) {
-    var uIdx = 183 - Math.floor(176 * fract(arcLen / 128));
-    var vIdx = clamp(Math.round(vCoord), 0, 63);
-    var px = tex[uIdx + 192 * vIdx];
-    return (px >>> 24) > 160 ? ((0xff000000 | px) >>> 0) : 0;
-  }
-
-  var HEAD_R = 132;
-  var HEAD_SIZE = 265;
-  var headBuf = new Uint32Array(HEAD_SIZE * HEAD_SIZE);
-  var headTmp = new Uint32Array(HEAD_SIZE * HEAD_SIZE);
-  var polyX = new Float32Array(64);
-  var polyY = new Float32Array(64);
-  var polyHits = new Float32Array(64);
-  var headCacheKey = '';
-  var headBounds = [HEAD_R, HEAD_R, HEAD_R, HEAD_R];
-  var headDirty = [0, 0, 264, 264];
-  var fallbackPolys = [null, null];
-  var jawPivot = [-5, 4.5];
-
-  function rotPoly(pts, ang) {
-    if (!ang) return pts;
-    var cs = Math.cos(ang), sn = Math.sin(ang), out = [];
-    for (var k = 0; k < pts.length; k += 2) {
-      var dx = pts[k] - jawPivot[0], dy = pts[k + 1] - jawPivot[1];
-      out.push(jawPivot[0] + dx * cs - dy * sn, jawPivot[1] + dx * sn + dy * cs);
-    }
-    return out;
-  }
-
-  function blendOver(dst, src) {
-    var da = (dst >>> 24) / 255;
-    var sa = (src >>> 24) / 255;
-    var oa = sa + da * (1 - sa);
-    if (oa <= 0) return 0;
-    var de = da * (1 - sa);
-    var r = ((src & 255) * sa + (dst & 255) * de) / oa;
-    var g = (((src >>> 8) & 255) * sa + ((dst >>> 8) & 255) * de) / oa;
-    var bCh = (((src >>> 16) & 255) * sa + ((dst >>> 16) & 255) * de) / oa;
-    return ((Math.round(255 * oa) << 24) | (Math.round(bCh) << 16) | (Math.round(g) << 8) | Math.round(r)) >>> 0;
-  }
-
-  function blitHeadArt(art, a11, a21, a12, a22, alpha) {
-    var det = a11 * a22 - a21 * a12;
-    if (Math.abs(det) < 1e-6) return;
-    var i11 = a22 / det, i12 = -a12 / det, i21 = -a21 / det, i22 = a11 / det;
-    var x0 = -art.ax, y0 = -art.ay, x1 = art.w - art.ax, y1 = art.h - art.ay;
-    var xs = [a11 * x0 + a12 * y0, a11 * x1 + a12 * y0, a11 * x0 + a12 * y1, a11 * x1 + a12 * y1];
-    var ys = [a21 * x0 + a22 * y0, a21 * x1 + a22 * y0, a21 * x0 + a22 * y1, a21 * x1 + a22 * y1];
-    var minX = Math.max(0, Math.floor(HEAD_R + Math.min(xs[0], xs[1], xs[2], xs[3])));
-    var maxX = Math.min(264, Math.ceil(HEAD_R + Math.max(xs[0], xs[1], xs[2], xs[3])));
-    var minY = Math.max(0, Math.floor(HEAD_R + Math.min(ys[0], ys[1], ys[2], ys[3])));
-    var maxY = Math.min(264, Math.ceil(HEAD_R + Math.max(ys[0], ys[1], ys[2], ys[3])));
-    if (minX < headDirty[0]) headDirty[0] = minX;
-    if (minY < headDirty[1]) headDirty[1] = minY;
-    if (maxX > headDirty[2]) headDirty[2] = maxX;
-    if (maxY > headDirty[3]) headDirty[3] = maxY;
-    var srcPx = art.px, sw = art.w, sh = art.h, ax = art.ax, ay = art.ay;
-    for (var py = minY; py <= maxY; py++) {
-      var ry = py + 0.5 - HEAD_R;
-      var rx0 = minX + 0.5 - HEAD_R;
-      var dstIdx = minX + py * HEAD_SIZE;
-      var sx = i11 * rx0 + i12 * ry + ax;
-      var sy = i21 * rx0 + i22 * ry + ay;
-      for (var px = minX; px <= maxX; px++, dstIdx++, sx += i11, sy += i21) {
-        if (sx < 0 || sy < 0 || sx >= sw || sy >= sh) continue;
-        var col = srcPx[(0 | sx) + (0 | sy) * sw];
-        var al = col >>> 24;
-        if (!al) continue;
-        if (alpha < 1) {
-          al = Math.round(al * alpha);
-          if (!al) continue;
-          col = ((col & 0x00ffffff) | (al << 24)) >>> 0;
-        }
-        var cur = headBuf[dstIdx];
-        headBuf[dstIdx] = (al !== 255 && cur) ? blendOver(cur, col) : col;
-      }
-    }
-  }
-
-  function applyHeadLabel(head) {
-    head.nhanX = head.ox + (headBounds[0] + headBounds[2]) / 2 - HEAD_R;
-    head.nhanY = head.oy + headBounds[1] - HEAD_R;
-    return true;
-  }
-
-  function headPt(head, lx, ly) {
-    lx *= HEAD_SCALE * head.sg;
-    ly *= HEAD_SCALE;
+  function getPointWorld(st, frameIdx, propX, propY) {
+    var pt = FRAME_POINTS[frameIdx] || FRAME_POINTS[0];
+    var flip = st.dir >= 0 ? -1 : 1;
+    var aerialOffset = frameIdx >= 8 ? -DRAW_H * 0.35 : 0;
     return {
-      x: head.ox + lx * head.fx + ly * head.dx,
-      y: head.oy + lx * head.fy + ly * head.dy
+      x: st.hx + pt[propX] * DRAW_W * flip,
+      y: st.hy - st.hoverY + aerialOffset + pt[propY] * DRAW_H
     };
   }
 
-  // Shadow stamp cache
-  var shadowRGB = cShadow & 0x00ffffff;
-  var shadowMaxA = cShadow >>> 24;
-  var shadowCache = {};
-  function getShadowStamp(rad) {
-    var st = shadowCache[rad];
-    if (st) return st;
-    var ry = Math.max(1, Math.ceil(rad / 2));
-    var w = 2 * rad + 1, hh = 2 * ry + 1;
-    var arr = new Uint8Array(w * hh);
-    for (var y = -ry; y <= ry; y++) {
-      for (var x = -rad; x <= rad; x++) {
-        var d = Math.sqrt(x * x + y * y * 4) / rad;
-        if (d < 1) {
-          var t = 1 - d;
-          arr[(x + rad) + (y + ry) * w] = Math.round(shadowMaxA * t * t * (3 - 2 * t));
-        }
-      }
-    }
-    return (shadowCache[rad] = { a: arr, w: w, h: hh, R: rad, ry: ry });
-  }
-
-  function drawClawLimb(len, idx, side, tAnim, isBack) {
-    var bx = q[idx], by = L[idx];
-    var ftx = tx[idx], fty = ty[idx];
-    var nx = -fty * side, ny = ftx * side;
-    var rad = bodyRadius(idx / (len - 1));
-    var sw = Math.sin(3.2 * tAnim + 0.05 * idx + (side > 0 ? 0 : 2.4));
-    var sx = bx + nx * rad * 0.4;
-    var sy = by + ny * rad * 0.4;
-    var kx = bx + nx * (rad + 5) - ftx * (4 + 3 * sw);
-    var ky = by + ny * (rad + 5) - fty * (4 + 3 * sw);
-    var wx = kx + 4 * nx + ftx * (6 + 2.5 * sw);
-    var wy = ky + 4 * ny + fty * (6 + 2.5 * sw);
-
-    // Chỏ lửa vàng kim & cẳng chân đỏ thẫm rực lửa
-    strokeCapsule(kx, ky, kx - 6 * ftx + 2.5 * nx, ky - 6 * fty + 2.5 * ny, 1.6, 0.35, vPal[isBack ? 2 : 4], vPal[0]);
-    strokeCapsule(sx, sy, kx, ky, 0.34 * rad, 0.27 * rad, isBack ? f[2] : f[4], h);
-    strokeCapsule(kx, ky, wx, wy, 0.26 * rad, 0.22 * rad, isBack ? f[2] : f[3], h);
-    if (!isBack) {
-      strokeCapsule(sx - 1, sy - 1, kx - 1, ky - 1, 1.2, 0.8, vPal[3], 0);
-      strokeCapsule(kx - 1, ky - 1, wx - 1, wy - 1, 0.8, 0.5, vPal[4], 0);
-    }
-    // 3 móng vuốt hoàng kim sắc lẹm
-    for (var c = -1; c <= 1; c++) {
-      var ex = wx + ftx * (7 + 2 * (1 - Math.abs(c))) + nx * c * 3.7;
-      var ey = wy + fty * (7 + 2 * (1 - Math.abs(c))) + ny * c * 3.7;
-      var mx = wx + 0.65 * (ex - wx);
-      var my = wy + 0.65 * (ey - wy);
-      strokeCapsule(wx, wy, mx, my, 1.6, 1, isBack ? f[2] : f[4], h);
-      strokeCapsule(mx, my, ex, ey, 1.2, 0.25, isBack ? uPal[2] : uPal[4], h);
-      if (!isBack) putPx(ex, ey, iPal[5]);
-    }
-  }
-
-  var glowCanvas = null;
-  function getGlowSprite() {
-    if (glowCanvas) return glowCanvas;
-    glowCanvas = document.createElement('canvas');
-    glowCanvas.width = glowCanvas.height = 64;
-    var cx = glowCanvas.getContext('2d');
-    var gr = cx.createRadialGradient(32, 32, 0, 32, 32, 32);
-    gr.addColorStop(0, 'rgba(255, 244, 185, 0.96)');
-    gr.addColorStop(0.32, 'rgba(255, 118, 24, 0.46)');
-    gr.addColorStop(1, 'rgba(210, 26, 6, 0)');
-    cx.fillStyle = gr;
-    cx.fillRect(0, 0, 64, 64);
-    return glowCanvas;
-  }
-
-  function renderDragonToBuffer(NS, e, st, nowSec, quality, camX, camY, viewW, viewH) {
-    var riseY = 0, outAlpha = 1, dying = false;
-    if (e.dead) {
-      if (st.chet < 0) return 0;
-      var deadT = (nowSec - st.chet) / 2.6;
-      if (deadT >= 1) return 0;
-      dying = true;
-      outAlpha = (1 - deadT) * (1 - 0.4 * deadT);
-      riseY = deadT * deadT * 90;
-    }
-
-    var baseAlt = (e.def && e.def.giaoLong && e.def.giaoLong.cao) || 36;
-    var animT = nowSec + st.seed;
-    var k;
-    for (k = 0; k < SEG_N; k++) {
-      b[k] = st.cx[k];
-      I[k] = st.cy[k];
-    }
-    computeTangents(SEG_N, b, I, 0, SEG_N);
-    for (k = 0; k < SEG_N; k++) {
-      var frac = k / (SEG_N - 1);
-      var sway = 6 * Math.min(1, 5 * frac) * (1 - 0.4 * frac) * Math.sin(k / 95 - 2.3 * animT);
-      b[k] += -ty[k] * sway;
-      I[k] += tx[k] * sway;
-      A[k] = baseAlt + riseY + 4 * Math.sin(1.5 * animT - k / 90) * (0.35 + 0.65 * Math.min(1, 3 * frac));
-    }
-
-    for (k = 0; k < SEG_N; k++) {
-      q[k] = b[k];
-      L[k] = I[k] - A[k];
-    }
-    computeTangents(SEG_N, q, L, 0, SEG_N);
-
-    // Tính góc xoay đầu hướng về người chơi khi giao chiến / ra chiêu
-    var head = (function () {
-      var dt = st.dt || 0;
-      var spineAng = Math.atan2(ty[0], tx[0]);
-      var wantAng = spineAng;
-      var sinceBite = nowSec - st.canLuc;
-      var aggressive = st.tg || sinceBite < 0.6 || (e.novaWind > 0) || (e.tcWind > 0);
-      var pl = NS && NS.SceneWorld && NS.SceneWorld.player;
-      if (pl && !pl.downed && !pl.dead) {
-        var pdx = pl.x - e.x, pdy = pl.y - e.y;
-        var aggR = ((e.def && e.def.hitRadius) || 104) + (aggressive ? 120 : 60);
-        if (pdx * pdx + pdy * pdy < aggR * aggR) {
-          wantAng = spineAng + clamp(wrapAng(Math.atan2(pl.y - 24 - L[0], pl.x - q[0]) - spineAng), -1.15, 1.15);
-        }
-      }
-      var turn = wrapAng(wantAng - st.gv) * (1 - Math.exp(-dt * (aggressive ? 10 : 7)));
-      st.gv = wrapAng(st.gv + clamp(turn, -3.6 * dt, 3.6 * dt));
-      st.lat = Math.cos(st.gv) < 0;
-      st.quay = 0;
-      var gq = Math.round(st.gv / 0.006);
-      var hAng = 0.006 * gq;
-      var pitch = clamp(Math.asin(Math.sin(hAng)), -0.75, 0.75);
-      var fx = (st.lat ? -1 : 1) * Math.cos(pitch);
-      var fy = Math.sin(pitch);
-      var lunge = (sinceBite >= 0 && sinceBite < 0.5) ? 7 * Math.sin(sinceBite / 0.5 * Math.PI) : 0;
-      return {
-        ox: Math.round(q[0] + Math.cos(hAng) * (4 + lunge)),
-        oy: Math.round(L[0] + Math.sin(hAng) * (4 + lunge)),
-        fx: fx, fy: fy,
-        dx: st.lat ? fy : -fy,
-        dy: st.lat ? -fx : fx,
-        sg: 1, heading: hAng, gq: gq, sq: 40,
-        lat: st.lat,
-        mo: aggressive
-      };
-    })();
-
-    // Nắn 30 đốt cổ mượt mà nối khít với đầu rồng
-    (function () {
-      var ch = Math.cos(head.heading), sh = Math.sin(head.heading);
-      for (var m = 0; m < 30; m++) {
-        var u = 1 - m / 30;
-        var w = u * u * (3 - 2 * u);
-        q[m] += (head.ox - ch * (4 + m) - q[m]) * w;
-        L[m] += (head.oy - sh * (4 + m) - L[m]) * w;
-      }
-      computeTangents(SEG_N, q, L, 0, 36);
-    })();
-
-    // Bounding box gọn theo camera
-    var minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
-    for (k = 0; k < SEG_N; k += 2) {
-      var xk = q[k], yk = L[k], gyk = I[k];
-      if (xk < minX) minX = xk;
-      if (xk > maxX) maxX = xk;
-      if (yk < minY) minY = yk;
-      if (gyk > maxY) maxY = gyk;
-      if (yk > maxY) maxY = yk;
-    }
-    var pad = 14 + (dying ? 80 : 36);
-    minX = Math.max(Math.min(minX - pad, head.ox - HEAD_R), camX - 2);
-    maxX = Math.min(Math.max(maxX + pad, head.ox + HEAD_R), camX + viewW + 2);
-    minY = Math.max(Math.min(minY - pad, head.oy - HEAD_R), camY - 2);
-    maxY = Math.min(Math.max(maxY + pad, head.oy + HEAD_R), camY + viewH + 2);
-    if (maxX <= minX || maxY <= minY) return 0;
-
-    U = Math.floor(minX);
-    Y = Math.floor(minY);
-    var needW = Math.max(8, Math.ceil(maxX) - U + 1);
-    var needH = Math.max(8, Math.ceil(maxY) - Y + 1);
-    if (!E || needW > S || needH > T) {
-      var cw = 64 * Math.ceil(Math.max(needW, S) / 64);
-      var ch = 64 * Math.ceil(Math.max(needH, T) / 64);
-      E = document.createElement('canvas');
-      E.width = cw; E.height = ch;
-      F = E.getContext('2d');
-      N = F.createImageData(cw, ch);
-      C = new Uint32Array(N.data.buffer);
-      D = new Uint16Array(cw * ch);
-      S = cw; T = ch;
-    }
-    O = needW; R = needH;
-    C.fill(0, 0, S * R);
-    D.fill(0, 0, S * R);
-
-    for (k = 0; k < SEG_N; k++) {
-      q[k] -= U;
-      L[k] -= Y;
-    }
-    head.ox -= U;
-    head.oy -= Y;
-
-    // 1. Bóng rồng mềm trải dài dưới Long Đàn
-    if (!dying) {
-      for (k = SEG_N - 1; k >= 0; k -= 3) {
-        var sx = Math.round(b[k] - U);
-        var sy = Math.round(I[k] - Y);
-        var srad = bodyRadius(k / (SEG_N - 1)) * (k < 6 ? 1.5 : 1);
-        var stp = getShadowStamp(Math.round(2 * srad + 5));
-        var sa = stp.a, sr = stp.R, sry = stp.ry;
-        if (sx < -sr || sy < -sry || sx > O + sr || sy > R + sry) continue;
-        var y0 = Math.max(0, sy - sry), y1 = Math.min(R - 1, sy + sry);
-        var x0 = Math.max(0, sx - sr), x1 = Math.min(O - 1, sx + sr);
-        for (var py = y0; py <= y1; py++) {
-          var sRow = (py - sy + sry) * stp.w - sx + sr;
-          var dRow = py * S;
-          for (var px = x0; px <= x1; px++) {
-            var al = sa[sRow + px];
-            if (al && al > (C[dRow + px] >>> 24)) {
-              C[dRow + px] = ((al << 24) | shadowRGB) >>> 0;
-            }
-          }
-        }
-      }
-    }
-
-    // 2. Vân hỏa mây đỏ vàng lượn quanh các khúc uốn thân rồng
-    if (quality > 0 && !dying) {
-      var cloudFracs = [0.1, 0.31, 0.52, 0.72, 0.9];
-      for (var ci = 0; ci < cloudFracs.length; ci++) {
-        var idx = Math.floor(cloudFracs[ci] * (SEG_N - 1));
-        var cr = bodyRadius(cloudFracs[ci]);
-        var cfx = tx[idx], cfy = ty[idx];
-        var cnx = -cfy, cny = cfx;
-        if (cny < 0) { cnx = -cnx; cny = -cny; }
-        var wob = 3 * Math.sin(0.7 * animT + 1.9 * ci);
-        var cx0 = q[idx] + cnx * (0.55 * cr) - cfx * (4 + wob);
-        var cy0 = L[idx] + cny * (0.55 * cr) + 4 - cfy * wob;
-        var puffs = [[0, 0, 6.5], [-7, 1.5, 4.8], [7, 1.8, 5.2], [-12, 3.5, 3.2], [12, 3.8, 3.4], [-2, 3.5, 5]];
-        for (var pass = 0; pass < 2; pass++) {
-          for (var pi = 0; pi < puffs.length; pi++) {
-            var pcx = cx0 + puffs[pi][0], pcy = cy0 + puffs[pi][1];
-            var pr = puffs[pi][2] + (pass === 0 ? 1 : 0);
-            var pir = Math.ceil(pr);
-            for (var py2 = -pir; py2 <= pir; py2++) {
-              for (var px2 = -pir; px2 <= pir; px2++) {
-                if (px2 * px2 + py2 * py2 > pr * pr) continue;
-                var col = mPal[0];
-                if (pass === 1) {
-                  var lit = -(0.4 * px2 + 0.9 * py2) / pr;
-                  col = lit > 0.45 ? mPal[3] : lit > -0.25 ? mPal[2] : mPal[1];
-                }
-                putPx(pcx + px2, pcy + py2, col);
-              }
-            }
-          }
-        }
-        for (var swi = 0; swi < 9; swi++) {
-          var swa = 0.7 * swi + 0.5 * animT;
-          var swr = 4.2 - 0.38 * swi;
-          putPx(cx0 - 2 + Math.cos(swa) * swr, cy0 - 1 + Math.sin(swa) * swr * 0.7, mPal[1]);
-        }
-      }
-    }
-
-    // 3. Đuôi phượng lửa hoàng kim 7 tia rực cháy
-    (function () {
-      var last = SEG_N - 1;
-      var ex = q[last], ey = L[last];
-      var baseA = Math.atan2(-ty[last], -tx[last]);
-      for (var fi = -3; fi <= 3; fi++) {
-        var fa = baseA + 0.21 * fi + 0.12 * Math.sin(2.6 * animT + 0.7 * fi);
-        var flen = 38 - 4.1 * Math.abs(fi);
-        var ux = ex, uy = ey;
-        for (var seg = 1; seg <= 4; seg++) {
-          var sa2 = fa + 0.11 * Math.sin(3 * animT + 0.8 * seg + fi) * seg;
-          var nx2 = ux + Math.cos(sa2) * flen / 4;
-          var ny2 = uy + Math.sin(sa2) * flen / 4;
-          strokeCapsule(ux, uy, nx2, ny2, 3.5 * (1 - (seg - 1) / 4) + 0.3, 3.5 * (1 - seg / 4) + 0.3,
-            (fi & 1) ? vPal[2 + (seg > 2 ? 1 : 0)] : vPal[3 + (seg > 2 ? 1 : 0)], vPal[0]);
-          strokeCapsule(ux, uy - 0.6, nx2, ny2 - 0.6, 0.7, 0.2, vPal[seg > 2 ? 5 : 3], 0);
-          ux = nx2; uy = ny2;
-        }
-      }
-    })();
-
-    // 4. Hai chân sau (lớp dưới thân)
-    var legIndices = [Math.floor(0.17 * (SEG_N - 1)), Math.floor(0.53 * (SEG_N - 1))];
-    for (k = 0; k < legIndices.length; k++) {
-      drawClawLimb(SEG_N, legIndices[k], tx[legIndices[k]] <= 0 ? 1 : -1, animT, true);
-    }
-
-    // 5. Thân Xích Long UV-mapped 440 đốt từ xich_long_body.png (vảy đỏ thẫm + bụng hoàng kim + vây lửa)
-    (function () {
-      if (!BODY_SPRITE.img) preloadAssets();
-      var tex = BODY_SPRITE.px;
-      for (var idx = SEG_N - 1; idx >= 0; idx--) {
-        var bx = q[idx], by = L[idx];
-        var frac = idx / (SEG_N - 1);
-        var rad = bodyRadius(frac);
-        var ftx = tx[idx], fty = ty[idx];
-        var nx = -fty, ny = ftx;
-        var sideSign = ny <= 0 ? 1 : -1;
-        var absNy = ny < 0 ? -ny : ny;
-        var sideBlend = absNy < 0.1 ? 0 : absNy > 0.6 ? 1 : (absNy - 0.1) / 0.5;
-        var finH = (frac > 0.035 && frac < 0.94) ? (0.62 * rad + 2.5) * sideBlend : 0;
-        var kMin = -rad, kMax = rad;
-        if (sideSign > 0) kMax += finH; else kMin -= finH;
-        var maxExtent = (kMax > -kMin ? kMax : -kMin) + 1;
-        if (bx < -maxExtent || by < -maxExtent || bx > O + maxExtent || by > R + maxExtent) continue;
-
-        var arc = idx;
-        var depthId = idx + 1;
-        var bellyCut = 0.55 * sideBlend - 1;
-        var scaleRows = rad > 6 ? 3 : 2;
-        var lightN = -0.36 * nx - 0.6 * ny;
-        var stepX = 0.5 * ftx, stepY = 0.5 * fty;
-        var finWave = fract(arc / 8);
-        var finTip = finH * (0.3 + 0.7 * (1 - finWave) * (1 - finWave));
-        var finDark = fract(3 * arc / 8) < 0.16;
-        var bellyBand = fract(arc / 4) < 0.25;
-
-        for (var kk = kMin; kk <= kMax; kk += 0.5) {
-          var dorsalCoord = kk * sideSign;
-          var col = 0;
-          if (kk <= rad && kk >= -rad) {
-            var z = kk / rad;
-            var jCoord = dorsalCoord / rad;
-            var lit = z * lightN + 0.71 * Math.sqrt(Math.max(0, 1 - z * z));
-            if (tex) col = sampleBodyTex(tex, arc, 22 + 0.5 * (1 - jCoord) * (21 + 8 * sideBlend));
-            if (!col) {
-              if (jCoord < bellyCut && rad > 3.5) {
-                var bi = Math.round(2.3 + 2.3 * lit) - (bellyBand ? 1 : 0);
-                col = iPal[clamp(bi, 0, 5)];
-              } else if (rad > 3.5 && sideBlend > 0.15 && jCoord < bellyCut + 0.13) {
-                col = uPal[lit > 0.25 ? 4 : 3];
-              } else {
-                var sr = (0.5 * z + 0.5) * scaleRows;
-                var sri = Math.floor(sr);
-                var srf = sr - sri;
-                var sc = arc / 6 + 0.5 * (sri & 1);
-                var shade = 2.6 + 2.8 * lit;
-                if (sc - Math.floor(sc) > 0.7 + 0.24 * (1 - (2 * srf - 1) * (2 * srf - 1))) shade -= 0.85;
-                col = f[clamp(Math.round(shade), 1, 7)];
-              }
-            }
-          } else if (dorsalCoord > 0 && finH > 0) {
-            var ea = dorsalCoord - rad;
-            if (tex) col = sampleBodyTex(tex, arc, 22 - (ea / finH) * 10);
-            else if (ea <= finTip) {
-              var fi2 = 1 + Math.floor((ea / finTip) * 4) - (finDark ? 1 : 0);
-              col = vPal[clamp(fi2, 1, 5)];
-            }
-          }
-          if (col) {
-            var px1 = bx + nx * kk, py1 = by + ny * kk;
-            if (px1 >= 0 && py1 >= 0 && px1 < O && py1 < R) {
-              var di1 = (0 | px1) + (0 | py1) * S;
-              C[di1] = col; D[di1] = depthId;
-            }
-            px1 -= stepX; py1 -= stepY;
-            if (px1 >= 0 && py1 >= 0 && px1 < O && py1 < R) {
-              var di2 = (0 | px1) + (0 | py1) * S;
-              C[di2] = col; D[di2] = depthId;
-            }
-          }
-        }
-      }
-
-      // Lấp lỗ 1px & viền mực đỏ đen 1px sắc nét (depth-aware self-overlap!)
-      var maxX1 = O - 1, maxY1 = R - 1;
-      for (var y = 1; y < maxY1; y++) {
-        for (var x = 1; x < maxX1; x++) {
-          var id = x + y * S;
-          if (!D[id]) {
-            if (D[id - 1] && D[id + 1]) { C[id] = C[id - 1]; D[id] = D[id - 1]; }
-            else if (D[id - S] && D[id + S]) { C[id] = C[id - S]; D[id] = D[id - S]; }
-          }
-        }
-      }
-      for (var y2 = 1; y2 < maxY1; y2++) {
-        for (var x2 = 1; x2 < maxX1; x2++) {
-          var id2 = x2 + y2 * S;
-          var dep = D[id2];
-          if (dep) {
-            var thr = dep - 30;
-            if (!D[id2 - 1] || !D[id2 + 1] || !D[id2 - S] || !D[id2 + S] ||
-                D[id2 - 1] < thr || D[id2 + 1] < thr || D[id2 - S] < thr || D[id2 + S] < thr) {
-              C[id2] = h;
-            }
-          }
-        }
-      }
-    })();
-
-    // 6. Hai chân trước (lớp trên thân)
-    for (k = 0; k < legIndices.length; k++) {
-      drawClawLimb(SEG_N, legIndices[k], tx[legIndices[k]] <= 0 ? -1 : 1, animT, false);
-    }
-
-    // 7. Bờm lửa hoàng kim chảy dài dọc cổ rồng
-    (function () {
-      var topN = Math.floor(0.16 * SEG_N);
-      for (var start = topN - 1 - (topN - 3) % 9; start >= 2; start -= 9) {
-        var segs = 8 + (start % 3) * 3;
-        var px0 = 0, py0 = 0;
-        for (var j = 0; j <= segs; j++) {
-          var ii = Math.min(SEG_N - 1, start + 3 * j);
-          var nx = -ty[ii], ny = tx[ii];
-          var sg = ny <= 0 ? 1 : -1;
-          var absNy = ny < 0 ? -ny : ny;
-          nx *= sg; ny *= sg;
-          var dist = bodyRadius(ii / (SEG_N - 1)) - 1.5 + j * (0.25 + 0.4 * Math.min(1, 2 * absNy)) + Math.sin(0.55 * j - 4.2 * animT + start) * j * 0.2;
-          var sx = q[ii] + nx * dist;
-          var sy = L[ii] + ny * dist;
-          if (j > 0) {
-            strokeCapsule(px0, py0, sx, sy, 2.3 - (j / segs) * 1.8, 2.3 - ((j + 1) / segs) * 1.8,
-              j > segs - 3 ? lPal[3] : ((start / 9) & 1) ? lPal[2] : lPal[1], 0);
-          }
-          px0 = sx; py0 = sy;
-        }
-      }
-    })();
-
-    // 8. Đầu Xích Long Hoàng Kim (3 góc nhìn pixel-art siêu nét xich_long_head*.png)
-    var roaring = !dying && head.mo;
-    (function () {
-      var usedArt = false;
-      if (headsReady()) {
-        usedArt = true;
-        var tBlend = clamp((Math.abs(Math.sin(head.heading)) - 0.68) / 0.22, 0, 1);
-        var sBlend = tBlend * tBlend * (3 - 2 * tBlend);
-        var facingDown = Math.sin(head.heading) >= 0;
-        var frontBack = HEAD_SPRITES[facingDown ? 1 : 2];
-        var key = 'xl:' + head.gq;
-        head.art = true;
-        var mouthDist = 114 * (1 - sBlend) + (facingDown ? 90 : 96) * sBlend;
-        head.mx = head.ox + Math.cos(head.heading) * mouthDist;
-        head.my = head.oy + Math.sin(head.heading) * mouthDist + 3 * (1 - sBlend);
-        var pAng = wrapAng(head.heading - Math.PI / 2);
-        var cp = Math.cos(pAng), sp = Math.sin(pAng);
-        var elx = 73 * head.fx * (1 - 0.28 * sBlend) - 12 * head.dx;
-        var ely = 73 * head.fy * (1 - 0.28 * sBlend) - 12 * head.dy;
-        head.eye = (!facingDown && sBlend > 0.8) ? null : {
-          x: head.ox + elx * (1 - sBlend) + (-18 * cp - 12 * sp) * sBlend,
-          y: head.oy + ely * (1 - sBlend) + (-18 * sp + 12 * cp) * sBlend
-        };
-        if (key !== headCacheKey) {
-          for (var cy = headDirty[1]; cy <= headDirty[3]; cy++) {
-            headBuf.fill(0, headDirty[0] + cy * HEAD_SIZE, headDirty[2] + cy * HEAD_SIZE + 1);
-          }
-          headDirty[0] = headDirty[1] = HEAD_SIZE;
-          headDirty[2] = headDirty[3] = -1;
-          var sideScale = 1 - 0.28 * sBlend;
-          if (sBlend < 1) {
-            blitHeadArt(HEAD_SPRITES[0], head.fx * sideScale, head.fy * sideScale, head.dx, head.dy, 1 - sBlend);
-          }
-          if (sBlend > 0) {
-            var rotA = wrapAng(head.heading - (facingDown ? Math.PI / 2 : -Math.PI / 2));
-            var cr = Math.cos(rotA), sr = Math.sin(rotA);
-            blitHeadArt(frontBack, cr, sr, -sr, cr, sBlend);
-          }
-          headBounds = [HEAD_SIZE, HEAD_SIZE, 0, 0];
-          for (var by2 = headDirty[1]; by2 <= headDirty[3]; by2++) {
-            for (var bx2 = headDirty[0]; bx2 <= headDirty[2]; bx2++) {
-              if ((headBuf[bx2 + by2 * HEAD_SIZE] >>> 24) >= 128) {
-                if (bx2 < headBounds[0]) headBounds[0] = bx2;
-                if (bx2 > headBounds[2]) headBounds[2] = bx2;
-                if (by2 < headBounds[1]) headBounds[1] = by2;
-                if (by2 > headBounds[3]) headBounds[3] = by2;
-              }
-            }
-          }
-          headCacheKey = key;
-        }
-        applyHeadLabel(head);
-      } else {
-        // Fallback vector rasterized head trong tích tắc chờ PNG nạp xong
-        var fKey = (roaring ? 1 : 0) + ':' + head.gq + ':' + head.sq + ':' + (head.lat ? 1 : 0);
-        if (fKey !== headCacheKey) {
-          headCacheKey = fKey;
-          headBuf.fill(0);
-          var a11 = HEAD_SCALE * head.sg * head.fx, a21 = HEAD_SCALE * head.sg * head.fy;
-          var a12 = HEAD_SCALE * head.dx, a22 = HEAD_SCALE * head.dy;
-          var det = a11 * a22 - a12 * a21;
-          if (Math.abs(det) >= 1e-6) {
-            var i11 = a22 / det, i12 = -a12 / det, i21 = -a21 / det, i22 = a11 / det;
-            var polys = fallbackPolys[roaring ? 1 : 0] || (fallbackPolys[roaring ? 1 : 0] = (function (openJaw) {
-              var out = [], ja = openJaw ? 0.33 : 0, jc = Math.cos(ja), js = Math.sin(ja);
-              function add(p, m) { out.push({ p: p, m: m }); }
-              function invJ(x, y) { var dx = x - jawPivot[0], dy = y - jawPivot[1]; return { x: jawPivot[0] + dx * jc + dy * js, y: jawPivot[1] - dx * js + dy * jc }; }
-              function hornCol(isFar) { return function (x, y) { var t = y < -22 ? 4 : y < -15 ? 3 : 2; if (Math.floor(x - 0.6 * y) % 4 === 0) t -= 1; return uPal[clamp(t - (isFar ? 1 : 0), 1, 5)]; }; }
-              function finCol(x) { return vPal[clamp(Math.round(2 + (-x - 4) / 6), 1, 5)]; }
-              function maneCol(x, y) { return lPal[clamp(Math.round(2.4 - (y + 2) / 8 + (Math.floor(0.7 * x + y) % 3 === 0 ? -1 : 0)), 0, 3)]; }
-              function shift(pts, dx, dy) { var res = []; for (var ii = 0; ii < pts.length; ii += 2) res.push(pts[ii] + dx, pts[ii + 1] + dy); return res; }
-              var hMain = [-2, -11, -8, -16, -15, -21, -23, -25, -31, -26.5, -28, -24, -21, -21.5, -13, -16.5, -6, -10];
-              var hBr1 = [-15, -19, -15.5, -27, -13, -28.5, -12, -18];
-              var hBr2 = [-23, -24, -27, -31.5, -25, -32, -21, -23.5];
-              add(shift(hMain, 5, 1.5), hornCol(true));
-              add(shift(hBr1, 5, 1.5), hornCol(true));
-              add(shift(hBr2, 5, 1.5), hornCol(true));
-              add([-8, -8, -24, -14, -35, -12, -27, -8.5, -39, -5, -25, -3, -10, -2], maneCol);
-              add([-10, 0, -30, 2, -41, 7, -29, 6.5, -37, 13, -22, 9.5, -8, 6], maneCol);
-              add([-9, -11, -18, -20, -27, -21, -18, -15, -7, -8], maneCol);
-              add([-4, 0, -22, -6, -10, 2], finCol);
-              add([-4, 4, -26, 4, -10, 7], finCol);
-              add([-3, 8, -20, 15, -8, 10], finCol);
-              if (openJaw) {
-                var rp = rotPoly([-4, 4.5, 14, 4.5, 24, 4.2, 32, 4, 37, 4.5], ja), rev = [];
-                for (var ri = rp.length - 2; ri >= 0; ri -= 2) rev.push(rp[ri], rp[ri + 1]);
-                add([-4, 3, 20, 2.6, 41, 1.6].concat(rev), cMouthDark);
-                add(rotPoly([2, 6, 24, 6.4, 33, 4.8, 31, 8, 20, 9, 4, 8.4], ja), cMouthMid);
-                add(rotPoly([10, 6.6, 26, 6.8, 22, 7.6, 10, 7.6], ja), cMouthHi);
-              }
-              add(rotPoly([-6, 4, 4, 4.5, 14, 4.5, 24, 4.2, 32, 4, 37, 4.5, 38, 7, 35, 10, 26, 11.5, 16, 11.5, 6, 11, -2, 10, -7, 7], ja), function (x, y) {
-                var p = invJ(x, y);
-                if (p.y < 6.2) return f[3];
-                var ti = p.y < 8.6 ? 3 : 4;
-                if (Math.floor(p.x) % 4 === 0) ti -= 1;
-                return iPal[ti];
-              });
-              [12, 18, 24, 29].forEach(function (tx2) { add(rotPoly([tx2 - 1.3, 4.6, tx2 + 1.3, 4.6, tx2, 2.2], ja), cFang); });
-              add(rotPoly([32, 4.6, 35, 4.6, 33.5, 0.2], ja), cFang);
-              add([-12, -3, -10, -9, -5, -12.5, 1, -13.5, 6, -12.6, 10, -11.6, 15, -10, 19, -8.6, 25, -8.2, 30, -8.6, 34, -10.5, 38, -11.8, 42, -10.6, 44.8, -7.6, 45.2, -3.8, 43.4, -0.6, 40, 1.2, 36, 1.8, 28, 2.2, 18, 2.6, 10, 3, 4, 3.5, -2, 5, -8, 5, -12, 2], function (x, y) {
-                if (y > -1.2 && x > 3) return iPal[Math.floor(x) % 4 === 0 ? 3 : 4];
-                var ti = y < -10 ? 6 : y < -7 ? 5 : y < -3.5 ? 4 : 3;
-                return f[clamp(ti, 1, 7)];
-              });
-              add([6, -8, 12, -9, 18.6, -7.2, 16.4, -4.4, 9, -4.6], cEye);
-              add([7.6, -7.6, 10.6, -8.2, 9.6, -6.6], cEyeHi);
-              add([13, -8.6, 14.6, -8.2, 14.4, -5, 12.8, -5.2], cPupil);
-              add(hMain, hornCol(false));
-              add(hBr1, hornCol(false));
-              add(hBr2, hornCol(false));
-              return out;
-            })(roaring));
-            for (var pi = 0; pi < polys.length; pi++) {
-              var pts = polys[pi].p, mat = polys[pi].m, isFn = typeof mat === 'function', cnt = pts.length >> 1;
-              var pyMin = 1e9, pyMax = -1e9;
-              for (var vi = 0; vi < cnt; vi++) {
-                polyX[vi] = HEAD_R + a11 * pts[2 * vi] + a12 * pts[2 * vi + 1];
-                polyY[vi] = HEAD_R + a21 * pts[2 * vi] + a22 * pts[2 * vi + 1];
-                if (polyY[vi] < pyMin) pyMin = polyY[vi];
-                if (polyY[vi] > pyMax) pyMax = polyY[vi];
-              }
-              var sy0 = Math.max(0, Math.floor(pyMin)), sy1 = Math.min(264, Math.ceil(pyMax));
-              for (var sy = sy0; sy <= sy1; sy++) {
-                var yy = sy + 0.5, nh = 0;
-                for (var vi2 = 0, vj = cnt - 1; vi2 < cnt; vj = vi2++) {
-                  var yA = polyY[vj], yB = polyY[vi2];
-                  if ((yA > yy) !== (yB > yy)) polyHits[nh++] = polyX[vj] + (yy - yA) * (polyX[vi2] - polyX[vj]) / (yB - yA);
-                }
-                for (var si = 1; si < nh; si++) {
-                  var kv = polyHits[si], sj = si - 1;
-                  while (sj >= 0 && polyHits[sj] > kv) { polyHits[sj + 1] = polyHits[sj]; sj--; }
-                  polyHits[sj + 1] = kv;
-                }
-                for (var si2 = 0; si2 + 1 < nh; si2 += 2) {
-                  var sx0 = Math.max(0, Math.ceil(polyHits[si2] - 0.5));
-                  var sx1 = Math.min(264, Math.floor(polyHits[si2 + 1] - 0.5));
-                  for (var sx = sx0; sx <= sx1; sx++) {
-                    if (isFn) {
-                      var lx = sx + 0.5 - HEAD_R, ly = yy - HEAD_R;
-                      headBuf[sx + sy * HEAD_SIZE] = mat(i11 * lx + i12 * ly, i21 * lx + i22 * ly);
-                    } else headBuf[sx + sy * HEAD_SIZE] = mat;
-                  }
-                }
-              }
-            }
-            headTmp.set(headBuf);
-            for (var oy = 1; oy < 264; oy++) {
-              for (var ox = 1; ox < 264; ox++) {
-                var oid = ox + oy * HEAD_SIZE;
-                if (!headTmp[oid] && (headTmp[oid - 1] || headTmp[oid + 1] || headTmp[oid - HEAD_SIZE] || headTmp[oid + HEAD_SIZE])) {
-                  headBuf[oid] = h;
-                }
-              }
-            }
-          }
-        }
-      }
-
-      var baseOx = head.ox - HEAD_R, baseOy = head.oy - HEAD_R;
-      var bx0 = usedArt ? headDirty[0] : 0, by0 = usedArt ? headDirty[1] : 0;
-      var bx1 = usedArt ? headDirty[2] : 264, by1 = usedArt ? headDirty[3] : 264;
-      for (var hy = by0; hy <= by1; hy++) {
-        var dy = baseOy + hy;
-        if (dy < 0 || dy >= R) continue;
-        for (var hx = bx0; hx <= bx1; hx++) {
-          var px = headBuf[hx + hy * HEAD_SIZE];
-          var dx = baseOx + hx;
-          if (px && dx >= 0 && dx < O) {
-            var di = dx + dy * S;
-            C[di] = ((px >>> 24) !== 255 && C[di]) ? blendOver(C[di], px) : px;
-          }
-        }
-      }
-    })();
-
-    st.nhan = head.art ? { x: head.nhanX + U, y: head.nhanY + Y } : null;
-
-    // Râu rồng vàng kim nếu đang ở fallback vector
-    if (!head.art) {
-      for (var ws = -1; ws <= 1; ws += 2) {
-        var wp = headPt(head, 41, 0.5);
-        for (var wi = 1; wi <= 30; wi++) {
-          var wn = headPt(head, 41 + 4 * Math.sin(Math.min(wi, 6) / 6 * Math.PI / 2) - 1.55 * Math.max(0, wi - 4),
-            0.5 + ws * wi * 0.42 + 0.22 * wi + Math.sin(0.36 * wi - 4 * animT + ws) * wi * 0.19);
-          strokeCapsule(wp.x, wp.y, wn.x, wn.y, 0.45, 0.45, wi < 20 ? cWhisker : uPal[3], 0);
-          wp = wn;
-        }
-      }
-    }
-
-    // 9. Xích Long Hỏa Châu phát sáng rực rỡ trước miệng rồng!
-    var orbPos = head.art
-      ? { x: head.mx + 2 * Math.sin(2.1 * animT), y: head.my + 2.5 * Math.sin(1.3 * animT) }
-      : headPt(head, 52 + 2 * Math.sin(2.1 * animT), 2.5 * Math.sin(1.3 * animT) - 1);
-    for (var oy = -6; oy <= 6; oy++) {
-      for (var ox = -6; ox <= 6; ox++) {
-        var d = Math.sqrt(ox * ox + oy * oy) / 5;
-        if (d > 1.12) continue;
-        var oc;
-        if (d > 0.92) oc = vPal[0];
-        else {
-          var lit = -(0.6 * ox + 0.8 * oy) / 5 + 0.6 * (1 - d);
-          oc = lit > 0.7 ? vPal[5] : lit > 0.2 ? vPal[4] : lit > -0.3 ? vPal[3] : vPal[2];
-        }
-        putPx(orbPos.x + ox, orbPos.y + oy, oc);
-      }
-    }
-    if (0.5 * (Math.sin(5.3 * animT) + 1) > 0.6) {
-      putPx(orbPos.x - 2, orbPos.y - 6, vPal[5]);
-      putPx(orbPos.x - 2, orbPos.y - 7, vPal[4]);
-      putPx(orbPos.x - 1, orbPos.y - 6, vPal[4]);
-    }
-    glowList.push([orbPos.x, orbPos.y, roaring ? 28 : 18, roaring ? 0.98 : 0.60 + 0.16 * Math.sin(3 * animT)]);
-
-    var mouthWorld = head.art ? { x: head.mx, y: head.my } : headPt(head, 52, -1);
-    st.mieng = { x: mouthWorld.x + U, y: mouthWorld.y + Y, ms: performance.now() };
-
-    // 10. Tàn lửa hoàng kim bốc lên quanh thân rồng
-    if (quality > 0) {
-      var pCount = dying ? 75 : (quality > 1 ? 42 : 20);
-      for (var pi = 0; pi < pCount; pi++) {
-        var pf = animT * (dying ? 0.7 : 0.95) + 7 * hash2(pi, 3);
-        var ph = Math.floor(pf);
-        var pSeg = Math.floor(hash2(pi, ph) * (SEG_N - 1));
-        var pu = pf - ph;
-        var pRad = bodyRadius(pSeg / (SEG_N - 1)) + (dying ? 28 : 14) * pu;
-        var pAng = 6.28 * hash2(pi, ph + 9);
-        var px = q[pSeg] + Math.cos(pAng) * pRad;
-        var py = L[pSeg] + Math.sin(pAng) * pRad - pu * (dying ? 32 : 11);
-        if (pu < 0.78) {
-          putPx(px, py, pu < 0.35 ? vPal[5] : vPal[4]);
-          if (pu < 0.22) {
-            putPx(px + 1, py, vPal[3]);
-            putPx(px - 1, py, vPal[3]);
-            putPx(px, py - 1, vPal[3]);
-            putPx(px, py + 1, vPal[3]);
-          }
-        }
-      }
-    }
-
-    // Hào quang mắt rực cháy khi gầm/ra chiêu + ánh kim chạy dọc 9 điểm trên thân
-    if (roaring && (!head.art || head.eye)) {
-      var ep = head.art ? head.eye : headPt(head, 12.5, -6.6);
-      glowList.push([ep.x, ep.y, 13, 0.92]);
-    }
-    if (quality > 1) {
-      for (k = 0; k < 9; k++) {
-        var gi = Math.floor((k + 0.5) / 9 * (SEG_N - 1));
-        glowList.push([q[gi], L[gi], 2.5 * bodyRadius(gi / (SEG_N - 1)), 0.16 + 0.06 * Math.sin(2 * animT + k)]);
-      }
-    }
-
-    return outAlpha;
+  function getMouthWorldPos(st) {
+    var p = getPointWorld(st, st.frame, 'mx', 'my');
+    p.ms = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+    return p;
   }
 
   function drawOverlayUI(NS, e, st, ctx, camX, camY, nowSec) {
     var oldX = e.x, oldY = e.y, oldType = e.type;
     if (NS.GiaoLong) NS.GiaoLong.dangVe = true;
-    e.x = st.nhan ? st.nhan.x : st.hx;
-    e.y = st.nhan ? (st.nhan.y + ((e.def && e.def.barY) || 104) - 12) : st.hy;
-    // Tạm ẩn key khỏi bảng aura cũ Ta[e.type] để không vẽ vòng lửa bầu dục lạc chỗ trên cổ rồng
+    e.x = st.hx;
+    e.y = st.hy - st.hoverY;
     e.type = '__xich_long_ui';
     try {
       if (NS.Enemy && NS.Enemy.draw) NS.Enemy.draw(e, ctx, camX, camY, nowSec);
@@ -1078,51 +259,698 @@
     }
   }
 
-  var HIT_FRACS = [0, 0.125, 0.25, 0.375, 0.5];
+  function drawCell(ctx, frameIdx, drawX, drawY) {
+    var col = frameIdx % COLS;
+    var row = (frameIdx / COLS) | 0;
+    ctx.drawImage(
+      sheetImg,
+      col * CELL_W, row * CELL_H, CELL_W, CELL_H,
+      drawX, drawY, DRAW_W, DRAW_H
+    );
+  }
+
+  // Hiệu ứng móng vuốt rạch lửa khi đánh thường hoặc đập cánh
+  function drawClawSlashVFX(ctx, sx, sy, facingRight, progress, outAlpha) {
+    if (progress <= 0 || progress >= 1) return;
+    var a = Math.sin(progress * Math.PI) * outAlpha;
+    var dir = facingRight ? 1 : -1;
+    var cx = sx + dir * (DRAW_W * 0.28 + progress * 22);
+    var cy = sy - DRAW_H * 0.16;
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    if (!facingRight) ctx.scale(-1, 1);
+    ctx.globalCompositeOperation = 'lighter';
+
+    for (var s = -1; s <= 1; s++) {
+      var offY = s * 14;
+      var rad = 38 + (1 - Math.abs(s)) * 10;
+      ctx.beginPath();
+      ctx.arc(-8, offY, rad, -0.95 + progress * 0.35, 0.72 + progress * 0.25);
+      ctx.strokeStyle = 'rgba(255, 76, 18, ' + (0.65 * a).toFixed(3) + ')';
+      ctx.lineWidth = 8 - Math.abs(s) * 2;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(255, 236, 148, ' + (0.90 * a).toFixed(3) + ')';
+      ctx.lineWidth = 2.6;
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // Hiệu ứng bão cánh lửa hai bên khi đập cánh (`Long Dực Phần Chấn`)
+  function drawWingGustVFX(ctx, sx, sy, progress, outAlpha) {
+    if (progress <= 0 || progress >= 1) return;
+    var env = Math.sin(progress * Math.PI) * outAlpha;
+    var spread = 48 + progress * 115;
+
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (var side = -1; side <= 1; side += 2) {
+      ctx.beginPath();
+      ctx.arc(sx + side * (spread * 0.45), sy - 26, spread * 0.62,
+        side > 0 ? -0.95 : Math.PI - 0.85,
+        side > 0 ?  0.85 : Math.PI + 0.95);
+      ctx.strokeStyle = 'rgba(255, 118, 28, ' + (0.68 * env).toFixed(3) + ')';
+      ctx.lineWidth = 10 * (1 - progress * 0.5);
+      ctx.lineCap = 'round';
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(255, 240, 165, ' + (0.85 * env).toFixed(3) + ')';
+      ctx.lineWidth = 3.2 * (1 - progress * 0.4);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // Hiệu ứng luồng lửa quét ngang 90° (`Xích Long Phần Thiên`)
+  function drawSweepBreathVFX(ctx, mx, my, st, progress, nowSec, outAlpha) {
+    if (progress <= 0 || progress >= 1) return;
+    var env = Math.sin(progress * Math.PI) * outAlpha;
+    var halfRad = (st.actHwDeg * Math.PI) / 180;
+    var sweepU = -1 + 2 * progress;
+    var curAng = st.actAng + st.actSweepDir * sweepU * halfRad * 0.82;
+    var dx = Math.cos(curAng);
+    var dy = Math.sin(curAng) * 0.55;
+    var len = (118 + 62 * env) * (0.94 + 0.06 * Math.sin(nowSec * 28));
+    var tx = mx + dx * len;
+    var ty = my + dy * len;
+    var perpX = -dy;
+    var perpY = dx;
+    var wEnd = 36 + 18 * env;
+
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+
+    var grad = ctx.createLinearGradient(mx, my, tx, ty);
+    grad.addColorStop(0, 'rgba(255, 252, 210, ' + (0.94 * env).toFixed(3) + ')');
+    grad.addColorStop(0.32, 'rgba(255, 142, 28, ' + (0.78 * env).toFixed(3) + ')');
+    grad.addColorStop(0.74, 'rgba(228, 38, 12, ' + (0.48 * env).toFixed(3) + ')');
+    grad.addColorStop(1, 'rgba(180, 14, 6, 0)');
+
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.moveTo(mx + perpX * 6, my + perpY * 6);
+    ctx.lineTo(tx + perpX * wEnd, ty + perpY * wEnd);
+    ctx.lineTo(tx + dx * 16, ty + dy * 16);
+    ctx.lineTo(tx - perpX * wEnd, ty - perpY * wEnd);
+    ctx.lineTo(mx - perpX * 6, my - perpY * 6);
+    ctx.closePath();
+    ctx.fill();
+
+    // Lõi lửa sáng rực
+    ctx.strokeStyle = 'rgba(255, 248, 195, ' + (0.82 * env).toFixed(3) + ')';
+    ctx.lineWidth = 10 + 4 * env;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(mx, my);
+    ctx.lineTo(mx + dx * len * 0.62, my + dy * len * 0.62);
+    ctx.stroke();
+
+    // Tàn lửa bắn dọc theo tia lửa
+    for (var i = 0; i < 10; i++) {
+      var u = ((nowSec * 3.2 + i * 0.11) % 1);
+      var jitter = Math.sin(i * 5.3 + nowSec * 16) * wEnd * 0.65 * u;
+      var px = mx + dx * (len * u * 1.05) + perpX * jitter;
+      var py = my + dy * (len * u * 1.05) + perpY * jitter;
+      var sa = (1 - u) * env;
+      ctx.fillStyle = i % 2 === 0
+        ? 'rgba(255, 244, 165, ' + sa.toFixed(3) + ')'
+        : 'rgba(255, 92, 24, ' + sa.toFixed(3) + ')';
+      ctx.fillRect(Math.round(px), Math.round(py), 3, 3);
+    }
+    ctx.restore();
+  }
+
+  // HIỆU ỨNG ĐẠI CHIÊU: CỘT BIỂN LỬA PHUN TỪ TRÊN TRỜI XUỐNG ĐẤT (`Xích Long Đằng Không · Phần Địa`)
+  // Tách 2 lớp: Ground Inferno (vẽ DƯỚI thân rồng bay) & Downward Breath Column (từ miệng rồng xuống đất!)
+  function drawSkyInfernoGround(ctx, gx, gy, rad, progress, nowSec, outAlpha) {
+    if (progress <= 0 || progress >= 1) return;
+    var env = Math.min(1, progress * 4.5) * Math.min(1, (1 - progress) * 4.0) * outAlpha;
+    var sweepX = Math.sin(progress * Math.PI * 2.5) * (rad * 0.32);
+    var sweepY = Math.cos(progress * Math.PI * 2.0) * (rad * 0.12);
+    var rx = rad * (0.88 + 0.12 * Math.sin(nowSec * 14));
+    var ry = rx * 0.48;
+
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+
+    // 1. Biển dung nham cháy rực toàn bộ mặt Đài Long Uyên (r = 228px)
+    var sea = ctx.createRadialGradient(gx + sweepX * 0.5, gy + sweepY * 0.5, 16, gx, gy, rx);
+    sea.addColorStop(0, 'rgba(255, 246, 170, ' + (0.68 * env).toFixed(3) + ')');
+    sea.addColorStop(0.32, 'rgba(255, 118, 22, ' + (0.50 * env).toFixed(3) + ')');
+    sea.addColorStop(0.72, 'rgba(208, 32, 10, ' + (0.34 * env).toFixed(3) + ')');
+    sea.addColorStop(1, 'rgba(150, 10, 6, 0)');
+    ctx.fillStyle = sea;
+    ctx.beginPath();
+    ctx.ellipse(gx, gy, rx, ry, 0, 0, TWO_PI);
+    ctx.fill();
+
+    // 2. Viền lửa rực xoay quanh toàn chu vi 228px
+    ctx.strokeStyle = 'rgba(255, 174, 48, ' + (0.72 * env).toFixed(3) + ')';
+    ctx.lineWidth = 3.2;
+    ctx.beginPath();
+    ctx.ellipse(gx, gy, rx * 0.96, ry * 0.96, 0, 0, TWO_PI);
+    ctx.stroke();
+
+    // 3. 14 ngọn lửa lớn bùng cháy rải khắp mặt đài bị thiêu đốt
+    for (var fi = 0; fi < 14; fi++) {
+      var ang = (fi / 14) * TWO_PI + nowSec * 0.45;
+      var distMul = 0.28 + ((fi * 37) % 66) / 100;
+      var fx = gx + Math.cos(ang) * rx * distMul;
+      var fy = gy + Math.sin(ang) * ry * distMul;
+      var fh = (22 + ((fi * 19) % 24)) * (0.8 + 0.25 * Math.sin(nowSec * 15 + fi)) * env;
+      var fw = 12 + (fi % 4) * 3;
+
+      var fg = ctx.createLinearGradient(fx, fy + 4, fx, fy - fh);
+      fg.addColorStop(0, 'rgba(255, 248, 185, ' + (0.85 * env).toFixed(3) + ')');
+      fg.addColorStop(0.45, 'rgba(255, 106, 20, ' + (0.72 * env).toFixed(3) + ')');
+      fg.addColorStop(1, 'rgba(210, 22, 8, 0)');
+      ctx.fillStyle = fg;
+      ctx.beginPath();
+      ctx.moveTo(fx - fw, fy + 2);
+      ctx.quadraticCurveTo(fx - fw * 0.35 + Math.sin(nowSec * 12 + fi) * 5, fy - fh * 0.65, fx, fy - fh);
+      ctx.quadraticCurveTo(fx + fw * 0.35 + Math.cos(nowSec * 12 + fi) * 5, fy - fh * 0.65, fx + fw, fy + 2);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    ctx.restore();
+    return { ix: gx + sweepX, iy: gy + sweepY };
+  }
+
+  function drawSkyInfernoBeam(ctx, mx, my, ix, iy, progress, nowSec, outAlpha) {
+    if (progress <= 0 || progress >= 1) return;
+    var env = Math.min(1, progress * 5.0) * Math.min(1, (1 - progress) * 4.5) * outAlpha;
+    var dx = ix - mx;
+    var dy = iy - my;
+    var dist = Math.max(20, Math.hypot(dx, dy));
+    var nx = -dy / dist;
+    var ny = dx / dist;
+    var pulse = 1 + 0.10 * Math.sin(nowSec * 32);
+    var wTop = 10 * pulse;
+    var wBot = 62 * pulse;
+
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+
+    // Luồng biển lửa khổng lồ đổ thẳng từ hàm rồng xuống mặt đài
+    var bg = ctx.createLinearGradient(mx, my, ix, iy);
+    bg.addColorStop(0, 'rgba(255, 255, 225, ' + (0.95 * env).toFixed(3) + ')');
+    bg.addColorStop(0.28, 'rgba(255, 182, 54, ' + (0.86 * env).toFixed(3) + ')');
+    bg.addColorStop(0.70, 'rgba(255, 86, 18, ' + (0.76 * env).toFixed(3) + ')');
+    bg.addColorStop(1, 'rgba(220, 28, 10, ' + (0.38 * env).toFixed(3) + ')');
+
+    ctx.fillStyle = bg;
+    ctx.beginPath();
+    ctx.moveTo(mx + nx * wTop, my + ny * wTop);
+    ctx.lineTo(ix + nx * wBot, iy + ny * wBot);
+    ctx.lineTo(ix - nx * wBot, iy - ny * wBot);
+    ctx.lineTo(mx - nx * wTop, my - ny * wTop);
+    ctx.closePath();
+    ctx.fill();
+
+    // Lõi trắng vàng nóng chảy ở chính giữa cột lửa
+    var core = ctx.createLinearGradient(mx, my, ix, iy);
+    core.addColorStop(0, 'rgba(255, 255, 240, ' + (0.96 * env).toFixed(3) + ')');
+    core.addColorStop(0.55, 'rgba(255, 224, 128, ' + (0.72 * env).toFixed(3) + ')');
+    core.addColorStop(1, 'rgba(255, 140, 32, 0)');
+    ctx.fillStyle = core;
+    ctx.beginPath();
+    ctx.moveTo(mx + nx * (wTop * 0.55), my + ny * (wTop * 0.55));
+    ctx.lineTo(ix + nx * (wBot * 0.36), iy + ny * (wBot * 0.36));
+    ctx.lineTo(ix - nx * (wBot * 0.36), iy - ny * (wBot * 0.36));
+    ctx.lineTo(mx - nx * (wTop * 0.55), my - ny * (wTop * 0.55));
+    ctx.closePath();
+    ctx.fill();
+
+    // Quầng nổ ngay điểm chạm mặt đài + tia lửa bắn tung tóe
+    var hitG = ctx.createRadialGradient(ix, iy, 6, ix, iy, 76 * pulse);
+    hitG.addColorStop(0, 'rgba(255, 252, 210, ' + (0.92 * env).toFixed(3) + ')');
+    hitG.addColorStop(0.42, 'rgba(255, 122, 24, ' + (0.68 * env).toFixed(3) + ')');
+    hitG.addColorStop(1, 'rgba(210, 24, 8, 0)');
+    ctx.fillStyle = hitG;
+    ctx.beginPath();
+    ctx.ellipse(ix, iy, 76 * pulse, 36 * pulse, 0, 0, TWO_PI);
+    ctx.fill();
+
+    // Các hạt lửa đổ ào ạt từ miệng xuống đất
+    for (var i = 0; i < 14; i++) {
+      var u = (nowSec * 3.8 + i / 14) % 1;
+      var spread = (Math.sin(i * 7.1 + nowSec * 14) * (wTop + (wBot - wTop) * u) * 0.72);
+      var px = mx + dx * u + nx * spread;
+      var py = my + dy * u + ny * spread;
+      var pa = Math.sin(u * Math.PI) * env;
+      ctx.fillStyle = i % 3 === 0
+        ? 'rgba(255, 250, 195, ' + pa.toFixed(3) + ')'
+        : 'rgba(255, 112, 24, ' + pa.toFixed(3) + ')';
+      ctx.fillRect(Math.round(px), Math.round(py), 4, 4);
+    }
+    ctx.restore();
+  }
+
+  function drawWingedDragon(NS, e, st, ctx, camX, camY, nowSec, quality) {
+    // Tiêu thụ gói kỹ năng đang chờ bằng ĐÚNG đồng hồ nowSec của vòng lặp vẽ (khử 100% lệch clock!)
+    if (e._xlPendingSkill) {
+      var pendingPkt = e._xlPendingSkill;
+      e._xlPendingSkill = null;
+      triggerSkillAnim(e, pendingPkt, nowSec);
+    }
+
+    var rawDt = nowSec - st.lastT;
+    var dt = rawDt > 0 ? Math.min(0.08, rawDt) : 0;
+    st.lastT = nowSec;
+
+    // 1. Nội suy vị trí mượt & bộ lọc vận tốc (chống giật theo gói tin server)
+    var inAction = !e.dead && nowSec < st.actEnd;
+    var isSkyUlt = inAction && st.actKind === 'sky_inferno';
+    var targetX = isSkyUlt ? st.actTx : e.x;
+    var targetY = isSkyUlt ? st.actTy : e.y;
+
+    var moveDx = targetX - st.hx;
+    var moveDy = targetY - st.hy;
+    if (dt > 0) {
+      var lerpRate = isSkyUlt ? 4.5 : 11;
+      var lerpA = Math.min(1, dt * lerpRate);
+      var stepX = moveDx * lerpA;
+      var stepY = moveDy * lerpA;
+      st.hx += stepX;
+      st.hy += stepY;
+
+      var instSpeed = isSkyUlt ? 0 : (Math.hypot(stepX, stepY) / dt);
+      st.smoothSpeed += (instSpeed - st.smoothSpeed) * Math.min(1, dt * 7);
+
+      if (!e.dead && !isSkyUlt && st.smoothSpeed > 14) {
+        st.isMoving = true;
+        st.stopHoldUntil = nowSec + 0.24;
+      } else if (e.dead || isSkyUlt || (st.smoothSpeed < 6 && nowSec > st.stopHoldUntil)) {
+        st.isMoving = false;
+      }
+
+      if (!isSkyUlt && nowSec >= st.dirLockUntil) {
+        var srvDx = e.x - st.lastSrvX;
+        if (Math.abs(srvDx) > 3.5) {
+          var wantDir = srvDx > 0 ? 1 : -1;
+          if (wantDir !== st.dir) {
+            st.dir = wantDir;
+            st.dirLockUntil = nowSec + 0.28;
+          }
+          st.lastSrvX = e.x;
+          st.lastSrvY = e.y;
+        } else if (e.dir && !inAction && !st.isMoving) {
+          var wantSrvDir = e.dir < 0 ? -1 : 1;
+          if (wantSrvDir !== st.dir) {
+            st.dir = wantSrvDir;
+            st.dirLockUntil = nowSec + 0.28;
+          }
+        }
+      }
+    }
+
+    var moving = !e.dead && st.isMoving;
+
+    // Fallback nhẹ nếu server báo attack/telegraph ngoài onSkill
+    var serverAtk = !e.dead && e.state === 'attack';
+    if (serverAtk && nowSec >= st.actEnd + 0.22) {
+      st.actKind = 'strike';
+      st.actStart = nowSec;
+      st.actWindEnd = nowSec + 0.14;
+      st.actBreathEnd = nowSec + 0.68;
+      st.actEnd = st.actBreathEnd;
+    }
+
+    // 2. Tính toán độ cao bay (`hoverY`) & chọn frame (0..11) đồng bộ FPS game
+    inAction = !e.dead && nowSec < st.actEnd;
+    var inWindup = inAction && nowSec < st.actWindEnd;
+    var inBreath = inAction && nowSec >= st.actWindEnd && nowSec < st.actBreathEnd;
+    var inLand = inAction && nowSec >= st.actBreathEnd;
+
+    var windDur = Math.max(0.15, st.actWindEnd - st.actStart);
+    var windProg = inWindup ? Math.min(1, Math.max(0, (nowSec - st.actStart) / windDur)) : 0;
+    var execDur = Math.max(0.20, st.actBreathEnd - st.actWindEnd);
+    var execProg = inBreath ? Math.min(1, Math.max(0, (nowSec - st.actWindEnd) / execDur)) : 0;
+    var landDur = Math.max(0.20, st.actEnd - st.actBreathEnd);
+    var landProg = inLand ? Math.min(1, Math.max(0, (nowSec - st.actBreathEnd) / landDur)) : 0;
+
+    var targetFrame = 0;
+    var roarTarget = 0;
+    var targetHoverY = 0;
+
+    if (inAction && st.actKind === 'sky_inferno') {
+      // === HOẠT ẢNH 1: BAY LÊN TRỜI PHUN BIỂN LỬA XUỐNG ĐẤT ===
+      if (inWindup) {
+        roarTarget = 0.85;
+        if (windProg < 0.20) {
+          // Chồm mình lấy đà cất cánh
+          targetFrame = 4;
+          targetHoverY = (windProg / 0.20) * 18;
+        } else {
+          // Cất cánh bay vọt lên cao + vỗ cánh mạnh (F8 <-> F9)
+          var riseU = Math.min(1, (windProg - 0.20) / 0.48);
+          var easeRise = 1 - Math.pow(1 - riseU, 3);
+          targetHoverY = 18 + easeRise * 106 + Math.sin(nowSec * 6.5) * 6;
+          targetFrame = FLY_FLAP_SEQ[Math.floor((nowSec - st.actStart) * 4.8) % FLY_FLAP_SEQ.length];
+        }
+      } else if (inBreath) {
+        // Lơ lửng cao trên không, cúi đầu há miệng phun cột lửa xuống toàn Đài Long Uyên!
+        roarTarget = 1.0;
+        targetHoverY = 124 + Math.sin(nowSec * 7.5) * 5;
+        targetFrame = FLY_BREATH_SEQ[Math.floor((nowSec - st.actWindEnd) * 4.2) % FLY_BREATH_SEQ.length];
+      } else {
+        // Hạ cánh uy lực xuống mặt đài
+        roarTarget = 0.35 * (1 - landProg);
+        var descEase = 1 - Math.pow(landProg, 2.2);
+        targetHoverY = 124 * descEase;
+        targetFrame = landProg < 0.72
+          ? FLY_FLAP_SEQ[Math.floor((nowSec - st.actBreathEnd) * 5.0) % FLY_FLAP_SEQ.length]
+          : 5;
+      }
+    } else if (inAction && st.actKind === 'sweep_breath') {
+      // === HOẠT ẢNH 2: CHỒM NGƯỜI GẦM TỤ LỬA -> KHẠC LỬA QUÉT NGANG 90° ===
+      targetHoverY = 0;
+      if (inWindup) {
+        roarTarget = 0.85;
+        targetFrame = 4;
+      } else {
+        roarTarget = 1.0;
+        targetFrame = 6;
+      }
+    } else if (inAction && (st.actKind === 'wing_slam' || st.actKind === 'stalk_roar')) {
+      // === HOẠT ẢNH 3: CHỒM 2 CHÂN SAU GẦM TRỜI -> ĐẬP CÁNH BÃO LỬA ===
+      targetHoverY = 0;
+      if (inWindup) {
+        roarTarget = 0.88;
+        targetFrame = 4;
+      } else {
+        roarTarget = 1.0;
+        targetFrame = execProg < 0.72 ? 5 : 0;
+      }
+    } else if (inAction && st.actKind === 'strike') {
+      // Đòn đánh thường vồ vuốt lửa
+      targetHoverY = 0;
+      roarTarget = 0.75;
+      if (inWindup) targetFrame = 4;
+      else targetFrame = STRIKE_SEQ[Math.min(STRIKE_SEQ.length - 1, Math.floor(execProg * STRIKE_SEQ.length))];
+    } else if (moving) {
+      targetHoverY = 0;
+      roarTarget = 0.08;
+      if (dt > 0) st.walkPhase += dt * Math.min(7.2, Math.max(5.0, 5.2 + st.smoothSpeed * 0.018));
+      targetFrame = WALK_SEQ[Math.floor(st.walkPhase) % WALK_SEQ.length];
+    } else {
+      targetHoverY = 0;
+      roarTarget = 0;
+      targetFrame = IDLE_SEQ[Math.floor((nowSec + st.seed * 0.1) * 1.65) % IDLE_SEQ.length];
+    }
+
+    st.frame = targetFrame;
+    if (dt > 0) {
+      st.hoverY += (targetHoverY - st.hoverY) * Math.min(1, dt * 14);
+      st.roar += (roarTarget - st.roar) * Math.min(1, dt * 8);
+    } else {
+      st.hoverY = targetHoverY;
+    }
+
+    var outAlpha = 1;
+    if (e.dead) {
+      if (st.chet < 0) st.chet = nowSec;
+      var deadAge = nowSec - st.chet;
+      if (deadAge >= 1.45) return 0;
+      outAlpha = Math.max(0, 1 - deadAge / 1.45);
+      st.hoverY *= outAlpha;
+    } else {
+      st.chet = -1;
+    }
+
+    st.mieng = getMouthWorldPos(st);
+
+    var sx = Math.round(st.hx - camX);
+    var sy = Math.round(st.hy - camY);
+    var facingRight = st.dir >= 0;
+    var t = nowSec + st.seed;
+    var altFrac = Math.min(1, st.hoverY / 128);
+
+    ctx.save();
+    ctx.globalAlpha = outAlpha;
+
+    // 3. Bóng đổ trên mặt Đài Long Uyên (thu nhỏ mượt khi rồng bay lên cao!)
+    var shadowScale = 1 - altFrac * 0.34;
+    ctx.fillStyle = 'rgba(16, 4, 4, ' + (0.46 - altFrac * 0.14).toFixed(3) + ')';
+    ctx.beginPath();
+    ctx.ellipse(sx, sy + 2, (88 + st.roar * 10) * shadowScale, (23 + st.roar * 3) * shadowScale, 0, 0, TWO_PI);
+    ctx.fill();
+
+    // 4. Lớp mặt đất: Hào quang, Vòng phù văn, Sóng xung kích & BIỂN LỬA ĐẠI CHIÊU (vẽ DƯỚI thân rồng!)
+    var skyHitPt = null;
+    if (quality > 0) {
+      var auraPulse = 0.78 + 0.22 * Math.sin(t * 2.8) + st.roar * 0.45;
+      ctx.globalCompositeOperation = 'lighter';
+      var auraR = 104 + st.roar * 24;
+      var ag = ctx.createRadialGradient(sx, sy - 4, 10, sx, sy - 4, auraR);
+      ag.addColorStop(0, 'rgba(255, 132, 38, ' + (0.18 * auraPulse).toFixed(3) + ')');
+      ag.addColorStop(0.55, 'rgba(204, 28, 16, ' + (0.11 * auraPulse).toFixed(3) + ')');
+      ag.addColorStop(1, 'rgba(160, 12, 8, 0)');
+      ctx.fillStyle = ag;
+      ctx.beginPath();
+      ctx.ellipse(sx, sy - 4, auraR, auraR * 0.34, 0, 0, TWO_PI);
+      ctx.fill();
+
+      // Biển lửa cháy rực trên mặt đất khi Xích Long bay phun lửa xuống
+      if (inBreath && st.actKind === 'sky_inferno') {
+        var gx = Math.round(st.actTx - camX);
+        var gy = Math.round(st.actTy - camY);
+        skyHitPt = drawSkyInfernoGround(ctx, gx, gy, st.actR, execProg, nowSec, outAlpha);
+      }
+
+      // Vòng pháp trận 6 điểm phù văn xoay dưới đài khi gồng chiêu
+      if (inWindup && (st.actKind === 'sky_inferno' || st.actKind === 'wing_slam' || st.actKind === 'sweep_breath')) {
+        var ringBase = st.actKind === 'sky_inferno' ? st.actR * 0.65 : 92;
+        var ringR = ringBase + 24 * windProg;
+        ctx.strokeStyle = 'rgba(255, 186, 62, ' + (0.64 * outAlpha).toFixed(3) + ')';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.ellipse(sx, sy, ringR, ringR * 0.38, 0, 0, TWO_PI);
+        ctx.stroke();
+
+        for (var ri = 0; ri < 6; ri++) {
+          var ang = nowSec * 2.6 + (ri * TWO_PI) / 6;
+          var rx = sx + Math.cos(ang) * ringR;
+          var ry = sy + Math.sin(ang) * ringR * 0.38;
+          ctx.fillStyle = 'rgba(255, 244, 175, ' + (0.85 * outAlpha).toFixed(3) + ')';
+          ctx.beginPath();
+          ctx.arc(rx, ry, 3.2, 0, TWO_PI);
+          ctx.fill();
+        }
+      }
+
+      // Sóng xung kích hỏa diễm lan trên mặt đài
+      for (var swi = st.shockwaves.length - 1; swi >= 0; swi--) {
+        var sw = st.shockwaves[swi];
+        var swAge = nowSec - sw.t0;
+        if (swAge < 0) continue;
+        if (swAge >= sw.dur) { st.shockwaves.splice(swi, 1); continue; }
+        var u = swAge / sw.dur;
+        var eased = 1 - (1 - u) * (1 - u);
+        var curR = 26 + sw.maxR * eased;
+        var swA = (1 - u) * 0.78 * outAlpha;
+        var swx = Math.round((sw.x || st.hx) - camX);
+        var swy = Math.round((sw.y || st.hy) - camY);
+        ctx.strokeStyle = 'rgba(' + sw.col + ', ' + swA.toFixed(3) + ')';
+        ctx.lineWidth = 4.4 * (1 - u * 0.6);
+        ctx.beginPath();
+        ctx.ellipse(swx, swy - 4, curR, curR * 0.44, 0, 0, TWO_PI);
+        ctx.stroke();
+      }
+      ctx.globalCompositeOperation = 'source-over';
+    }
+
+    // 5. Nhịp thở / bước chân / chồm người (không rung lắc)
+    var breathe = Math.sin(t * 2.4);
+    var strideBob = moving ? (-Math.abs(Math.sin(st.walkPhase * Math.PI)) * 3.5) : (st.hoverY > 10 ? 0 : breathe * 1.4);
+    var aerialScale = 1 + altFrac * 0.08; // Phóng nhẹ 8% khi bay gần góc nhìn trên cao!
+    var scaleX = (1 + 0.010 * Math.cos(t * 2.4) + st.roar * 0.022) * aerialScale;
+    var scaleY = (1 + 0.015 * breathe + st.roar * 0.020) * aerialScale;
+    var lungeX = 0;
+
+    if (inBreath) {
+      if (st.actKind === 'sweep_breath') lungeX = (facingRight ? 1 : -1) * 10;
+      else if (st.actKind === 'strike') lungeX = (facingRight ? 1 : -1) * Math.sin(execProg * Math.PI) * 16;
+      else if (st.actKind === 'wing_slam') strideBob += Math.sin(execProg * Math.PI) * 5;
+    }
+
+    if (e.dead && st.chet >= 0) {
+      var dProg = Math.min(1, (nowSec - st.chet) / 1.45);
+      scaleX *= (1 - dProg * 0.14);
+      scaleY *= (1 - dProg * 0.22);
+      strideBob += dProg * 14;
+    }
+
+    var anchor = getFrameAnchor(st.frame);
+    var aerialYOffset = st.frame >= 8 ? -DRAW_H * 0.35 : 0;
+    var bodyX = Math.round(sx + lungeX);
+    var bodyY = Math.round(sy - st.hoverY + aerialYOffset + strideBob);
+
+    // 6. Vẽ Sprite-sheet 12 frame ĐỤC 100% (tuyệt đối không nhấp nháy!)
+    ctx.save();
+    ctx.translate(bodyX, bodyY);
+    ctx.scale(facingRight ? -scaleX : scaleX, scaleY);
+
+    var drawX = -DRAW_W * anchor.ax;
+    var drawY = -DRAW_H * anchor.ay;
+
+    if (sheetLoaded && sheetImg && sheetImg.width > 0) {
+      ctx.imageSmoothingEnabled = true;
+      ctx.globalAlpha = outAlpha;
+      drawCell(ctx, st.frame, drawX, drawY);
+
+      // Lóa nhẹ khi trúng đòn (tối đa 15%, 3 lần/giây -> chống chớp trắng)
+      var flinchT = (NS && NS.CONFIG && NS.CONFIG.ENEMY && NS.CONFIG.ENEMY.FLINCH_TIME) || 0.16;
+      var fl = ((e.flinchUntil || 0) - nowSec) / flinchT;
+      if (fl > 0.65 && nowSec - st.lastFlinchAt >= 0.34) st.lastFlinchAt = nowSec;
+      var flashAge = nowSec - st.lastFlinchAt;
+      if (flashAge >= 0 && flashAge < 0.12 && quality > 0) {
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.globalAlpha = (1 - flashAge / 0.12) * 0.15 * outAlpha;
+        drawCell(ctx, st.frame, drawX, drawY);
+      }
+    }
+    ctx.restore();
+
+    // 7. Lớp Hỏa Diễm phía trên thân rồng (Mắt lửa, Cầu lửa tụ hàm, Luồng lửa phun xuống đất / quét ngang / bão cánh / cào vuốt)
+    if (!e.dead && quality > 0) {
+      var eyeP = getPointWorld(st, st.frame, 'ex', 'ey');
+      var ex = Math.round(eyeP.x + lungeX - camX);
+      var ey = Math.round(eyeP.y + strideBob - camY);
+      var eyeR = 6 + st.roar * 7;
+
+      ctx.globalCompositeOperation = 'lighter';
+      var eg = ctx.createRadialGradient(ex, ey, 1, ex, ey, eyeR);
+      eg.addColorStop(0, 'rgba(255, 250, 185, ' + (0.62 + st.roar * 0.32).toFixed(3) + ')');
+      eg.addColorStop(0.5, 'rgba(255, 128, 30, ' + (0.32 + st.roar * 0.35).toFixed(3) + ')');
+      eg.addColorStop(1, 'rgba(255, 42, 10, 0)');
+      ctx.fillStyle = eg;
+      ctx.beginPath();
+      ctx.arc(ex, ey, eyeR, 0, TWO_PI);
+      ctx.fill();
+
+      var mx = Math.round(st.mieng.x + lungeX - camX);
+      var my = Math.round(st.mieng.y + strideBob - camY);
+
+      if (st.roar > 0.28) {
+        var mr = 10 + st.roar * 18;
+        var mg = ctx.createRadialGradient(mx, my, 2, mx, my, mr);
+        mg.addColorStop(0, 'rgba(255, 252, 210, ' + (0.86 * st.roar).toFixed(3) + ')');
+        mg.addColorStop(0.45, 'rgba(255, 118, 24, ' + (0.58 * st.roar).toFixed(3) + ')');
+        mg.addColorStop(1, 'rgba(220, 22, 10, 0)');
+        ctx.fillStyle = mg;
+        ctx.beginPath();
+        ctx.arc(mx, my, mr, 0, TWO_PI);
+        ctx.fill();
+
+        // Hạt lửa hút xoáy vào miệng khi đang gồng chiêu (windup)
+        if (inWindup) {
+          for (var wi = 0; wi < 8; wi++) {
+            var wp = (nowSec * 2.4 + wi / 8) % 1;
+            var wang = wi * 0.785 + nowSec * 4.2;
+            var dist = (1 - wp) * 48;
+            var wx = mx + Math.cos(wang) * dist;
+            var wy = my + Math.sin(wang) * dist;
+            ctx.fillStyle = 'rgba(255, 228, 125, ' + (wp * 0.88 * outAlpha).toFixed(3) + ')';
+            ctx.fillRect(Math.round(wx), Math.round(wy), 3, 3);
+          }
+        }
+      }
+
+      // HOẠT ẢNH 1: Cột biển lửa đổ thẳng từ miệng rồng đang bay xuống mặt Đài Long Uyên!
+      if (inBreath && st.actKind === 'sky_inferno' && skyHitPt) {
+        drawSkyInfernoBeam(ctx, mx, my, skyHitPt.ix, skyHitPt.iy, execProg, nowSec, outAlpha);
+      }
+
+      // HOẠT ẢNH 2: Luồng hỏa diễm quét ngang 90° (Xích Long Phần Thiên)
+      if (inBreath && st.actKind === 'sweep_breath') {
+        drawSweepBreathVFX(ctx, mx, my, st, execProg, nowSec, outAlpha);
+      }
+
+      // HOẠT ẢNH 3: Bão cánh lửa hai bên khi đập cánh (Long Dực Phần Chấn)
+      if (inBreath && st.actKind === 'wing_slam') {
+        drawWingGustVFX(ctx, sx, sy, execProg, outAlpha);
+      }
+
+      // Đòn đánh thường vồ vuốt lửa
+      if (inBreath && st.actKind === 'strike') {
+        drawClawSlashVFX(ctx, sx + lungeX, sy + strideBob, facingRight, execProg, outAlpha);
+      }
+
+      // Tàn lửa bay quanh đôi cánh & thân rồng
+      var emberCount = quality > 1 ? st.embers.length : 8;
+      for (var ei = 0; ei < emberCount; ei++) {
+        var em = st.embers[ei];
+        var prog = (em.phase + nowSec * (0.42 + st.roar * 0.38)) % 1;
+        var px = sx + em.ox * (0.85 + 0.25 * prog) + Math.sin(nowSec * 3.0 + ei) * 8;
+        var py = (sy - st.hoverY) + em.oy + em.vy * prog * 1.4;
+        var ea = Math.sin(prog * Math.PI) * (0.64 + st.roar * 0.30) * outAlpha;
+        ctx.fillStyle = ei % 3 === 0
+          ? 'rgba(255, 236, 146, ' + ea.toFixed(3) + ')'
+          : 'rgba(255, 88, 28, ' + ea.toFixed(3) + ')';
+        ctx.fillRect(Math.round(px), Math.round(py), em.sz, em.sz);
+      }
+    }
+
+    ctx.restore();
+    return outAlpha;
+  }
+
+  function hookBossSkillEvents(NS) {
+    if (!NS || !NS.MobBossVFX || NS.MobBossVFX.__xichLongSkillHooked) return;
+    NS.MobBossVFX.__xichLongSkillHooked = true;
+    var origOnSkill = NS.MobBossVFX.onSkill;
+    if (typeof origOnSkill !== 'function') return;
+
+    NS.MobBossVFX.onSkill = function (pkt) {
+      try {
+        if (pkt && !pkt.__xlQueued) {
+          var mob = null;
+          var list = (NS.SceneWorld && NS.SceneWorld.enemies) || (NS.Game && NS.Game.enemies);
+          if (list && list.length && pkt.id != null) {
+            for (var i = 0; i < list.length; i++) {
+              if (list[i] && (list[i].id === pkt.id || list[i].uid === pkt.id)) {
+                mob = list[i];
+                break;
+              }
+            }
+          }
+          if (mob && (pkt.t === 'than_thu_xich_long' || (mob.def && mob.def.giaoLong && mob.def.giaoLong.xichLong))) {
+            queueSkillAnim(mob, pkt);
+          }
+        }
+      } catch (_e) {}
+      return origOnSkill.apply(this, arguments);
+    };
+  }
+
+  var hitOffsets = [
+    [0, -34], [-34, -46], [34, -46], [-18, -82], [22, -74]
+  ];
   var hitSeq = 0;
 
   var XichLongEngine = {
-    SEG_N: SEG_N,
     preload: preloadAssets,
+    queueSkill: queueSkillAnim,
+    onSkill: triggerSkillAnim,
     draw: function (NS, ctx, camX, camY, viewW, viewH, nowSec, list, quality) {
       if (!list || !list.length) return;
       if (quality == null) quality = 2;
-      var k;
-      for (k = 0; k < list.length; k++) {
+      preloadAssets();
+      hookBossSkillEvents(NS);
+
+      for (var k = 0; k < list.length; k++) {
         var e = list[k];
         var st = getState(e, nowSec);
-        stepPhysics(e, st, nowSec);
-        glowList.length = 0;
-        var alpha = renderDragonToBuffer(NS, e, st, nowSec, quality, camX, camY, viewW, viewH);
-        if (alpha > 0) {
-          var flinchT = (NS && NS.CONFIG && NS.CONFIG.ENEMY && NS.CONFIG.ENEMY.FLINCH_TIME) || 0.16;
-          var fl = ((e.flinchUntil || 0) - nowSec) / flinchT;
-          var flash = fl > 0 ? Math.min(1, fl) : 0;
-          F.putImageData(N, 0, 0, 0, 0, O, R);
-          var dx = U - camX, dy = Y - camY;
-          ctx.save();
-          ctx.imageSmoothingEnabled = false;
-          ctx.globalAlpha = alpha;
-          ctx.drawImage(E, 0, 0, O, R, dx, dy, O, R);
-          ctx.globalCompositeOperation = 'lighter';
-          if (flash > 0 && quality > 0) {
-            ctx.globalAlpha = 0.5 * flash * alpha;
-            ctx.drawImage(E, 0, 0, O, R, dx, dy, O, R);
-          }
-          if (quality > 0 && glowList.length) {
-            var glSp = getGlowSprite();
-            for (var gi = 0; gi < glowList.length; gi++) {
-              var g = glowList[gi], gr = g[2];
-              ctx.globalAlpha = g[3] * alpha;
-              ctx.drawImage(glSp, g[0] + U - camX - gr, g[1] + Y - camY - gr, 2 * gr, 2 * gr);
-            }
-          }
-          ctx.restore();
-        }
+        drawWingedDragon(NS, e, st, ctx, camX, camY, nowSec, quality);
       }
-      for (k = 0; k < list.length; k++) {
-        var e2 = list[k], st2 = e2._xl;
-        if (!e2.dead && st2 && !(st2.hx < camX - 80 || st2.hx > camX + viewW + 80 || st2.hy < camY - 30 || st2.hy > camY + viewH + 140)) {
+      for (var k2 = 0; k2 < list.length; k2++) {
+        var e2 = list[k2], st2 = e2._xl;
+        if (!e2.dead && st2 && !(st2.hx < camX - 200 || st2.hx > camX + viewW + 200 || st2.hy < camY - 120 || st2.hy > camY + viewH + 260)) {
           drawOverlayUI(NS, e2, st2, ctx, camX, camY, nowSec);
         }
       }
@@ -1130,66 +958,55 @@
     diemNhan: function (e, idx) {
       if (!e || !e.def || !e.def.giaoLong) return e;
       var n = (idx == null) ? (hitSeq++) : (0 | idx);
-      var len = HIT_FRACS.length;
-      var dot = Math.round(HIT_FRACS[((n % len) + len) % len] * (SEG_N - 1)) + ((7 * n) % 21) - 10;
-      dot = clamp(dot, 0, SEG_N - 1);
+      var off = hitOffsets[((n % hitOffsets.length) + hitOffsets.length) % hitOffsets.length];
       var proxy = Object.create(e);
       Object.defineProperty(proxy, 'x', {
         enumerable: true,
         set: function () {},
-        get: function () { var s = e._xl; return (s && s.chet === -1) ? s.cx[dot] : e.x; }
+        get: function () { var s = e._xl; return (s && s.chet === -1) ? (s.hx + off[0]) : e.x; }
       });
       Object.defineProperty(proxy, 'y', {
         enumerable: true,
         set: function () {},
-        get: function () { var s = e._xl; return (s && s.chet === -1) ? s.cy[dot] : e.y; }
+        get: function () { var s = e._xl; return (s && s.chet === -1) ? (s.hy - (s.hoverY || 0) + off[1]) : e.y; }
       });
       proxy.diemNhanCua = e;
-      proxy.diemNhanDot = dot;
       return proxy;
     },
     mieng: function (e) {
       var st = e && e._xl;
       if (!st || st.chet !== -1) return null;
-      if (st.mieng && performance.now() - st.mieng.ms < 250) return st.mieng;
-      var alt = (e.def && e.def.giaoLong && e.def.giaoLong.cao) || 36;
-      return {
-        x: st.hx + 90 * Math.cos(st.gv || 0),
-        y: st.hy - alt - 18 + 40 * Math.sin(st.gv || 0)
-      };
+      return getMouthWorldPos(st);
     },
     trangThai: function (e) {
       return e && e._xl ? {
-        hx: e._xl.hx, hy: e._xl.hy, goc: e._xl.goc, v: e._xl.v, chet: e._xl.chet
+        hx: e._xl.hx, hy: e._xl.hy - (e._xl.hoverY || 0), goc: e._xl.dir >= 0 ? 0 : Math.PI, v: 0, chet: e._xl.chet
       } : null;
     }
   };
 
   window.__XichLongEngine = XichLongEngine;
-
-  // Bắt đầu nạp 4 ảnh Xích Long ngay khi trang tải
   if (typeof document !== 'undefined') preloadAssets();
 
   window.__initXichLongDragon = function (NS) {
     if (!NS || NS.__xichLongEngineHooked) return;
     NS.__xichLongEngineHooked = true;
     preloadAssets();
+    hookBossSkillEvents(NS);
 
-    // 1. Nâng cấp định nghĩa Thần Thú · Xích Long sang engine rồng thân dài sống động như Giao Long
     var defs = NS.ENEMY_DEFS;
     if (defs && defs.than_thu_xich_long) {
       var d = defs.than_thu_xich_long;
-      d.giaoLong = { cao: 36, xichLong: true };
-      d.barY = 104;
-      d.barW = 96;
-      d.hitRadius = Math.max(d.hitRadius || 78, 102);
-      d.bodyRadius = Math.max(d.bodyRadius || 44, 60);
+      d.giaoLong = { cao: 40, xichLong: true };
+      d.barY = BAR_Y;
+      d.barW = 108;
+      d.hitRadius = Math.max(d.hitRadius || 78, 108);
+      d.bodyRadius = Math.max(d.bodyRadius || 44, 62);
       d.deathVfx = null;
       d.fireSheet = null;
       d.shadow = null;
     }
 
-    // 2. Bọc NS.GiaoLong để phân luồng sạch: Giao Long -> bản gốc xanh băng; Xích Long -> engine Xích Long Hoàng Kim!
     var GL = NS.GiaoLong;
     if (GL && !GL.__xichLongWrapped) {
       GL.__xichLongWrapped = true;
@@ -1218,30 +1035,26 @@
         }
       };
 
-      if (origDiemNhan) {
-        GL.diemNhan = function (en, idx) {
-          if (en && en.def && en.def.giaoLong && en.def.giaoLong.xichLong) {
-            return XichLongEngine.diemNhan(en, idx);
-          }
-          return origDiemNhan.call(GL, en, idx);
-        };
-      }
-      if (origMieng) {
-        GL.mieng = function (en) {
-          if (en && en.def && en.def.giaoLong && en.def.giaoLong.xichLong) {
-            return XichLongEngine.mieng(en);
-          }
-          return origMieng.call(GL, en);
-        };
-      }
-      if (origTrangThai) {
-        GL.trangThai = function (en) {
-          if (en && en.def && en.def.giaoLong && en.def.giaoLong.xichLong) {
-            return XichLongEngine.trangThai(en);
-          }
-          return origTrangThai.call(GL, en);
-        };
-      }
+      GL.diemNhan = function (e, idx) {
+        if (e && e.def && e.def.giaoLong && e.def.giaoLong.xichLong) {
+          return XichLongEngine.diemNhan(e, idx);
+        }
+        return origDiemNhan ? origDiemNhan.apply(GL, arguments) : e;
+      };
+
+      GL.mieng = function (e) {
+        if (e && e.def && e.def.giaoLong && e.def.giaoLong.xichLong) {
+          return XichLongEngine.mieng(e);
+        }
+        return origMieng ? origMieng.apply(GL, arguments) : null;
+      };
+
+      GL.trangThai = function (e) {
+        if (e && e.def && e.def.giaoLong && e.def.giaoLong.xichLong) {
+          return XichLongEngine.trangThai(e);
+        }
+        return origTrangThai ? origTrangThai.apply(GL, arguments) : null;
+      };
     }
   };
 })();

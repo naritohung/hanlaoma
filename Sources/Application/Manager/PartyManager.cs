@@ -51,6 +51,19 @@ namespace TuTien2D_Server.Application.Manager
         private readonly ConcurrentDictionary<string, PartyInvite> _invites = new();
         private readonly ConcurrentDictionary<string, HuyetDungeonRun> _huyetRunsByUid = new();
 
+        public PartyGroup GetPartyOf(string uid)
+        {
+            if (string.IsNullOrEmpty(uid)) return null;
+            foreach (var kv in _parties.Values)
+            {
+                lock (kv.MemberUids)
+                {
+                    if (kv.MemberUids.Contains(uid)) return kv;
+                }
+            }
+            return null;
+        }
+
         public void HandleParty(CharModel ch, JObject p)
         {
             if (ch == null || p == null) return;
@@ -183,6 +196,19 @@ namespace TuTien2D_Server.Application.Manager
                 case "leave_dungeon":
                     HandleLeaveDungeon(ch);
                     break;
+
+                case "tuyen":
+                    {
+                        string dId = string.IsNullOrWhiteSpace(dungeonId) ? "rung_mang_xa" : dungeonId.Trim();
+                        string dName = string.Equals(dId, "yen_lang_son", StringComparison.OrdinalIgnoreCase)
+                            ? "Yên Lãng Sơn"
+                            : string.Equals(dId, "hac_sat_giao", StringComparison.OrdinalIgnoreCase)
+                                ? "Hắc Sát Giáo"
+                                : "Huyết Xích Cấm Địa";
+                        ClientManager.Gi().SendMessageCharacter(Service.Toast($"[Chiêu Mộ] {ch.Name} đang chiêu mộ tổ đội vào {dName} tại Miếu Hoang!"));
+                        session.SendMessage(Service.Party(new { act = "notice", text = $"Đã đăng chiêu mộ tổ đội {dName}!" }));
+                        break;
+                    }
             }
         }
 
@@ -242,7 +268,18 @@ namespace TuTien2D_Server.Application.Manager
             var session = ch.Player?.Session;
             if (session == null) return;
 
-            string targetMap = string.IsNullOrWhiteSpace(dungeonId) ? "rung_mang_xa" : dungeonId.Trim();
+            string rawId = (dungeonId ?? "").Trim();
+            if (string.Equals(rawId, "yen_lang_son", StringComparison.OrdinalIgnoreCase))
+            {
+                PartyGroup ylParty = null;
+                if (!string.IsNullOrEmpty(ch.PartyId))
+                    _parties.TryGetValue(ch.PartyId, out ylParty);
+                Handlers.Character.YenLangHandler.HandleEnter(ch, ylParty);
+                if (ylParty != null) BroadcastPartyState(ylParty);
+                return;
+            }
+
+            string targetMap = string.IsNullOrWhiteSpace(rawId) ? "rung_mang_xa" : rawId;
             if (!string.Equals(targetMap, "rung_mang_xa", StringComparison.OrdinalIgnoreCase))
                 targetMap = "rung_mang_xa";
 
@@ -320,6 +357,12 @@ namespace TuTien2D_Server.Application.Manager
             var session = ch.Player?.Session;
             if (session == null) return;
 
+            if (Handlers.Character.YenLangHandler.IsYenLangMap(ch.MapId))
+            {
+                Handlers.Character.YenLangHandler.HandleHarvest(ch, propId);
+                return;
+            }
+
             if (!HuyetMaps.Contains(ch.MapId ?? ""))
             {
                 session.SendMessage(Service.Party(new { act = "huyet_thu_huy", why = "Chỉ có thể thu hoạch trong Huyết Xích Cấm Địa." }));
@@ -377,6 +420,11 @@ namespace TuTien2D_Server.Application.Manager
         private void HandleLeaveDungeon(CharModel ch)
         {
             if (ch == null) return;
+            if (Handlers.Character.YenLangHandler.IsYenLangMap(ch.MapId))
+            {
+                Handlers.Character.YenLangHandler.HandleLeave(ch);
+                return;
+            }
             if (_huyetRunsByUid.TryRemove(ch.Uid, out var run))
             {
                 lock (run.MemberUids) run.MemberUids.Remove(ch.Uid);
@@ -454,7 +502,8 @@ namespace TuTien2D_Server.Application.Manager
                     };
                 }).ToList();
             }
-            BroadcastPartyEvent(grp, new { act = "state", id = grp.Id, leader = grp.LeaderUid, members });
+            string activeRunId = Handlers.Character.YenLangHandler.GetActiveRunIdForParty(grp.Id, grp.LeaderUid);
+            BroadcastPartyEvent(grp, new { act = "state", id = grp.Id, partyId = grp.Id, leader = grp.LeaderUid, leaderId = grp.LeaderUid, activeRunId, members });
         }
 
         private void BroadcastPartyEvent(PartyGroup grp, object payload)

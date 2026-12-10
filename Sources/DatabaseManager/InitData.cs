@@ -16,6 +16,7 @@ namespace TuTien2D_Server.DatabaseManager
             VerifyMySqlConnection();
             GameTemplateDB.EnsureTablesAndSeed(fallback);
             GameTemplateDB.LoadAllIntoCache();
+            Application.Handlers.Character.HuyetMaCocHandler.RegisterTemplates();
         }
 
         private GameDataRoot ReadJsonSeed()

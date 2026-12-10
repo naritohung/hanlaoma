@@ -6181,10 +6181,19 @@ html.gfx-sieu-lo #quest-tracker.q-alert:not(.collapsed) #quest-open .q-stage > s
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .cbx-so > strong.nho { font-size: 14px; color: #d8c8a4; }
-.cbx-luot { display: flex; align-items: baseline; gap: 2px; }
+.cbx-luot { display: flex; align-items: center; gap: 3px; }
 .cbx-luot strong { font-size: 21px; line-height: 1.1; color: #fff1c8; font-variant-numeric: tabular-nums; }
 .cbx-luot strong.het { color: #ff9a84; }
 .cbx-luot span { font-size: 13px; color: #b9a983; }
+.cbx-hoi {
+  font-style: normal; font-size: 10.5px; font-weight: 600; line-height: 1.2;
+  padding: 2px 6px; margin-left: 4px; border-radius: 999px; white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: #d8c8a4; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(214, 173, 94, 0.28);
+}
+.cbx-hoi.dem {
+  color: #ffe39a; background: rgba(217, 154, 50, 0.16); border-color: rgba(242, 207, 124, 0.55);
+}
 .cbx-pip { display: flex; gap: 3px; }
 .cbx-pip i { flex: 1 1 0; max-width: 14px; height: 5px; border-radius: 2px; background: rgba(255, 255, 255, 0.09); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.5); }
 .cbx-pip i.con { background: linear-gradient(180deg, #ffe39a, #d99a32); box-shadow: 0 0 4px rgba(255, 200, 90, 0.5); }

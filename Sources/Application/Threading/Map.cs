@@ -19,7 +19,8 @@ namespace TuTien2D_Server.Application.Threading
 
         public bool IsPrivateSolo =>
             string.Equals(Template.Id, "vuon_ca_nhan", StringComparison.OrdinalIgnoreCase)
-            || string.Equals(Template.Id, "tam_canh", StringComparison.OrdinalIgnoreCase);
+            || string.Equals(Template.Id, "tam_canh", StringComparison.OrdinalIgnoreCase)
+            || string.Equals(Template.Id, "chien_bang_dai", StringComparison.OrdinalIgnoreCase);
 
         public Map(MapTemplate template, int zoneCount)
         {

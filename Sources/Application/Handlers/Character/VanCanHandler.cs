@@ -1281,6 +1281,13 @@ namespace TuTien2D_Server.Application.Handlers.Character
             bool isPhoRecord = !isNewPho && s.Weight > prevBest;
             if (s.Weight > prevBest) nguPho[fish.Id] = s.Weight;
 
+            // GĐ 29: Ghi nhận câu được cá >= 1 vạn cân (10.000 cân) và tự kiểm tra tiến độ nhiệm vụ
+            if (s.Weight >= 10_000)
+            {
+                flags["ca_van_can"] = true;
+                QuestHandler.TryAutoAdvance(ch);
+            }
+
             // Danh hiệu Côn Bằng Khách nếu câu được cá >= 150.000 cân
             if (s.Weight >= 150_000)
             {

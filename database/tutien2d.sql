@@ -251,3 +251,47 @@ CREATE TABLE IF NOT EXISTS `game_forge_recipes` (
 INSERT IGNORE INTO `giftcodes` (`code`, `stones`, `exp`, `items_json`, `max_uses`, `active`) VALUES
   ('TUTIENBEAR', 500, 300, '{}', 99999, 1),
   ('TANTHU', 200, 100, '{}', 99999, 1);
+
+-- ============================================================================
+-- Tán Tu Chiến Bảng (9 nhánh hệ tu, chốt thưởng 22:00 hàng ngày)
+-- ============================================================================
+CREATE TABLE IF NOT EXISTS `chienbang_boards` (
+  `nhanh` VARCHAR(16) NOT NULL,
+  `hang` INT NOT NULL,
+  `user_id` INT DEFAULT NULL,
+  `bot_index` INT NOT NULL DEFAULT -1,
+  `name` VARCHAR(64) NOT NULL,
+  `realm_id` VARCHAR(32) NOT NULL DEFAULT 'luyen_khi_1',
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`nhanh`, `hang`),
+  KEY `idx_cb_user` (`user_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `chienbang_history` (
+  `id` INT NOT NULL AUTO_INCREMENT,
+  `nhanh` VARCHAR(16) NOT NULL,
+  `ngay` INT NOT NULL,
+  `user_id` INT DEFAULT NULL,
+  `name` VARCHAR(64) NOT NULL,
+  `la_nguoi` TINYINT(1) NOT NULL DEFAULT 0,
+  `settled_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_cb_hist` (`nhanh`, `ngay`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `chienbang_rewards` (
+  `id` INT NOT NULL AUTO_INCREMENT,
+  `user_id` INT NOT NULL,
+  `ngay` INT NOT NULL,
+  `nhanh` VARCHAR(16) NOT NULL,
+  `hang` INT NOT NULL,
+  `stones` INT NOT NULL DEFAULT 0,
+  `items_json` TEXT DEFAULT NULL,
+  `title_id` VARCHAR(64) DEFAULT NULL,
+  `title_until_ms` BIGINT NOT NULL DEFAULT 0,
+  `claimed` TINYINT(1) NOT NULL DEFAULT 0,
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_cb_rw` (`user_id`, `ngay`),
+  KEY `idx_cb_rw_claim` (`user_id`, `claimed`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -46,7 +46,7 @@ namespace TuTien2D_Server.Application.Handlers.Character
             }
 
             // Kiểm tra tốc độ di chuyển hợp lệ trên Server (chừa biên độ đủ rộng cho lag mạng, chiêu lướt, hoạt cảnh)
-            if (ch.LastMoveAtMs > 0 && (now - ch.LastMapJoinAtMs) >= 2500)
+            if (AntiCheatDB.Enabled && ch.LastMoveAtMs > 0 && (now - ch.LastMapJoinAtMs) >= 2500)
             {
                 double dtSec = Math.Clamp((now - ch.LastMoveAtMs) / 1000.0, 0.08, 2.0);
                 double baseSpeed = Math.Max(75, rules.PlayerSpeed) * Math.Max(1.6, rules.RunMult);
@@ -142,7 +142,7 @@ namespace TuTien2D_Server.Application.Handlers.Character
             bool isAdmin = ch.Player?.IsAdmin == true;
 
             int? destX = null, destY = null;
-            if (!isAdmin && !isPersonalGardenShortcut)
+            if (AntiCheatDB.Enabled && !isAdmin && !isPersonalGardenShortcut)
             {
                 if (matchingPortals == null || matchingPortals.Count == 0)
                 {

@@ -13,6 +13,7 @@
     "auto-save-sec": 20,
     "allow-guest": true,
     "enable-captcha": false,
+    "anti-cheat": true,
     "jwt-secret": "CHANGE_ME_TO_A_STRONG_SECRET_KEY"
   },
   "database": {

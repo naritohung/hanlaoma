@@ -85,6 +85,7 @@ namespace TuTien2D_Server.Model.Character
         public string PartyId { get; set; }
         public bool Dirty { get; set; }
         public long LastSaveMs { get; set; }
+        public bool AutoOn { get; set; }
 
         public Character()
         {
@@ -116,6 +117,21 @@ namespace TuTien2D_Server.Model.Character
             MpMax = Math.Max(0, realm.MpMax + mpBonus);
             SpMax = Math.Max(20, realm.SpMax + spBonus);
             BpMax = Math.Max(20, realm.BpMax + bpBonus);
+
+            // Đạo Tính bị động từ Tín Vật 8 Phái (khớp ChinhDao.DAO_TINH phía client)
+            string curDao = Application.Handlers.Character.FeatureHandler.DetectCurrentDao(this);
+            if (curDao == "the")
+            {
+                // Thể Tu — Trấn Thân Thiết Hoàn (Kim Thân): Khí Huyết +3%, Giáp +3%
+                HpMax = (int)Math.Round(HpMax * 1.03);
+                BpMax = (int)Math.Round(BpMax * 1.03);
+            }
+            else if (curDao == "nho")
+            {
+                // Nho Tu — Văn Khúc Thư (Văn Khí): Linh Lực +20%, Thần Thức +20%
+                MpMax = (int)Math.Round(MpMax * 1.20);
+                SpMax = (int)Math.Round(SpMax * 1.20);
+            }
             if (refill || Hp <= 0)
             {
                 Hp = HpMax;

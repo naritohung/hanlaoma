@@ -55,6 +55,7 @@ namespace TuTien2D_Server.Application.Threading
             UserDB.ResetAllOnline();
             MapManager.Gi().InitMaps();
             SectManager.Gi().LoadAll();
+            Handlers.Character.ChienBangHandler.Init();
             BangXepHang = new BXHRunTime();
             BangXepHang.Start();
             BossRun = new BossRunTime();

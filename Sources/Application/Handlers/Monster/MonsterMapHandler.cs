@@ -16,10 +16,24 @@ namespace TuTien2D_Server.Application.Handlers.Monster
     public class MonsterMapHandler
     {
         private readonly Zone _zone;
+        private int _xsgNormalKills;
+        private int _tqNormalKills;
 
         public MonsterMapHandler(Zone zone)
         {
             _zone = zone;
+        }
+
+        private static bool SupportsBienDi(string type) =>
+            string.Equals(type, "xuyen_son_giap", StringComparison.OrdinalIgnoreCase)
+            || string.Equals(type, "thach_quy", StringComparison.OrdinalIgnoreCase);
+
+        private static void ApplyBienDiStats(MonsterMap mob, bool isBienDi)
+        {
+            mob.BienDi = isBienDi && SupportsBienDi(mob.Type);
+            int baseHp = Math.Max(5, mob.Template?.Hp ?? 50);
+            mob.HpMax = mob.BienDi ? Math.Max(50, baseHp * 20) : baseHp;
+            mob.Hp = mob.HpMax;
         }
 
         public void InitMonsters()
@@ -32,6 +46,15 @@ namespace TuTien2D_Server.Application.Handlers.Monster
                     return;
                 // Tam Lộ Tranh Phong tự quản lý trụ, nhà chính, wave lính & bãi rừng
                 if (string.Equals(_zone.Map.Id, "tam_lo", StringComparison.OrdinalIgnoreCase))
+                    return;
+                // Yên Lãng Sơn tự quản lý 24 quái theo từng lượt phó bản
+                if (Character.YenLangHandler.IsYenLangMap(_zone.Map.Id))
+                    return;
+                // Bí Cảnh Lãm Làng tự quản lý quái Song Tuyến & Tà Soái Hoàng Cửu Bảo
+                if (Character.LamLangHandler.IsLamLangMap(_zone.Map.Id))
+                    return;
+                // Bí Cảnh Huyết Ma Cốc tự quản lý 4 khu vực & Boss Huyết Cổ Ma
+                if (Character.HuyetMaCocHandler.IsHuyetMaCocMap(_zone.Map.Id))
                     return;
 
                 int tile = Cache.Gi().TileSize;
@@ -94,6 +117,10 @@ namespace TuTien2D_Server.Application.Handlers.Monster
                 if (owner != null && (owner.SaveData.Value<int?>("stage") ?? 0) < 11)
                     return true;
             }
+            if (Character.YenLangHandler.IsMonsterLocked(_zone, mob))
+                return true;
+            if (Character.HuyetMaCocHandler.IsMonsterLocked(_zone, mob))
+                return true;
             return false;
         }
 
@@ -114,14 +141,16 @@ namespace TuTien2D_Server.Application.Handlers.Monster
             {
                 foreach (var mob in _zone.Monsters)
                 {
-                    if (mob.TamLoTeam.HasValue) continue;
+                    if (mob.TamLoTeam.HasValue || mob.IsEscortCart) continue;
                     if (IsMonsterLockedForZone(mob)) continue;
                     if (mob.Dead)
                     {
-                        if (mob.RespawnAtMs > 0 && nowMs >= mob.RespawnAtMs)
+                        if (mob.RespawnAtMs > 0 && mob.RespawnAtMs < long.MaxValue && nowMs >= mob.RespawnAtMs)
                         {
+                            bool spawnBienDi = mob.PendingBienDi && SupportsBienDi(mob.Type);
+                            mob.PendingBienDi = false;
                             mob.Dead = false;
-                            mob.Hp = mob.HpMax;
+                            ApplyBienDiStats(mob, spawnBienDi);
                             mob.X = mob.HomeX;
                             mob.Y = mob.HomeY;
                             mob.TargetX = mob.HomeX;
@@ -130,13 +159,29 @@ namespace TuTien2D_Server.Application.Handlers.Monster
                             mob.ResetSkillState();
                             mob.AggroUid = null;
                             _zone.ZoneHandler.Broadcast(Service.Spawn(mob));
+                            if (mob.BienDi)
+                            {
+                                string notice = string.Equals(mob.Type, "xuyen_son_giap", StringComparison.OrdinalIgnoreCase)
+                                    ? "⚠ Xuyên Sơn Giáp · Biến Dị (vảy đỏ tía) vừa xuất hiện tại Bãi Đá Hang Gió!"
+                                    : $"⚠ Thạch Quy · Biến Dị vừa xuất hiện tại Miếu Ông Trường Con ( khu {_zone.Id} )!";
+                                _zone.ZoneHandler.Broadcast(Service.Toast(notice));
+                            }
                         }
+                        continue;
+                    }
+
+                    // Quái bất động (Trấn Sơn Bia, trụ...) không di chuyển hay rượt đuổi
+                    if (mob.Template.Speed <= 0)
+                    {
+                        mob.State = "idle";
                         continue;
                     }
 
                     // Tìm mục tiêu đuổi đánh nếu bị đánh hoặc có aggro
                     bool isTrueBoss = BossSkillEngine.IsTrueBoss(mob.Type);
-                    double leashR = isTrueBoss ? 640.0 : 360.0;
+                    bool isXichLong = string.Equals(mob.Type, "than_thu_xich_long", StringComparison.OrdinalIgnoreCase);
+                    // Thần Thú Xích Long chỉ bảo vệ và tấn công quanh khu vực đài Long Uyên (không đuổi hay đánh lan ra cả bản đồ!)
+                    double leashR = isXichLong ? 245.0 : (isTrueBoss ? 640.0 : 360.0);
                     CharModel chase = null;
                     if (!string.IsNullOrEmpty(mob.AggroUid))
                     {
@@ -149,8 +194,16 @@ namespace TuTien2D_Server.Application.Handlers.Monster
                     }
                     else if (mob.Template.Aggro > 0 && players.Length > 0)
                     {
-                        double aggroR2 = Math.Pow(Math.Max(isTrueBoss ? 140 : 64, mob.Template.Aggro), 2);
-                        chase = players.FirstOrDefault(p => DistSq(mob.X, mob.Y, p.X, p.Y) <= aggroR2);
+                        if (isXichLong)
+                        {
+                            const double xlAggroR2 = 215.0 * 215.0;
+                            chase = players.FirstOrDefault(p => DistSq(mob.HomeX, mob.HomeY, p.X, p.Y) <= xlAggroR2);
+                        }
+                        else
+                        {
+                            double aggroR2 = Math.Pow(Math.Max(isTrueBoss ? 140 : 64, mob.Template.Aggro), 2);
+                            chase = players.FirstOrDefault(p => DistSq(mob.X, mob.Y, p.X, p.Y) <= aggroR2);
+                        }
                         if (chase != null) mob.AggroUid = chase.Uid;
                     }
 
@@ -177,7 +230,7 @@ namespace TuTien2D_Server.Application.Handlers.Monster
                                 BossSkillEngine.OnBasicAttackStrike(_zone, mob, chase);
                                 if (dist <= hitRange + 28.0)
                                 {
-                                    int dmg = Math.Max(1, mob.Template.ContactDmg);
+                                    int dmg = Math.Max(1, mob.Template.ContactDmg * (mob.BienDi ? 5 : 1));
                                     chase.CharacterHandler.TakeDamage(dmg, mob.Id);
                                 }
                             }
@@ -212,8 +265,22 @@ namespace TuTien2D_Server.Application.Handlers.Monster
                             }
 
                             double step = Math.Min(dist, Math.Max(24, mob.Template.Speed) * dtSec);
-                            mob.X += dx / dist * step;
-                            mob.Y += dy / dist * step;
+                            double nextX = mob.X + dx / dist * step;
+                            double nextY = mob.Y + dy / dist * step;
+                            if (isXichLong)
+                            {
+                                // Giữ Thần Thú Xích Long luôn bám trên đài đá Long Uyên (<= 155px tính từ tâm đài)
+                                double hdx = nextX - mob.HomeX;
+                                double hdy = nextY - mob.HomeY;
+                                double hdist = Math.Sqrt(hdx * hdx + hdy * hdy);
+                                if (hdist > 155.0)
+                                {
+                                    nextX = mob.HomeX + hdx / hdist * 155.0;
+                                    nextY = mob.HomeY + hdy / hdist * 155.0;
+                                }
+                            }
+                            mob.X = nextX;
+                            mob.Y = nextY;
                             if (Math.Abs(dx) > 0.5) mob.Dir = dx >= 0 ? 1 : -1;
                             // Client Enemy.draw dùng "chase" để chạy animation run!
                             mob.State = "chase";
@@ -265,16 +332,33 @@ namespace TuTien2D_Server.Application.Handlers.Monster
         public void DamageMonster(CharModel attacker, MonsterMap mob, int dmg)
         {
             if (attacker == null || mob == null || mob.Dead || IsMonsterLockedForZone(mob)) return;
+            if (mob.IsEscortCart)
+            {
+                if (string.Equals(mob.EscortOwnerUid, attacker.Uid, StringComparison.Ordinal)) return;
+                if (Character.WorldActivityHandler.IsEscortSafeMap(_zone.Map.Id)) return;
+            }
             dmg = Math.Max(1, dmg);
+            dmg = Character.YenLangHandler.ModifyDamage(_zone, attacker, mob, dmg);
+            dmg = Character.LamLangHandler.ModifyDamage(_zone, attacker, mob, dmg);
+            dmg = Character.HuyetMaCocHandler.ModifyDamage(_zone, attacker, mob, dmg);
 
             bool killed = false;
             System.Collections.Generic.List<string> contributorUids = null;
             lock (_zone.Monsters)
             {
                 if (mob.Dead) return;
+                long nowMs = ServerUtils.CurrentTimeMillis();
                 // BossTactics: khi Boss đang SƠ HỞ sau khi trượt chiêu lớn -> nhận +25% sát thương!
-                if (mob.CtRecoverEndMs > ServerUtils.CurrentTimeMillis())
+                if (mob.CtRecoverEndMs > nowMs)
                     dmg = (int)Math.Round(dmg * 1.25);
+                // Tà Soái Hoàng Cửu Bảo: khóa mốc máu chuyển 3 giai đoạn (70% -> GĐ 2, 30% -> GĐ 3 Cuồng Nộ) không bị burst xuyên pha!
+                dmg = BossSkillEngine.ClampHoangCuuBaoPhaseDamage(_zone, mob, dmg, nowMs);
+                if (dmg <= 0)
+                {
+                    mob.AggroUid = attacker.Uid;
+                    mob.Damagers.Add(attacker.Uid);
+                    return;
+                }
                 mob.Hp -= dmg;
                 mob.AggroUid = attacker.Uid;
                 mob.Damagers.Add(attacker.Uid);
@@ -286,9 +370,69 @@ namespace TuTien2D_Server.Application.Handlers.Monster
                     contributorUids = new System.Collections.Generic.List<string>(mob.Damagers);
                     mob.ResetSkillState();
                     mob.AggroUid = null;
+                    bool noRespawn = mob.Template.RespawnSec <= 0
+                        && (Character.YenLangHandler.IsYenLangMap(_zone.Map?.Id) || Character.LamLangHandler.IsLamLangMap(_zone.Map?.Id) || Character.HuyetMaCocHandler.IsHuyetMaCocMap(_zone.Map?.Id));
                     int respawnSec = Math.Clamp(mob.Template.RespawnSec, 5, 120);
-                    mob.RespawnAtMs = ServerUtils.CurrentTimeMillis() + respawnSec * 1000L;
+                    mob.RespawnAtMs = noRespawn ? long.MaxValue : nowMs + respawnSec * 1000L;
+
+                    string thienDaoAnnounce = null;
+                    string zoneProgressToast = null;
+
+                    // Logic xuất hiện Quái Biến Dị:
+                    // - Xuyên Sơn Giáp (GĐ 28): đánh nhiều con thường tăng dần tỉ lệ xuất hiện Biến Dị (sau 3s)
+                    // - Thạch Quy (GĐ 36): giết đủ 150 con thường trong khu -> Thiên Đạo báo trước 20 giây rồi xuất hiện 1 con Thạch Quy Biến Dị!
+                    if (!noRespawn && SupportsBienDi(mob.Type))
+                    {
+                        if (mob.BienDi)
+                        {
+                            mob.PendingBienDi = false;
+                        }
+                        else if (string.Equals(mob.Type, "xuyen_son_giap", StringComparison.OrdinalIgnoreCase))
+                        {
+                            int aliveOrPending = _zone.Monsters.Count(m =>
+                                string.Equals(m.Type, mob.Type, StringComparison.OrdinalIgnoreCase)
+                                && ((!m.Dead && m.BienDi) || m.PendingBienDi));
+                            int streak = ++_xsgNormalKills;
+                            int chancePct = Math.Min(100, 10 + streak * 12);
+                            if (aliveOrPending < 2 && ServerUtils.RandomNumber(0, 100) < chancePct)
+                            {
+                                mob.PendingBienDi = true;
+                                mob.RespawnAtMs = nowMs + 3000L;
+                                _xsgNormalKills = 0;
+                            }
+                        }
+                        else if (string.Equals(mob.Type, "thach_quy", StringComparison.OrdinalIgnoreCase))
+                        {
+                            _tqNormalKills++;
+                            if (_tqNormalKills >= 150)
+                            {
+                                _tqNormalKills = 0;
+                                mob.PendingBienDi = true;
+                                mob.RespawnAtMs = nowMs + 20_000L; // Xuất hiện sau đúng 20 giây!
+                                thienDaoAnnounce = $"Một Con Thạch Quy Biến Dị Sẽ Xuất Hiện tại Miếu Ông Trường Con ( khu {_zone.Id} ) sau 20 giây nữa";
+                            }
+                            else if (_tqNormalKills == 50 || _tqNormalKills == 100 || _tqNormalKills == 140)
+                            {
+                                zoneProgressToast = $"Yêu khí Thạch Quy tại khu {_zone.Id} đang tụ lại ({_tqNormalKills}/150)...";
+                            }
+                        }
+                    }
+
                     killed = true;
+                    if (!string.IsNullOrEmpty(thienDaoAnnounce))
+                    {
+                        string msg = thienDaoAnnounce;
+                        System.Threading.Tasks.Task.Run(() =>
+                        {
+                            Manager.ClientManager.Gi().SendMessageCharacter(Service.WorldChat("SYSTEM", "Thiên Đạo", msg));
+                            Manager.ClientManager.Gi().SendMessageCharacter(Service.Toast($"[Thiên Đạo] {msg}"));
+                        });
+                    }
+                    else if (!string.IsNullOrEmpty(zoneProgressToast))
+                    {
+                        string zmsg = zoneProgressToast;
+                        System.Threading.Tasks.Task.Run(() => _zone.ZoneHandler.Broadcast(Service.Toast(zmsg)));
+                    }
                 }
             }
 
@@ -299,8 +443,17 @@ namespace TuTien2D_Server.Application.Handlers.Monster
 
             if (killed)
             {
-                int expGain = Math.Max(1, mob.Template.Exp) * DatabaseManager.Manager.gI().ExpUp;
-                int stoneGain = Math.Max(1, mob.Template.Level) * DatabaseManager.Manager.gI().StoneUp;
+                if (mob.IsEscortCart)
+                {
+                    Character.WorldActivityHandler.OnEscortCartDestroyed(mob, attacker);
+                    return;
+                }
+                int expMul = mob.BienDi ? 5 : 1;
+                int stoneMul = mob.BienDi
+                    ? (string.Equals(mob.Type, "thach_quy", StringComparison.OrdinalIgnoreCase) ? 8 : 5)
+                    : 1;
+                int expGain = Math.Max(1, mob.Template.Exp * expMul) * DatabaseManager.Manager.gI().ExpUp;
+                int stoneGain = Math.Max(1, mob.Template.Level * stoneMul) * DatabaseManager.Manager.gI().StoneUp;
                 attacker.CharacterHandler.OnKillMonster(mob, expGain, stoneGain);
 
                 // Chia công nhiệm vụ & chìa khóa hang động cho tất cả người chơi cùng góp sức đánh Boss/Quái đặc biệt!
@@ -317,6 +470,9 @@ namespace TuTien2D_Server.Application.Handlers.Monster
                 }
 
                 _zone.ZoneHandler.Broadcast(Service.Kill(mob.Id, attacker.Uid, expGain));
+                Character.YenLangHandler.OnMonsterKilled(_zone, attacker, mob);
+                Character.LamLangHandler.OnMonsterKilled(_zone, attacker, mob);
+                Character.HuyetMaCocHandler.OnMonsterKilled(_zone, attacker, mob);
 
                 // Tỉ lệ rơi vật phẩm mặt đất
                 if (ServerUtils.RandomNumber(0, 100) < 35)

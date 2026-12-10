@@ -7,6 +7,7 @@ using TuTien2D_Server.Application.Handlers.Item;
 using TuTien2D_Server.Application.IO;
 using TuTien2D_Server.Application.Main;
 using TuTien2D_Server.Application.Manager;
+using TuTien2D_Server.DatabaseManager;
 using TuTien2D_Server.Model.Map;
 using CharModel = TuTien2D_Server.Model.Character.Character;
 
@@ -307,11 +308,12 @@ namespace TuTien2D_Server.Application.Handlers.Character
             }
 
             string rewardItem = chest.Kind == "lan"
-                ? "pha_canh_dan"
+                ? "van_hoang_huyet_lan"
                 : CHEST_REWARDS[ServerUtils.RandomNumber(0, CHEST_REWARDS.Length)];
             int lt = chest.Kind == "lan" ? 800 : chest.Tier * 200;
             ch.Stones += lt;
             AddBagItem(ch, rewardItem, 1);
+            QuestHandler.TryAutoAdvance(ch);
             ch.Dirty = true;
             ch.CharacterHandler.PushState("ct_mo");
 
@@ -319,7 +321,8 @@ namespace TuTien2D_Server.Application.Handlers.Character
 
             var zone = MapManager.Gi().GetZone(MAP_FIGHT, m.ZoneId);
             zone?.ZoneHandler.Broadcast(new Message("chientruong", new { act = "moXong", id = chest.Id, uid = ch.Uid, qua = rewardItem, lt }));
-            ch.CharacterHandler.SendMessage(Service.Ack(rid, true, toast: $"Mở {(chest.Kind == "lan" ? "Huyết Lan" : "Bảo Rương")} nhận {rewardItem} & +{lt} Linh Thạch!"));
+            string itemDisplay = Cache.Gi().Items.TryGetValue(rewardItem, out var rTpl) ? rTpl.Name : rewardItem;
+            ch.CharacterHandler.SendMessage(Service.Ack(rid, true, toast: $"Mở {(chest.Kind == "lan" ? "Huyết Lan" : "Bảo Rương")} nhận {itemDisplay} & +{lt} Linh Thạch!"));
         }
 
         public static void TickZone(Zone zone, long nowMs, double dtSec)
@@ -409,6 +412,8 @@ namespace TuTien2D_Server.Application.Handlers.Character
             int lt = p.Rank == 1 ? 5000 : p.Rank <= 3 ? 2500 : 800;
             ch.Stones += lt;
             if (p.Rank == 1) AddBagItem(ch, "ruong_phi_hanh", 1);
+            if (p.Rank <= 3) AddBagItem(ch, "van_hoang_huyet_lan", 1);
+            QuestHandler.TryAutoAdvance(ch);
             ch.Dirty = true;
             ch.CharacterHandler.PushState("ct_ket");
             _bxh.AddOrUpdate(ch.Uid, Math.Max(10, 60 - p.Rank * 5), (_, old) => old + Math.Max(10, 60 - p.Rank * 5));

@@ -32,8 +32,15 @@ namespace TuTien2D_Server.Application.Handlers.Character
 
         public void PushState(string reason = "sync", string act = null)
         {
+            if (QuestHandler.TryAutoAdvance(_ch) > 0)
+                _ch.Dirty = true;
             _ch.SyncFieldsToSaveData();
             SendMessage(Service.State(_ch.SaveData, reason, act));
+            if (reason != "integrity" && reason != "hon_thinh" && reason != "hon_luyen" && reason != "hon_travat" && reason != "doi_dao")
+            {
+                if (!string.IsNullOrEmpty(FeatureHandler.DetectCurrentDao(_ch)))
+                    FeatureHandler.PushHonState(_ch);
+            }
         }
 
         public void HandleAttack(string targetId) => SkillHandler.HandleBasicAttack(_ch, targetId);
@@ -63,6 +70,20 @@ namespace TuTien2D_Server.Application.Handlers.Character
         {
             if (_ch.Downed) return;
             dmg = Math.Max(1, dmg);
+
+            // Đạo Tính phòng thủ: Thiền Tu (Từ Bi) kháng 15% sát thương; Thể Tu (Kim Thân) phản 2% sát thương
+            string curDao = FeatureHandler.DetectCurrentDao(_ch);
+            if (curDao == "thien")
+            {
+                dmg = Math.Max(1, (int)Math.Round(dmg * 0.85));
+            }
+            else if (curDao == "the" && !string.IsNullOrEmpty(attackerId) && _ch.Zone != null)
+            {
+                int reflect = Math.Max(1, (int)Math.Round(dmg * 0.02));
+                var atkMob = _ch.Zone.MonsterHandler.GetMonster(attackerId);
+                if (atkMob != null && !atkMob.Dead)
+                    _ch.Zone.MonsterHandler.DamageMonster(_ch, atkMob, reflect);
+            }
 
             // 1. Hấp thụ bằng Hộ Thuẫn Phù trước
             long now = ServerUtils.CurrentTimeMillis();
@@ -94,7 +115,12 @@ namespace TuTien2D_Server.Application.Handlers.Character
                     SendMessage(Service.DoSat(new { act = "end", why = "downed" }));
                 }
                 DuelManager.Gi().OnKnockDown(_ch);
-                SendMessage(Service.Down(leftSec: 30, lostExp: 0));
+                if (!ChienBangHandler.IsChienBangMap(_ch.MapId)
+                    && !DaiPhuDuelHandler.IsPlayerInMatch(_ch.Uid)
+                    && !TournamentHandler.IsPlayerInDaiHoiMatch(_ch.Uid))
+                {
+                    SendMessage(Service.Down(leftSec: 30, lostExp: 0));
+                }
             }
         }
 
@@ -154,7 +180,11 @@ namespace TuTien2D_Server.Application.Handlers.Character
                 ["luyen_khi_10"] = ("pha_canh_dan", 2),
                 ["luyen_khi_11"] = ("pha_canh_dan", 2),
                 ["luyen_khi_12"] = ("pha_canh_dan", 3),
-                ["luyen_khi_13"] = ("truc_co_dan", 1)
+                ["luyen_khi_13"] = ("truc_co_dan", 1),
+                ["truc_co_1"]    = ("ngung_nguyen_dan", 1),
+                ["truc_co_2"]    = ("dinh_co_dan", 1),
+                ["truc_co_3"]    = ("hang_tran_dan", 1),
+                ["gia_dan"]      = ("hang_tran_dan", 1)
             };
 
         // Khớp chính xác questStage trong bảng BREAKTHROUGH của client (ngăn nhảy cóc giai đoạn nhiệm vụ!)
@@ -222,6 +252,8 @@ namespace TuTien2D_Server.Application.Handlers.Character
             // Kiểm tra và tiêu thụ đan dược phá quan khớp 100% bảng BREAKTHROUGH của client & hướng dẫn bản gốc
             if (BreakthroughPills.TryGetValue(_ch.RealmId ?? "", out var pill))
             {
+                bool needLinhChi = string.Equals(_ch.RealmId, "truc_co_3", StringComparison.OrdinalIgnoreCase)
+                                   || string.Equals(_ch.RealmId, "gia_dan", StringComparison.OrdinalIgnoreCase);
                 lock (_ch.InventoryLock)
                 {
                     var bag = ItemHandler.EnsureObj(_ch.SaveData, "bag");
@@ -235,10 +267,15 @@ namespace TuTien2D_Server.Application.Handlers.Character
                             return;
                         }
                     }
-                    else
+                    if (needLinhChi && ItemHandler.GetBagCount(bag, "van_nien_linh_chi") < 1 && !isAdmin)
                     {
-                        ItemHandler.ConsumeBagItem(_ch, pill.ItemId, pill.Qty, consumeBoundFirst: true);
+                        if (rid > 0) SendMessage(Service.Ack(rid, false, "Cần 1 Vạn Niên Linh Chi để phá quan Kết Đan."));
+                        return;
                     }
+                    if (have >= pill.Qty)
+                        ItemHandler.ConsumeBagItem(_ch, pill.ItemId, pill.Qty, consumeBoundFirst: true);
+                    if (needLinhChi && ItemHandler.GetBagCount(bag, "van_nien_linh_chi") >= 1)
+                        ItemHandler.ConsumeBagItem(_ch, "van_nien_linh_chi", 1, consumeBoundFirst: true);
                 }
             }
 
@@ -455,13 +492,13 @@ namespace TuTien2D_Server.Application.Handlers.Character
                     ItemHandler.HandleTalismanBuy(_ch, rid, args.Value<string>("id") ?? args.Value<string>("itemId"), args.Value<int?>("n") ?? 1);
                     return;
                 case "talisman.use":
-                    ItemHandler.HandleTalismanUse(_ch, rid, args.Value<string>("itemId"));
+                    ItemHandler.HandleTalismanUse(_ch, rid, args);
                     return;
                 case "dao.muaDan":
-                    ItemHandler.HandleBuyFixedItem(_ch, rid, "thanh_tam_dan", 80, args.Value<int?>("n") ?? 1, "Thanh Tâm Đan");
+                    ItemHandler.HandleBuyFixedItem(_ch, rid, "chuyen_dao_dan", 30_000, args.Value<int?>("n") ?? 1, "Chuyển Đạo Đan", isBound: false);
                     return;
                 case "vetnut.muaVe":
-                    ItemHandler.HandleBuyFixedItem(_ch, rid, "ve_vet_nut", 120, args.Value<int?>("n") ?? 1, "Vé Vết Nứt");
+                    ItemHandler.HandleBuyFixedItem(_ch, rid, "hu_khong_lenh", 300, args.Value<int?>("n") ?? 1, "Hư Không Lệnh", isBound: true);
                     return;
                 case "brew":
                     ItemHandler.HandleBrew(_ch, rid, args.Value<string>("recipeId") ?? args.Value<string>("id"));
@@ -496,13 +533,15 @@ namespace TuTien2D_Server.Application.Handlers.Character
                 case "xichma.buy":
                     ItemHandler.HandleShopBuyGeneric(_ch, rid, args.Value<string>("itemId") ?? args.Value<string>("id") ?? "bi_tich_xich_ma_hoa_than", 1);
                     return;
+                case "formation.buy":
+                    ItemHandler.HandleFormationBuy(_ch, rid, args.Value<string>("id") ?? args.Value<string>("formationId") ?? args.Value<string>("itemId"));
+                    return;
                 case "doctu.mua":
                 case "hophoan.mua":
                 case "huyettu.mua":
                 case "nhotu.mua":
                 case "thetu.mua":
                 case "thientu.mua":
-                case "formation.buy":
                 case "sectskill.buy":
                     ItemHandler.HandleShopBuyGeneric(_ch, rid, args.Value<string>("itemId") ?? args.Value<string>("id"), args.Value<int?>("n") ?? 1);
                     return;
@@ -561,9 +600,15 @@ namespace TuTien2D_Server.Application.Handlers.Character
                         return;
                     }
 
+                // === Bật/tắt chế độ Tự Động (Auto) kích hoạt bầy 8 Tín Vật Phái ===
+                case "hon.tuDong":
+                    _ch.AutoOn = (args.Value<int?>("bat") ?? 0) != 0;
+                    HonBayHandler.OnToggleAuto(_ch);
+                    SendMessage(Service.Ack(rid, true));
+                    return;
+
                 // === Trạng thái UI an toàn ===
                 case "ui.mo":
-                case "hon.tuDong":
                 case "skill.select":
                 case "skill.biDong":
                     SendMessage(Service.Ack(rid, true));
@@ -717,6 +762,13 @@ namespace TuTien2D_Server.Application.Handlers.Character
                 SendMessage(Service.Ack(rid, false, "Đứng lại gần hơn để nhặt."));
                 return;
             }
+            if (loot.ItemId == "thach_giap_tinh_hach"
+                && !string.IsNullOrEmpty(loot.OwnerUid)
+                && !string.Equals(loot.OwnerUid, _ch.Uid, StringComparison.Ordinal))
+            {
+                SendMessage(Service.Ack(rid, false, "Đây là Chìa Khoá Hang Động của đạo hữu khác."));
+                return;
+            }
             if (!_ch.Zone.Loots.TryRemove(lootId, out loot))
             {
                 SendMessage(Service.Ack(rid, false, "Đã có người khác nhặt trước."));
@@ -732,6 +784,10 @@ namespace TuTien2D_Server.Application.Handlers.Character
                 _ch.Zone.Loots[lootId] = loot;
                 SendMessage(Service.Ack(rid, false, "Túi đồ đã đầy."));
                 return;
+            }
+            if (loot.ItemId == "thach_giap_tinh_hach")
+            {
+                SendMessage(Service.Toast("Đã nhặt Chìa Khoá Hang Động (Thạch Giáp Tinh Hạch)! Tới mở Linh Dược Rương cuối hang."));
             }
             QuestHandler.TryAutoAdvance(_ch);
             _ch.Dirty = true;

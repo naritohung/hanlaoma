@@ -39,8 +39,8 @@ namespace TuTien2D_Server.Application.Handlers.Character
 
         private static readonly string[] DaoCoreItems =
         {
-            "kiem_hap", "van_hon_phien", "kim_cuong_hoan", "huyet_tam_chau",
-            "co_thu_quyen", "niem_chau", "hoan_huyet_ket", "van_doc_ho_lo"
+            "kiem_hap", "hon_phien", "thiet_hoan", "van_khuc_thu",
+            "bo_de_niem_chau", "hong_loan_ket", "huyet_phach_chau", "van_doc_ho_lo"
         };
 
         private static readonly Dictionary<string, string> ValidBiTichSkillMap = new(StringComparer.OrdinalIgnoreCase)
@@ -61,7 +61,7 @@ namespace TuTien2D_Server.Application.Handlers.Character
         private static readonly HashSet<string> HumanMobTypes = new(StringComparer.OrdinalIgnoreCase)
         {
             "tieu_phu", "thuong_nhan", "tieu_su", "son_tac", "kiep_tac", "nong_phu",
-            "chap_phap_tuan_ve", "phuc_kich_ta_tu", "hac_y_ta_tu_1", "hac_y_ta_tu_2"
+            "chap_phap_tuan_ve", "phuc_kich_ta_tu", "hac_y_ta_tu_1", "hac_y_ta_tu_2", "hac_y_ta_tu_3"
         };
 
         private static bool IsHumanMob(string type) =>
@@ -70,25 +70,52 @@ namespace TuTien2D_Server.Application.Handlers.Character
         private static bool HasTranBan(CharModel ch)
         {
             var bag = ItemHandler.EnsureObj(ch.SaveData, "bag");
+            var bound = ItemHandler.EnsureObj(ch.SaveData, "bound");
             foreach (var id in TranBanItems)
-                if (ItemHandler.GetBagCount(bag, id) > 0) return true;
+                if (ItemHandler.GetBagCount(bag, id) > 0 || ItemHandler.GetBoundCount(bound, id) > 0) return true;
             foreach (var prop in bag.Properties())
                 if (prop.Name.StartsWith("tran_ban_", StringComparison.OrdinalIgnoreCase) && (prop.Value?.Value<int?>() ?? 0) > 0)
                     return true;
+            foreach (var prop in bound.Properties())
+                if (prop.Name.StartsWith("tran_ban_", StringComparison.OrdinalIgnoreCase) && (prop.Value?.Value<int?>() ?? 0) > 0)
+                    return true;
             return false;
+        }
+
+        private static bool HasUsedDanNguHanh(CharModel ch)
+        {
+            var flags = ItemHandler.EnsureObj(ch.SaveData, "flags");
+            if (flags.Value<bool?>("dung_dan_ngu_hanh") == true)
+                return true;
+            if (ch.SaveData["food"] is JObject food)
+            {
+                long expMs = food.Value<long?>("dan_ngu_hanh") ?? 0;
+                if (expMs > ServerUtils.CurrentTimeMillis())
+                    return true;
+            }
+            return false;
+        }
+
+        private static bool HasBrewedOrHasDanNguHanh(CharModel ch)
+        {
+            var flags = ItemHandler.EnsureObj(ch.SaveData, "flags");
+            return flags.Value<bool?>("luyen_dan_ngu_hanh") == true
+                   || HasUsedDanNguHanh(ch)
+                   || OwnsOrEquipped(ch, "dan_ngu_hanh");
         }
 
         private static bool HasChosenDao(CharModel ch)
         {
             if (!string.IsNullOrWhiteSpace(ch.SaveData.Value<string>("dao")))
                 return true;
-            var bag = ItemHandler.EnsureObj(ch.SaveData, "bag");
+            if (!string.IsNullOrEmpty(FeatureHandler.DetectCurrentDao(ch)))
+                return true;
             foreach (var id in DaoCoreItems)
-                if (ItemHandler.GetBagCount(bag, id) > 0) return true;
+                if (OwnsOrEquipped(ch, id)) return true;
             return false;
         }
 
-        private static int GetMaxSkillBreakthroughTier(CharModel ch)
+        public static int GetMaxSkillBreakthroughTier(CharModel ch)
         {
             var flags = ItemHandler.EnsureObj(ch.SaveData, "flags");
             int best = 0;
@@ -282,15 +309,23 @@ namespace TuTien2D_Server.Application.Handlers.Character
                            && (flags.Value<bool?>("qua_hang_dong") == true || flags.Value<bool?>("hang_dong_da_lay_ruong") == true)
                            && flags.Value<bool?>("ren_vu_khi_chinh") == true;
                 case 21:
-                    return flags.Value<bool?>("huyet_sac_boss") == true;
+                    {
+                        bool bossOk = flags.Value<bool?>("huyet_sac_boss") == true;
+                        bool dhWin = flags.Value<bool?>("dai_hoi_thang") == true;
+                        int dhJoin = flags.Value<int?>("dai_hoi_tham_gia") ?? 0;
+                        return bossOk && (dhWin || dhJoin >= 2);
+                    }
                 case 22:
                     return rIdx >= RealmIdx("luyen_khi_10")
                            && (flags.Value<bool?>("thang_dai_phu") == true || flags.Value<bool?>("dai_phu_dau_xong") == true);
                 case 23:
                     return flags.Value<bool?>("ha_xich_long") == true;
                 case 24:
+                    // GĐ 24 yêu cầu hoàn thành đủ 4 bước:
+                    // 1) Đạt Trúc Cơ Sơ Kỳ, 2) Luyện/có Đan Ngũ Hành, 3) Dùng Đan Ngũ Hành, 4) Sở hữu Trận Bàn
                     return rIdx >= RealmIdx("truc_co_1")
-                           && flags.Value<bool?>("dung_dan_ngu_hanh") == true
+                           && HasBrewedOrHasDanNguHanh(ch)
+                           && HasUsedDanNguHanh(ch)
                            && HasTranBan(ch);
                 case 25:
                     return rIdx >= RealmIdx("truc_co_1")
@@ -316,7 +351,8 @@ namespace TuTien2D_Server.Application.Handlers.Character
                     return rIdx >= RealmIdx("truc_co_1")
                            && (flags.Value<bool?>("doc_am_hieu") == true || OwnsOrEquipped(ch, "quy_dien"));
                 case 33:
-                    return flags.Value<bool?>("giao_chuyen_dau") == true;
+                    return flags.Value<bool?>("giao_chuyen_dau") == true
+                           && (flags.Value<int?>("hac_phuc_kich") ?? 0) >= 3;
                 case 34:
                     {
                         bool hasChi = rIdx >= RealmIdx("truc_co_2")
@@ -349,7 +385,8 @@ namespace TuTien2D_Server.Application.Handlers.Character
                            && ItemHandler.GetBagCount(bag, "nguu_sung") >= 3
                            && ItemHandler.GetBagCount(bag, "nanh_ho") >= 3;
                 case 40:
-                    return rIdx >= RealmIdx("gia_dan") || OwnsOrEquipped(ch, "hang_tran_dan");
+                    return rIdx >= RealmIdx("gia_dan")
+                           || OwnsOrEquipped(ch, "hang_tran_dan");
                 case 41:
                     return rIdx >= RealmIdx("ket_dan_1");
                 default:
@@ -387,6 +424,27 @@ namespace TuTien2D_Server.Application.Handlers.Character
             if (curStage >= 11 && flags.Value<bool?>("du_linh_thuy") != true && ItemHandler.GetBagCount(bag, "linh_thuy") >= 2)
             {
                 flags["du_linh_thuy"] = true;
+                ch.Dirty = true;
+            }
+
+            // Đồng bộ cờ dung_dan_ngu_hanh khi nhân vật đang có buff Đan Ngũ Hành hiệu lực (khớp client Quest.daDungNguHanh)
+            if (curStage >= 24 && flags.Value<bool?>("dung_dan_ngu_hanh") != true && HasUsedDanNguHanh(ch))
+            {
+                flags["dung_dan_ngu_hanh"] = true;
+                ch.Dirty = true;
+            }
+
+            // Đồng bộ cờ GĐ 32: client gửi buoc="gap_an_may" nhưng kiểm tra HacThi.CO.GAP_AN_MAY = "gap_an_may_gu"
+            if (flags.Value<bool?>("gap_an_may") == true && flags.Value<bool?>("gap_an_may_gu") != true)
+            {
+                flags["gap_an_may_gu"] = true;
+                ch.Dirty = true;
+            }
+
+            // Đồng bộ cờ hoi_hang_tran_dan nếu nhân vật đã có Hàng Trần Đan (khớp client Quest.daHoiHangTranDan)
+            if (curStage >= 40 && flags.Value<bool?>("hoi_hang_tran_dan") != true && OwnsOrEquipped(ch, "hang_tran_dan"))
+            {
+                flags["hoi_hang_tran_dan"] = true;
                 ch.Dirty = true;
             }
 
@@ -923,6 +981,52 @@ namespace TuTien2D_Server.Application.Handlers.Character
         }
 
         /// <summary>
+        /// Thả vật phẩm chìa khóa nhiệm vụ trực tiếp xuống mặt đất kèm hiệu ứng bay rơi (ox/oy + hào quang vàng boss)
+        /// để người chơi nhìn thấy rõ hiệu ứng rớt chìa khóa và tự lại gần nhặt vào túi.
+        /// </summary>
+        private static void DropQuestKeyOnGround(CharModel ch, MonsterMap mob, string itemId, string toastMsg)
+        {
+            if (ch == null || mob == null) return;
+            var bag = ItemHandler.EnsureObj(ch.SaveData, "bag");
+            if (ItemHandler.GetBagCount(bag, itemId) >= 1) return;
+
+            if (ch.Zone == null)
+            {
+                ItemHandler.AddBagItem(ch, itemId, 1);
+                return;
+            }
+
+            // Chống rớt trùng nhiều chìa khóa cùng lúc trên mặt đất cho cùng một người chơi
+            foreach (var existing in ch.Zone.Loots.Values)
+            {
+                if (existing.ItemId == itemId && existing.OwnerUid == ch.Uid)
+                    return;
+            }
+
+            int ox = (int)Math.Round(mob.X);
+            int oy = (int)Math.Round(mob.Y);
+            int dx = ServerUtils.RandomNumber(-26, 27);
+            int dy = ServerUtils.RandomNumber(10, 28);
+            var loot = new Model.Map.GroundLoot
+            {
+                Id = "lt_" + Guid.NewGuid().ToString("N").Substring(0, 8),
+                ItemId = itemId,
+                Qty = 1,
+                OriginX = ox,
+                OriginY = oy,
+                X = Math.Max(32, ox + dx),
+                Y = Math.Max(32, oy + dy),
+                IsBoss = true,
+                OwnerUid = ch.Uid,
+                ExpireAtMs = ServerUtils.CurrentTimeMillis() + 120_000
+            };
+            ch.Zone.Loots[loot.Id] = loot;
+            ch.Zone.ZoneHandler.Broadcast(Service.Loot(new[] { loot.ToWireObject() }));
+            if (!string.IsNullOrEmpty(toastMsg))
+                ch.CharacterHandler?.SendMessage(Service.Toast(toastMsg));
+        }
+
+        /// <summary>
         /// Ghi nhận nhiệm vụ "gây sát thương lên Boss (không cần hạ)" ngay khi đánh trúng (GĐ 21 Huyết Xích Cấm Địa + Mảnh Xích Long).
         /// </summary>
         public static void OnMonsterDamaged(CharModel ch, MonsterMap mob)
@@ -992,11 +1096,77 @@ namespace TuTien2D_Server.Application.Handlers.Character
                     }
                     break;
                 case "linh_ho_tran_son":
+                case "song_duc_ma_bao":
                     if (stage >= 24 && stage <= 34 && flags.Value<bool?>("ha_linh_ho") != true)
                     {
                         flags["ha_linh_ho"] = true;
                         changed = true;
                     }
+                    break;
+                case "xuyen_son_giap":
+                    if (mob.BienDi)
+                    {
+                        if (ServerUtils.RandomNumber(0, 100) < 10)
+                        {
+                            GiveOrDropLoot(ch, mob, "xuyen_son_giap_phien", 1);
+                            ch.CharacterHandler?.SendMessage(Service.Toast("Hạ Xuyên Sơn Giáp Biến Dị — nhận Xuyên Sơn Giáp Phiến ×1!"));
+                            changed = true;
+                        }
+                        if (stage == 28)
+                        {
+                            int curXsg = Math.Max(flags.Value<int?>("ha_xsg_bien_di") ?? 0, flags.Value<int?>("xsg_bien_di") ?? 0);
+                            if (curXsg < 5)
+                            {
+                                int nextXsg = curXsg + 1;
+                                flags["ha_xsg_bien_di"] = nextXsg;
+                                flags["xsg_bien_di"] = nextXsg;
+                                ch.CharacterHandler?.SendMessage(Service.Toast($"Đã hạ Xuyên Sơn Giáp Biến Dị ({nextXsg}/5)!"));
+                                changed = true;
+                            }
+                        }
+                    }
+                    break;
+                case "thach_quy":
+                    if (mob.BienDi)
+                    {
+                        // Chuẩn tỉ lệ Thạch Quy Biến Dị: Mảnh Bia Thủy Mạch 10%, Xích Diễm Quy Đan 5%, Quy Tức Thủy Châu 5%
+                        if (ServerUtils.RandomNumber(0, 100) < 10)
+                        {
+                            GiveOrDropLoot(ch, mob, "thuy_mach_bi_phien", 1);
+                            ch.CharacterHandler?.SendMessage(Service.Toast("Hạ Thạch Quy Biến Dị — nhận Mảnh Bia Thủy Mạch ×1!"));
+                            changed = true;
+                        }
+                        if (ServerUtils.RandomNumber(0, 100) < 5)
+                        {
+                            GiveOrDropLoot(ch, mob, "xich_diem_quy_dan", 1);
+                            ch.CharacterHandler?.SendMessage(Service.Toast("Hạ Thạch Quy Biến Dị — nhận Xích Diễm Quy Đan ×1!"));
+                            changed = true;
+                        }
+                        if (ServerUtils.RandomNumber(0, 100) < 5)
+                        {
+                            GiveOrDropLoot(ch, mob, "quy_tuc_thuy_chau", 1);
+                            ch.CharacterHandler?.SendMessage(Service.Toast("Hạ Thạch Quy Biến Dị — nhận Quy Tức Thủy Châu ×1!"));
+                            changed = true;
+                        }
+                        if (stage == 36)
+                        {
+                            int curTq = flags.Value<int?>("ha_tq_bien_di") ?? 0;
+                            if (curTq < 50)
+                            {
+                                flags["ha_tq_bien_di"] = curTq + 1;
+                                ch.CharacterHandler?.SendMessage(Service.Toast($"Đã hạ Thạch Quy Biến Dị ({curTq + 1}/50)!"));
+                                changed = true;
+                            }
+                        }
+                    }
+                    break;
+                case "hsg_thiet_thu":
+                case "hsg_xa_thi":
+                case "hsg_bang_thi":
+                case "hsg_giao_chu":
+                case "hsg_van_dien":
+                    if (TryGrantHacSatOrb(ch, mob, type, stage))
+                        changed = true;
                     break;
                 case "hoang_cuu_bao":
                     // Khớp client Quest.ghiHaBiCanh("hoang_cuu_bao"): chỉ bật cờ ở GĐ 31
@@ -1019,8 +1189,27 @@ namespace TuTien2D_Server.Application.Handlers.Character
                         && flags.Value<bool?>("hang_dong_da_lay_ruong") != true
                         && ItemHandler.GetBagCount(bag, "thach_giap_tinh_hach") < 1)
                     {
-                        GiveOrDropLoot(ch, mob, "thach_giap_tinh_hach", 1);
+                        DropQuestKeyOnGround(ch, mob, "thach_giap_tinh_hach",
+                            "Thạch Giáp Yêu vừa rớt Chìa Khoá Hang Động (Thạch Giáp Tinh Hạch) — hãy lại gần nhặt!");
                         changed = true;
+                    }
+                    break;
+                case "hac_y_ta_tu_1":
+                case "hac_y_ta_tu_2":
+                case "hac_y_ta_tu_3":
+                    if (TryGrantHacThiAmHieuPiece(ch, mob, type, stage, flags, bag))
+                        changed = true;
+                    break;
+                case "phuc_kich_ta_tu":
+                    if (stage == 33 && flags.Value<bool?>("giao_chuyen_dau") == true)
+                    {
+                        int curPk = flags.Value<int?>("hac_phuc_kich") ?? 0;
+                        if (curPk < 3)
+                        {
+                            flags["hac_phuc_kich"] = curPk + 1;
+                            ch.CharacterHandler?.SendMessage(Service.Toast($"Đã tiêu diệt Tà Tu Phục Kích ({curPk + 1}/3)!"));
+                            changed = true;
+                        }
                     }
                     break;
             }
@@ -1045,6 +1234,78 @@ namespace TuTien2D_Server.Application.Handlers.Character
                 ch.Dirty = true;
                 ch.CharacterHandler?.PushState("boss_assist");
             }
+        }
+
+        private static bool TryGrantHacThiAmHieuPiece(CharModel ch, MonsterMap mob, string mobType, int stage, JObject flags, JObject bag)
+        {
+            if (flags.Value<bool?>("gap_an_may") == true && flags.Value<bool?>("gap_an_may_gu") != true)
+                flags["gap_an_may_gu"] = true;
+
+            if (stage != 32 || flags.Value<bool?>("gap_an_may_gu") != true || flags.Value<bool?>("doc_am_hieu") == true)
+                return false;
+
+            string manh = mobType switch
+            {
+                "hac_y_ta_tu_1" => "manh_giay_am_hieu_1",
+                "hac_y_ta_tu_2" => "manh_giay_am_hieu_2",
+                "hac_y_ta_tu_3" => "manh_giay_am_hieu_3",
+                _ => null
+            };
+            if (string.IsNullOrEmpty(manh) || ItemHandler.GetBagCount(bag, manh) >= 1)
+                return false;
+
+            GiveOrDropLoot(ch, mob, manh, 1);
+            int have = (ItemHandler.GetBagCount(bag, "manh_giay_am_hieu_1") > 0 ? 1 : 0)
+                     + (ItemHandler.GetBagCount(bag, "manh_giay_am_hieu_2") > 0 ? 1 : 0)
+                     + (ItemHandler.GetBagCount(bag, "manh_giay_am_hieu_3") > 0 ? 1 : 0);
+            string pieceName = manh == "manh_giay_am_hieu_1" ? "Thượng"
+                             : manh == "manh_giay_am_hieu_2" ? "Trung" : "Hạ";
+            string msg = have >= 3
+                ? $"Đã thu đủ 3/3 Mảnh Giấy Ám Hiệu ({pieceName}) — về gặp Lão Ăn Mày Gù ở Ma Động nhận Quỷ Diện!"
+                : $"Đã thu được Mảnh Giấy Ám Hiệu · {pieceName} ({have}/3)!";
+            ch.CharacterHandler?.SendMessage(Service.Toast(msg));
+            return true;
+        }
+
+        private static readonly string[] FiveElementOrbs =
+        {
+            "huyet_ngung_kim", "huyet_ngung_moc", "huyet_ngung_thuy", "huyet_ngung_hoa", "huyet_ngung_tho"
+        };
+
+        /// <summary>
+        /// GĐ 40 (Hàng Trần Đan): Rơi 5 viên Huyết Ngưng Ngũ Hành từ 5 Boss Hắc Sát Giáo.
+        /// </summary>
+        private static bool TryGrantHacSatOrb(CharModel ch, MonsterMap mob, string mobType, int stage)
+        {
+            string primaryOrb = mobType switch
+            {
+                "hsg_thiet_thu" => "huyet_ngung_kim",
+                "hsg_xa_thi"    => "huyet_ngung_moc",
+                "hsg_bang_thi"  => "huyet_ngung_thuy",
+                "hsg_giao_chu"  => "huyet_ngung_hoa",
+                "hsg_van_dien"  => "huyet_ngung_tho",
+                _ => null
+            };
+            if (string.IsNullOrEmpty(primaryOrb)) return false;
+
+            var bag = ItemHandler.EnsureObj(ch.SaveData, "bag");
+            string orbToDrop = primaryOrb;
+            // Giáo Chủ Hắc Sát ưu tiên rơi viên ngũ hành người chơi còn thiếu nếu đã có Hỏa!
+            if (mobType == "hsg_giao_chu" && ItemHandler.GetBagCount(bag, primaryOrb) > 0)
+            {
+                foreach (var candidate in FiveElementOrbs)
+                {
+                    if (ItemHandler.GetBagCount(bag, candidate) < 1) { orbToDrop = candidate; break; }
+                }
+            }
+
+            bool guarantee = stage >= 39 && ItemHandler.GetBagCount(bag, orbToDrop) < 1;
+            if (!guarantee && ServerUtils.RandomNumber(0, 100) >= 50) return false;
+
+            GiveOrDropLoot(ch, mob, orbToDrop, 1);
+            string orbName = Cache.Gi().Items.TryGetValue(orbToDrop, out var it) ? it.Name : orbToDrop;
+            ch.CharacterHandler?.SendMessage(Service.Toast($"Đoạt được {orbName}!"));
+            return true;
         }
 
         /// <summary>
@@ -1130,9 +1391,12 @@ namespace TuTien2D_Server.Application.Handlers.Character
                     break;
 
                 case "thach_giap_yeu":
-                    if (flags.Value<bool?>("hang_dong_da_nhan") == true && ItemHandler.GetBagCount(bag, "thach_giap_tinh_hach") < 1)
+                    if (flags.Value<bool?>("hang_dong_da_nhan") == true
+                        && flags.Value<bool?>("hang_dong_da_lay_ruong") != true
+                        && ItemHandler.GetBagCount(bag, "thach_giap_tinh_hach") < 1)
                     {
-                        GiveOrDropLoot(ch, mob, "thach_giap_tinh_hach", 1);
+                        DropQuestKeyOnGround(ch, mob, "thach_giap_tinh_hach",
+                            "Thạch Giáp Yêu vừa rớt Chìa Khoá Hang Động (Thạch Giáp Tinh Hạch) — hãy lại gần nhặt!");
                     }
                     GiveOrDropLoot(ch, mob, "huyen_thiet_khoang", 1);
                     break;
@@ -1145,44 +1409,100 @@ namespace TuTien2D_Server.Application.Handlers.Character
                     break;
 
                 case "xuyen_son_giap":
-                    if (stage == 28 || ServerUtils.RandomNumber(0, 100) < 70)
-                        GiveOrDropLoot(ch, mob, "xuyen_son_giap_phien", 1);
-                    if (stage == 28)
+                    // Chỉ Xuyên Sơn Giáp Biến Dị mới tính GĐ 28 (cần 5 con) và có 10% tỉ lệ rớt Xuyên Sơn Giáp Phiến!
+                    if (mob.BienDi)
                     {
-                        int nextXsg = Math.Min(5, Math.Max(flags.Value<int?>("ha_xsg_bien_di") ?? 0, flags.Value<int?>("xsg_bien_di") ?? 0) + 1);
-                        // Cờ chính xác của client: Quest.XSG_FLAG = "ha_xsg_bien_di" (cần 5)
-                        flags["ha_xsg_bien_di"] = nextXsg;
-                        flags["xsg_bien_di"] = nextXsg;
+                        if (ServerUtils.RandomNumber(0, 100) < 10)
+                        {
+                            GiveOrDropLoot(ch, mob, "xuyen_son_giap_phien", 1);
+                            ch.CharacterHandler?.SendMessage(Service.Toast("Hạ Xuyên Sơn Giáp Biến Dị — rơi Xuyên Sơn Giáp Phiến ×1!"));
+                        }
+                        if (stage == 28)
+                        {
+                            int curXsg = Math.Max(flags.Value<int?>("ha_xsg_bien_di") ?? 0, flags.Value<int?>("xsg_bien_di") ?? 0);
+                            if (curXsg < 5)
+                            {
+                                int nextXsg = curXsg + 1;
+                                // Cờ chính xác của client: Quest.XSG_FLAG = "ha_xsg_bien_di" (cần 5)
+                                flags["ha_xsg_bien_di"] = nextXsg;
+                                flags["xsg_bien_di"] = nextXsg;
+                                ch.CharacterHandler?.SendMessage(Service.Toast($"Đã hạ Xuyên Sơn Giáp Biến Dị ({nextXsg}/5)!"));
+                            }
+                        }
                     }
                     break;
 
                 case "thach_quy":
-                    if (stage == 36 || ServerUtils.RandomNumber(0, 100) < 55)
-                        GiveOrDropLoot(ch, mob, "thuy_mach_bi_phien", 1);
-                    if ((stage == 36 && ServerUtils.RandomNumber(0, 100) < 40) || ServerUtils.RandomNumber(0, 100) < 20)
-                        GiveOrDropLoot(ch, mob, "xich_diem_quy_dan", 1);
-                    if (stage == 36)
+                    // Chuẩn tỉ lệ khi hạ Thạch Quy Biến Dị:
+                    // - Mảnh Bia Thủy Mạch (`thuy_mach_bi_phien`): 10%
+                    // - Xích Diễm Quy Đan (`xich_diem_quy_dan`): 5%
+                    // - Quy Tức Thủy Châu (`quy_tuc_thuy_chau`): 5%
+                    // - Tiến độ GĐ 36 (`ha_tq_bien_di`): +1 (tối đa 50)
+                    if (mob.BienDi)
                     {
-                        int curTq = flags.Value<int?>("ha_tq_bien_di") ?? 0;
-                        if (curTq < 50) flags["ha_tq_bien_di"] = curTq + 1;
+                        if (ServerUtils.RandomNumber(0, 100) < 10)
+                        {
+                            GiveOrDropLoot(ch, mob, "thuy_mach_bi_phien", 1);
+                            ch.CharacterHandler?.SendMessage(Service.Toast("Hạ Thạch Quy Biến Dị — rơi Mảnh Bia Thủy Mạch ×1!"));
+                        }
+                        if (ServerUtils.RandomNumber(0, 100) < 5)
+                        {
+                            GiveOrDropLoot(ch, mob, "xich_diem_quy_dan", 1);
+                            ch.CharacterHandler?.SendMessage(Service.Toast("Hạ Thạch Quy Biến Dị — rơi Xích Diễm Quy Đan ×1!"));
+                        }
+                        if (ServerUtils.RandomNumber(0, 100) < 5)
+                        {
+                            GiveOrDropLoot(ch, mob, "quy_tuc_thuy_chau", 1);
+                            ch.CharacterHandler?.SendMessage(Service.Toast("Hạ Thạch Quy Biến Dị — rơi Quy Tức Thủy Châu ×1!"));
+                        }
+                        if (stage == 36)
+                        {
+                            int curTq = flags.Value<int?>("ha_tq_bien_di") ?? 0;
+                            if (curTq < 50)
+                            {
+                                flags["ha_tq_bien_di"] = curTq + 1;
+                                ch.CharacterHandler?.SendMessage(Service.Toast($"Đã hạ Thạch Quy Biến Dị ({curTq + 1}/50)!"));
+                            }
+                        }
                     }
                     break;
 
                 case "xich_nhan_nguu":
+                case "xich_nhan_nguu_ngang":
                     if (stage == 39 || ServerUtils.RandomNumber(0, 100) < 45)
                         GiveOrDropLoot(ch, mob, "nguu_sung", 1);
                     break;
 
                 case "bach_ho_tuyet":
+                case "yl_tinh_son_ho":
                     if (stage == 39 || ServerUtils.RandomNumber(0, 100) < 45)
                         GiveOrDropLoot(ch, mob, "nanh_ho", 1);
+                    break;
+
+                case "hsg_thiet_thu":
+                case "hsg_xa_thi":
+                case "hsg_bang_thi":
+                case "hsg_giao_chu":
+                case "hsg_van_dien":
+                    TryGrantHacSatOrb(ch, mob, type, stage);
                     break;
 
                 case "phuc_kich_ta_tu":
                     if (stage == 33)
                     {
-                        int curPk = flags.Value<int?>("hac_phuc_kich") ?? 0;
-                        if (curPk < 3) flags["hac_phuc_kich"] = curPk + 1;
+                        if (flags.Value<bool?>("giao_chuyen_dau") == true)
+                        {
+                            int curPk = flags.Value<int?>("hac_phuc_kich") ?? 0;
+                            if (curPk < 3)
+                            {
+                                flags["hac_phuc_kich"] = curPk + 1;
+                                ch.CharacterHandler?.SendMessage(Service.Toast($"Đã tiêu diệt Tà Tu Phục Kích ({curPk + 1}/3)!"));
+                            }
+                        }
+                        else
+                        {
+                            ch.CharacterHandler?.SendMessage(Service.Toast("Hãy đóng 5 Yêu Đan Cấp 1 vào Tay Nải và giao cho Quỷ Nha Lão Nhân trước khi hạ Tà Tu Phục Kích!"));
+                        }
                     }
                     break;
 
@@ -1205,29 +1525,57 @@ namespace TuTien2D_Server.Application.Handlers.Character
                     break;
 
                 case "linh_ho_tran_son":
+                case "song_duc_ma_bao":
                     if (stage >= 24 && stage <= 34)
                         flags["ha_linh_ho"] = true;
                     break;
             }
 
-            // GĐ 32 (Hắc Thị): rơi 3 mảnh giấy ám hiệu ở 3 bản đồ khi đã gặp Lão Ăn Mày Gù
-            if (stage == 32 && flags.Value<bool?>("gap_an_may_gu") == true && flags.Value<bool?>("doc_am_hieu") != true)
+            // GĐ 32 (Hắc Thị): hạ 3 Hắc Y Tà Tu ở Rừng Mãng Xà, Đầm Lầy, Bãi Đá Hang Gió lấy 3 mảnh giấy ám hiệu
+            if (flags.Value<bool?>("gap_an_may") == true && flags.Value<bool?>("gap_an_may_gu") != true)
+                flags["gap_an_may_gu"] = true;
+
+            if (type == "hac_y_ta_tu_1" || type == "hac_y_ta_tu_2" || type == "hac_y_ta_tu_3")
             {
-                string manh = mapId switch
-                {
-                    "rung_mang_xa" => "manh_giay_am_hieu_1",
-                    "dam_lay_boss" => "manh_giay_am_hieu_2",
-                    "bai_da_hang_gio" => "manh_giay_am_hieu_3",
-                    _ => null
-                };
-                if (!string.IsNullOrEmpty(manh) && ItemHandler.GetBagCount(bag, manh) < 1)
-                    GiveOrDropLoot(ch, mob, manh, 1);
+                TryGrantHacThiAmHieuPiece(ch, mob, type, stage, flags, bag);
             }
 
             if (stage == 21 && (type.Contains("xich_mang") || type == "u_minh_cu_mang" || type == "thach_mach_vuong"))
                 flags["huyet_sac_boss"] = true;
             if (stage == 30 && type.Contains("toc_truong"))
                 flags["ha_toc_truong"] = true;
+
+            // Rơi nguyên liệu luyện bầy cho người chơi mang Tín Vật 8 Phái (Chính Đạo: Chính Khí / Hiệp Nghĩa Lệnh; Ma Đạo: Phàm Hồn / Oán Hồn; Boss: Thú Hồn Cấp 3/4/6)
+            string curDaoDrop = FeatureHandler.DetectCurrentDao(ch);
+            if (!string.IsNullOrEmpty(curDaoDrop))
+            {
+                bool isMaDaoDrop = curDaoDrop == "ma" || curDaoDrop == "hop" || curDaoDrop == "huyet" || curDaoDrop == "doc";
+                bool isBossOrElite = type.Contains("boss") || type == "than_thu_xich_long" || type == "linh_ho_tran_son"
+                    || type == "song_duc_ma_bao" || type == "nhen_bach_ngoc" || type == "hac_a_cau"
+                    || type == "kiep_tac" || type == "thach_giap_yeu" || type == "xuyen_son_giap" || type == "hoang_cuu_bao";
+
+                if (isMaDaoDrop)
+                {
+                    if (ServerUtils.RandomNumber(0, 100) < 48)
+                        GiveOrDropLoot(ch, mob, "pham_hon", 1);
+                    if (isBossOrElite && ServerUtils.RandomNumber(0, 100) < 42)
+                        GiveOrDropLoot(ch, mob, "oan_hon", 1);
+                }
+                else
+                {
+                    if (type == "son_tac" || ServerUtils.RandomNumber(0, 100) < 48)
+                        GiveOrDropLoot(ch, mob, "chinh_khi", 1);
+                    if (isBossOrElite && ServerUtils.RandomNumber(0, 100) < 42)
+                        GiveOrDropLoot(ch, mob, "hiep_nghia_lenh", 1);
+                }
+
+                if (type == "than_thu_xich_long")
+                    GiveOrDropLoot(ch, mob, "thu_hon_3", 1);
+                else if (type == "linh_ho_tran_son" || type == "song_duc_ma_bao" || type == "nhen_bach_ngoc")
+                    GiveOrDropLoot(ch, mob, "thu_hon_4", 1);
+                else if (type == "hac_a_cau")
+                    GiveOrDropLoot(ch, mob, "thu_hon_6", 1);
+            }
 
             // Kiểm tra auto-advance (GĐ 5 đủ 5 quái, GĐ 11 đủ 2 Linh Thúy, GĐ 21/30/31/34 hạ Boss...)
             TryAutoAdvance(ch);
@@ -1611,21 +1959,29 @@ namespace TuTien2D_Server.Application.Handlers.Character
                     ch.CharacterHandler.SendMessage(Service.Ack(rid, false, "Ngươi đã mở rương hang động rồi."));
                     return;
                 }
-                if (ch.Player?.IsAdmin != true && !ItemHandler.ConsumeBagItem(ch, "thach_giap_tinh_hach", 1))
+                lock (ch.InventoryLock)
                 {
-                    ch.CharacterHandler.SendMessage(Service.Ack(rid, false, "Cần Thạch Giáp Tinh Hạch (hạ Thạch Giáp Yêu) để mở Linh Dược Rương."));
-                    return;
+                    if (ch.Player?.IsAdmin != true && !ItemHandler.ConsumeBagItem(ch, "thach_giap_tinh_hach", 1, consumeBoundFirst: true))
+                    {
+                        ch.CharacterHandler.SendMessage(Service.Ack(rid, false, "Cần Chìa Khoá (Thạch Giáp Tinh Hạch từ Thạch Giáp Yêu) để mở Linh Dược Rương."));
+                        return;
+                    }
+                    // Xóa sạch chìa khóa (cả thường và khóa) khỏi túi đồ sau khi mở rương để biến mất hoàn toàn
+                    var bagChest = ItemHandler.EnsureObj(ch.SaveData, "bag");
+                    var boundChest = ItemHandler.EnsureObj(ch.SaveData, "bound");
+                    bagChest.Remove("thach_giap_tinh_hach");
+                    boundChest.Remove("thach_giap_tinh_hach");
+
+                    flags["hang_dong_da_lay_ruong"] = true;
+                    flags["qua_hang_dong"] = true;
+                    ItemHandler.AddBagItem(ch, "bich_van_diep", 3);
+                    ItemHandler.AddBagItem(ch, "long_huyet_thao", 3);
+                    ItemHandler.AddBagItem(ch, "linh_thuy", 5);
+                    ch.Stones += 80 * DatabaseManager.Manager.gI().StoneUp;
+                    ch.Exp += 60 * DatabaseManager.Manager.gI().ExpUp;
+                    TryAutoAdvance(ch);
                 }
-                if (ch.Player?.IsAdmin == true)
-                    ItemHandler.ConsumeBagItem(ch, "thach_giap_tinh_hach", 1);
-                flags["hang_dong_da_lay_ruong"] = true;
-                flags["qua_hang_dong"] = true;
-                ItemHandler.AddBagItem(ch, "bich_van_diep", 3);
-                ItemHandler.AddBagItem(ch, "long_huyet_thao", 3);
-                ItemHandler.AddBagItem(ch, "linh_thuy", 5);
-                ch.Stones += 80 * DatabaseManager.Manager.gI().StoneUp;
-                ch.Exp += 60 * DatabaseManager.Manager.gI().ExpUp;
-                TryAutoAdvance(ch);
+                ch.CharacterHandler.SendMessage(Service.Toast("Đã mở Linh Dược Rương! Chìa Khoá đã tan biến · Nhận Bích Vân Diệp ×3, Long Huyết Thảo ×3, Linh Thúy ×5."));
             }
             ch.Dirty = true;
             CharacterDB.Update(ch);

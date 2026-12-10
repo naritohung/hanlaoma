@@ -25,6 +25,7 @@ namespace TuTien2D_Server.DatabaseManager
         public int AutoSaveSec { get; set; } = 20;
         public bool AllowGuest { get; set; } = true;
         public bool EnableCaptcha { get; set; } = false;
+        public bool AntiCheatEnabled { get; set; } = true;
         public string JwtSecret { get; set; } = "TUTIEN2D_BEAR_LOCAL_SECRET_KEY_2026";
 
         public string MySqlHost { get; set; } = "127.0.0.1";
@@ -74,6 +75,8 @@ namespace TuTien2D_Server.DatabaseManager
                 AutoSaveSec = int.TryParse(sv["auto-save-sec"], out var asv) ? Math.Max(5, asv) : AutoSaveSec;
                 AllowGuest = !bool.TryParse(sv["allow-guest"], out var ag) || ag;
                 EnableCaptcha = bool.TryParse(sv["enable-captcha"], out var ec) && ec;
+                AntiCheatEnabled = !bool.TryParse(sv["anti-cheat"], out var ac) || ac;
+                Player.AntiCheatDB.Enabled = AntiCheatEnabled;
                 JwtSecret = sv["jwt-secret"] ?? JwtSecret;
 
                 var mysql = _configuration.GetSection("database:mysql");

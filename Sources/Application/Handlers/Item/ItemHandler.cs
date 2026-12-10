@@ -408,6 +408,19 @@ namespace TuTien2D_Server.Application.Handlers.Item
                 return;
             }
 
+            if (string.Equals(itemId, "tong_mon_lenh", StringComparison.OrdinalIgnoreCase))
+            {
+                ch.CharacterHandler.SendMessage(Service.Ack(rid, false,
+                    "Hãy gặp Tông Môn Quản Sự hoặc bấm 'Lập Tông' để dùng Tông Môn Lệnh sáng lập tông môn (cần đạt Trúc Cơ Sơ Kỳ)."));
+                return;
+            }
+            if (itemId.StartsWith("tran_ban_", StringComparison.OrdinalIgnoreCase))
+            {
+                ch.CharacterHandler.SendMessage(Service.Ack(rid, false,
+                    "Trận Bàn dùng bằng cách gán vào ô phím nhanh H J K L rồi kéo thả ra bản đồ để dựng trận."));
+                return;
+            }
+
             string toastMsg = null;
             lock (ch.InventoryLock)
             {
@@ -463,11 +476,71 @@ namespace TuTien2D_Server.Application.Handlers.Item
 
         private static long CurrentVnDay() => (ServerUtils.CurrentTimeMillis() + 25_200_000L) / 86_400_000L;
 
+        private sealed record FoodDef(string ItemId, string Name, int Cost, int PerDay, int Hours, string MinRealm);
+
+        private static readonly Dictionary<string, FoodDef> BuiltinFoodDefs = new(StringComparer.OrdinalIgnoreCase)
+        {
+            ["bat_com_linh_me"] = new("bat_com_linh_me", "Bát Cơm Linh Mễ", 300,   0, 36, null),
+            ["linh_ke_can"]     = new("linh_ke_can",     "Linh Kê Can",     3_000, 1, 36, null),
+            ["dan_ngu_hanh"]    = new("dan_ngu_hanh",    "Đan Ngũ Hành",    8_000, 1, 72, "truc_co_1"),
+        };
+
+        public sealed record TalismanShopDef(string ShortId, string ItemId, string Name, int Cost, int CooldownSec, int SpCost, string MinRealm);
+
+        private static readonly Dictionary<string, TalismanShopDef> BuiltinTalismanDefs = BuildTalismanLookup();
+
+        private static Dictionary<string, TalismanShopDef> BuildTalismanLookup()
+        {
+            var list = new TalismanShopDef[]
+            {
+                new("thanh_tam", "phu_thanh_tam", "Thanh Tâm Phù",  50,   10, 2, null),
+                new("toc_hanh",  "phu_toc_hanh",  "Tốc Hành Phù",   80,   15, 2, null),
+                new("han_bang",  "phu_han_bang",  "Hàn Băng Phù",   120,  8,  3, null),
+                new("tho_don",   "phu_tho_don",   "Thổ Độn Phù",    200,  12, 2, null),
+                new("kim_giap",  "phu_kim_giap",  "Kim Giáp Phù",   250,  20, 3, null),
+                new("hoa_phu",   "phu_hoa",       "Hoả Phù",        300,  6,  3, null),
+                new("loi_dong",  "phu_loi_dong",  "Lôi Động Phù",   500,  10, 3, null),
+                new("kim_o",     "phu_kim_o",     "Kim Ô Phù",      2000, 60, 3, "truc_co_1"),
+                new("kim_long",  "phu_kim_long",  "Kim Long Phù",   2000, 60, 3, "truc_co_1"),
+            };
+            var dict = new Dictionary<string, TalismanShopDef>(StringComparer.OrdinalIgnoreCase);
+            foreach (var d in list)
+            {
+                dict[d.ShortId] = d;
+                dict[d.ItemId] = d;
+            }
+            return dict;
+        }
+
+        public static bool TryResolveTalisman(string rawId, out TalismanShopDef def)
+        {
+            string key = NormalizeItemId(rawId);
+            if (!string.IsNullOrEmpty(key) && BuiltinTalismanDefs.TryGetValue(key, out def))
+                return true;
+            def = null;
+            return false;
+        }
+
         public static void HandleFoodBuy(CharModel ch, int rid, string rawItemId, int qty)
         {
             string itemId = NormalizeItemId(rawItemId);
             qty = Math.Clamp(qty <= 0 ? 1 : qty, 1, 99);
-            if (string.IsNullOrEmpty(itemId) || !Cache.Gi().FoodShop.TryGetValue(itemId, out var shopItem))
+            int unitCost = 0;
+            int perDay = 0;
+            string displayName = itemId;
+
+            if (!string.IsNullOrEmpty(itemId) && Cache.Gi().FoodShop.TryGetValue(itemId, out var shopItem))
+            {
+                unitCost = shopItem.Cost;
+                perDay = shopItem.PerDay;
+            }
+            if (BuiltinFoodDefs.TryGetValue(itemId, out var builtin))
+            {
+                if (unitCost <= 0) unitCost = builtin.Cost;
+                if (perDay <= 0) perDay = builtin.PerDay;
+                displayName = builtin.Name;
+            }
+            if (string.IsNullOrEmpty(itemId) || unitCost <= 0)
             {
                 ch.CharacterHandler.SendMessage(Service.Ack(rid, false, "Món ăn không có trong tiệm."));
                 return;
@@ -481,14 +554,14 @@ namespace TuTien2D_Server.Application.Handlers.Item
                     return;
                 }
 
-                long cost = (long)shopItem.Cost * qty;
+                long cost = (long)unitCost * qty;
                 if (ch.Stones < cost)
                 {
-                    ch.CharacterHandler.SendMessage(Service.Ack(rid, false, $"Không đủ Linh Thạch (cần {cost})."));
+                    ch.CharacterHandler.SendMessage(Service.Ack(rid, false, $"Không đủ Linh Thạch (cần {cost:N0})."));
                     return;
                 }
 
-                if (shopItem.PerDay > 0)
+                if (perDay > 0)
                 {
                     var flags = EnsureObj(ch.SaveData, "flags");
                     long day = CurrentVnDay();
@@ -500,9 +573,9 @@ namespace TuTien2D_Server.Application.Handlers.Item
                     }
                     var da = EnsureObj(lim, "da");
                     int boughtToday = da.Value<int?>(itemId) ?? 0;
-                    if (boughtToday + qty > shopItem.PerDay)
+                    if (boughtToday + qty > perDay)
                     {
-                        ch.CharacterHandler.SendMessage(Service.Ack(rid, false, $"Món này chỉ mua tối đa {shopItem.PerDay} lần mỗi ngày."));
+                        ch.CharacterHandler.SendMessage(Service.Ack(rid, false, $"Món này chỉ mua tối đa {perDay} lần mỗi ngày."));
                         return;
                     }
                     da[itemId] = boughtToday + qty;
@@ -516,15 +589,22 @@ namespace TuTien2D_Server.Application.Handlers.Item
 
             CharacterDB.Update(ch);
             ch.CharacterHandler.PushState("food_buy");
-            ch.CharacterHandler.SendMessage(Service.Ack(rid, true));
+            ch.CharacterHandler.SendMessage(Service.Ack(rid, true, toast: $"Đã mua {displayName} ×{qty}!"));
         }
 
         public static void HandleFoodEat(CharModel ch, int rid, string rawItemId)
         {
             string itemId = NormalizeItemId(rawItemId);
-            if (string.IsNullOrEmpty(itemId))
+            if (string.IsNullOrEmpty(itemId) || !BuiltinFoodDefs.TryGetValue(itemId, out var fdef))
             {
                 ch.CharacterHandler.SendMessage(Service.Ack(rid, false, "Món ăn không hợp lệ."));
+                return;
+            }
+
+            if (!string.IsNullOrEmpty(fdef.MinRealm) && !Cache.Gi().MeetsRealmRequirement(ch.RealmId, fdef.MinRealm))
+            {
+                string reqName = Cache.Gi().GetRealm(fdef.MinRealm)?.Name ?? fdef.MinRealm;
+                ch.CharacterHandler.SendMessage(Service.Ack(rid, false, $"Cần đạt {reqName} mới chịu nổi dược lực {fdef.Name}."));
                 return;
             }
 
@@ -550,13 +630,18 @@ namespace TuTien2D_Server.Application.Handlers.Item
                 }
 
                 long now = ServerUtils.CurrentTimeMillis();
-                long durMs = itemId == "dan_ngu_hanh" ? 72L * 3600_000L
-                    : itemId == "linh_ke_can" ? 12L * 3600_000L
-                    : 3L * 3600_000L;
+                long durMs = (long)fdef.Hours * 3600_000L;
                 var foodActive = EnsureObj(ch.SaveData, "food");
+                // Khớp client Food.eat: ăn món mới thay thế buff thức ăn khác đang có
+                foreach (var otherKey in BuiltinFoodDefs.Keys)
+                {
+                    if (!string.Equals(otherKey, itemId, StringComparison.OrdinalIgnoreCase))
+                        foodActive.Remove(otherKey);
+                }
                 long curExp = foodActive.Value<long?>(itemId) ?? 0;
                 long baseT = curExp > now ? curExp : now;
-                foodActive[itemId] = Math.Min(now + 72L * 3600_000L, baseT + durMs);
+                long maxCap = Math.Max(durMs, 72L * 3600_000L);
+                foodActive[itemId] = Math.Min(now + maxCap, baseT + durMs);
 
                 if (string.Equals(itemId, "dan_ngu_hanh", StringComparison.OrdinalIgnoreCase))
                 {
@@ -572,31 +657,37 @@ namespace TuTien2D_Server.Application.Handlers.Item
             }
 
             CharacterDB.Update(ch);
+            ch.CharacterHandler.SendMessage(Service.Cs(ch));
             ch.CharacterHandler.PushState("food_eat");
-            ch.CharacterHandler.SendMessage(Service.Ack(rid, true));
+            ch.CharacterHandler.SendMessage(Service.Ack(rid, true, toast: $"Đã dùng {fdef.Name} — hiệu lực {fdef.Hours} giờ!"));
         }
 
         public static void HandleTalismanBuy(CharModel ch, int rid, string talId, int qty)
         {
             qty = Math.Clamp(qty <= 0 ? 1 : qty, 1, 99);
-            if (string.IsNullOrEmpty(talId))
+            if (!TryResolveTalisman(talId, out var tdef))
             {
-                ch.CharacterHandler.SendMessage(Service.Ack(rid, false, "Phù chú không hợp lệ."));
+                ch.CharacterHandler.SendMessage(Service.Ack(rid, false, "Quầy không có lá phù ấy."));
                 return;
             }
-            Cache.Gi().Talismans.TryGetValue(talId, out var tal);
-            string itemId = NormalizeItemId(tal?.Item ?? talId);
-            int unitPrice = tal?.Cost > 0 ? tal.Cost : (Cache.Gi().Items.TryGetValue(itemId, out var it) && it.Price > 0 ? it.Price : 50);
-            long total = (long)unitPrice * qty;
+
+            if (!string.IsNullOrEmpty(tdef.MinRealm) && !Cache.Gi().MeetsRealmRequirement(ch.RealmId, tdef.MinRealm))
+            {
+                string reqName = Cache.Gi().GetRealm(tdef.MinRealm)?.Name ?? tdef.MinRealm;
+                ch.CharacterHandler.SendMessage(Service.Ack(rid, false, $"Cần đạt {reqName} mới mua được {tdef.Name}."));
+                return;
+            }
+
+            long total = (long)tdef.Cost * qty;
 
             lock (ch.InventoryLock)
             {
                 if (ch.Stones < total)
                 {
-                    ch.CharacterHandler.SendMessage(Service.Ack(rid, false, $"Không đủ Linh Thạch (cần {total})."));
+                    ch.CharacterHandler.SendMessage(Service.Ack(rid, false, $"Không đủ Linh Thạch (cần {total:N0})."));
                     return;
                 }
-                if (!AddBagItem(ch, itemId, qty))
+                if (!AddBagItem(ch, tdef.ItemId, qty))
                 {
                     ch.CharacterHandler.SendMessage(Service.Ack(rid, false, "Túi đồ đã đầy."));
                     return;
@@ -608,29 +699,51 @@ namespace TuTien2D_Server.Application.Handlers.Item
 
             CharacterDB.Update(ch);
             ch.CharacterHandler.PushState("talisman_buy");
-            ch.CharacterHandler.SendMessage(Service.Ack(rid, true));
+            ch.CharacterHandler.SendMessage(Service.Ack(rid, true, toast: $"Đã mua {tdef.Name} ×{qty} (-{total:N0} LT)!"));
         }
 
-        public static void HandleTalismanUse(CharModel ch, int rid, string rawItemId)
+        public static void HandleTalismanUse(CharModel ch, int rid, JObject args)
         {
-            string itemId = NormalizeItemId(rawItemId);
+            string rawId = args?.Value<string>("itemId") ?? args?.Value<string>("id") ?? "";
+            if (!TryResolveTalisman(rawId, out var tdef))
+            {
+                ch.CharacterHandler.SendMessage(Service.Ack(rid, false, "Phù chú không hợp lệ."));
+                return;
+            }
+
+            double? aimX = args?["aimX"] != null && double.TryParse(args["aimX"].ToString(), out var ax) ? ax : null;
+            double? aimY = args?["aimY"] != null && double.TryParse(args["aimY"].ToString(), out var ay) ? ay : null;
+            double? dirX = args?["dirX"] != null && double.TryParse(args["dirX"].ToString(), out var dx) ? dx : null;
+            double? dirY = args?["dirY"] != null && double.TryParse(args["dirY"].ToString(), out var dy) ? dy : null;
+
+            object fxObj;
+            object warpObj;
+            string toastMsg;
+
             lock (ch.InventoryLock)
             {
                 var bag = EnsureObj(ch.SaveData, "bag");
-                if (GetBagCount(bag, itemId) <= 0)
+                if (GetBagCount(bag, tdef.ItemId) <= 0)
                 {
-                    ch.CharacterHandler.SendMessage(Service.Ack(rid, false, "Không có phù chú này trong túi."));
+                    ch.CharacterHandler.SendMessage(Service.Ack(rid, false, $"Trong túi không còn {tdef.Name}."));
                     return;
                 }
-                if (!SkillHandler.UseTalisman(ch, itemId, out var err))
+                if (!SkillHandler.UseTalisman(ch, tdef, aimX, aimY, dirX, dirY, out fxObj, out warpObj, out toastMsg, out var err))
                 {
                     ch.CharacterHandler.SendMessage(Service.Ack(rid, false, err));
                     return;
                 }
-                ConsumeBagItem(ch, itemId, 1, consumeBoundFirst: true);
+                ConsumeBagItem(ch, tdef.ItemId, 1, consumeBoundFirst: true);
+                ch.Dirty = true;
             }
+
+            CharacterDB.Update(ch);
+            ch.CharacterHandler.SendMessage(Service.Cs(ch));
             ch.CharacterHandler.PushState("talisman_use");
-            ch.CharacterHandler.SendMessage(Service.Ack(rid, true));
+            var extra = new Dictionary<string, object> { ["sp"] = ch.Sp };
+            if (fxObj != null) extra["fx"] = fxObj;
+            if (warpObj != null) extra["warp"] = warpObj;
+            ch.CharacterHandler.SendMessage(Service.Ack(rid, true, toast: toastMsg, extra: extra));
         }
 
         private static readonly Dictionary<string, (string OutputId, string DisplayName, Dictionary<string, int> Ingredients)> BuiltinBrewRecipes =
@@ -798,10 +911,20 @@ namespace TuTien2D_Server.Application.Handlers.Item
                         var flags = EnsureObj(ch.SaveData, "flags");
                         flags["luyen_tu_khi_dan"] = true;
                     }
+                    else if (string.Equals(outputId, "dan_ngu_hanh", StringComparison.OrdinalIgnoreCase))
+                    {
+                        var flags = EnsureObj(ch.SaveData, "flags");
+                        flags["luyen_dan_ngu_hanh"] = true;
+                    }
                     else if (string.Equals(outputId, "ngung_nguyen_dan", StringComparison.OrdinalIgnoreCase))
                     {
                         var flags = EnsureObj(ch.SaveData, "flags");
                         flags["luyen_ngung_nguyen"] = true;
+                    }
+                    else if (string.Equals(outputId, "hang_tran_dan", StringComparison.OrdinalIgnoreCase))
+                    {
+                        var flags = EnsureObj(ch.SaveData, "flags");
+                        flags["hoi_hang_tran_dan"] = true;
                     }
 
                     QuestHandler.TryAutoAdvance(ch);
@@ -816,6 +939,73 @@ namespace TuTien2D_Server.Application.Handlers.Item
                 extra: new Dictionary<string, object> { ["success"] = brewSuccess, ["itemId"] = brewSuccess ? outputId : "" }));
         }
 
+        private sealed record FormationShopEntry(string FormationId, string ItemId, string Name, int Cost, string RequireRealm);
+
+        private static readonly Dictionary<string, FormationShopEntry> FormationShop = new(StringComparer.OrdinalIgnoreCase)
+        {
+            ["liet_hoa"]     = new("liet_hoa",     "tran_ban_liet_hoa",     "Liệt Hỏa Trận Bàn",     2_000,   "truc_co_1"),
+            ["tu_linh"]      = new("tu_linh",      "tran_ban_tu_linh",      "Tụ Linh Trận Bàn",      2_000,   "truc_co_1"),
+            ["loan_loi_hoa"] = new("loan_loi_hoa", "tran_ban_loan_loi_hoa", "Loạn Lôi Hỏa Trận Bàn", 20_000,  "truc_co_1"),
+            ["tu_tuong"]     = new("tu_tuong",     "tran_ban_tu_tuong",     "Tứ Tượng Trận Bàn",     100_000, "ket_dan_1"),
+        };
+
+        /// <summary>
+        /// Mua Trận Bàn tại NPC Trận Pháp Sư Mặc Huyền (Thành Thăng Long).
+        /// </summary>
+        public static void HandleFormationBuy(CharModel ch, int rid, string rawFormationId)
+        {
+            string key = (rawFormationId ?? "").Trim().ToLowerInvariant();
+            if (key.StartsWith("tran_ban_")) key = key.Substring("tran_ban_".Length);
+            if (string.IsNullOrEmpty(key) || !FormationShop.TryGetValue(key, out var entry))
+            {
+                ch.CharacterHandler.SendMessage(Service.Ack(rid, false, "Quầy không có Trận bàn ấy."));
+                return;
+            }
+
+            if (!Cache.Gi().MeetsRealmRequirement(ch.RealmId, entry.RequireRealm))
+            {
+                string reqName = Cache.Gi().GetRealm(entry.RequireRealm)?.Name ?? entry.RequireRealm;
+                ch.CharacterHandler.SendMessage(Service.Ack(rid, false, $"Cần đạt {reqName} mới mua được {entry.Name}."));
+                return;
+            }
+
+            lock (ch.InventoryLock)
+            {
+                var bag = EnsureObj(ch.SaveData, "bag");
+                if (GetBagCount(bag, entry.ItemId) >= 1)
+                {
+                    ch.CharacterHandler.SendMessage(Service.Ack(rid, false, "Đã có Trận bàn này — dựng bao nhiêu lần cũng không mất."));
+                    return;
+                }
+                if (ch.Stones < entry.Cost)
+                {
+                    ch.CharacterHandler.SendMessage(Service.Ack(rid, false, $"Không đủ Linh Thạch (cần {entry.Cost:N0} LT)."));
+                    return;
+                }
+                if (!AddBagItem(ch, entry.ItemId, 1))
+                {
+                    ch.CharacterHandler.SendMessage(Service.Ack(rid, false, "Túi đồ đã đầy."));
+                    return;
+                }
+                ch.Stones -= entry.Cost;
+                QuestHandler.TryAutoAdvance(ch);
+                ch.Dirty = true;
+            }
+
+            CharacterDB.Update(ch);
+            ch.CharacterHandler.PushState("formation_buy");
+            ch.CharacterHandler.SendMessage(Service.Ack(rid, true,
+                toast: $"Đã mua {entry.Name} (-{entry.Cost:N0} Linh Thạch)!",
+                extra: new Dictionary<string, object>
+                {
+                    ["id"] = entry.FormationId,
+                    ["itemId"] = entry.ItemId,
+                    ["n"] = 1,
+                    ["cost"] = entry.Cost,
+                    ["stones"] = ch.Stones
+                }));
+        }
+
         public static void HandleShopBuyGeneric(CharModel ch, int rid, string rawItemId, int qty)
         {
             string itemId = NormalizeItemId(rawItemId);
@@ -823,8 +1013,11 @@ namespace TuTien2D_Server.Application.Handlers.Item
             if (!string.IsNullOrWhiteSpace(itemId) && !Cache.Gi().Items.ContainsKey(itemId))
             {
                 string bookCandidate = "bi_tich_" + itemId;
+                string tranCandidate = "tran_ban_" + itemId;
                 if (Cache.Gi().Items.ContainsKey(bookCandidate))
                     itemId = bookCandidate;
+                else if (Cache.Gi().Items.ContainsKey(tranCandidate))
+                    itemId = tranCandidate;
             }
             if (string.IsNullOrWhiteSpace(itemId) || !Cache.Gi().Items.TryGetValue(itemId, out var it))
             {
@@ -1072,7 +1265,7 @@ namespace TuTien2D_Server.Application.Handlers.Item
             ch.CharacterHandler.SendMessage(Service.Ack(rid, true, toast: "Đã tẩy niệm thành công!"));
         }
 
-        public static void HandleBuyFixedItem(CharModel ch, int rid, string rawItemId, int unitCost, int qty, string label)
+        public static void HandleBuyFixedItem(CharModel ch, int rid, string rawItemId, int unitCost, int qty, string label, bool isBound = false)
         {
             string itemId = NormalizeItemId(rawItemId);
             qty = Math.Clamp(qty <= 0 ? 1 : qty, 1, 50);
@@ -1081,10 +1274,10 @@ namespace TuTien2D_Server.Application.Handlers.Item
             {
                 if (ch.Stones < total)
                 {
-                    ch.CharacterHandler.SendMessage(Service.Ack(rid, false, $"Không đủ Linh Thạch (cần {total})."));
+                    ch.CharacterHandler.SendMessage(Service.Ack(rid, false, $"Không đủ Linh Thạch (cần {total:N0})."));
                     return;
                 }
-                if (!AddBagItem(ch, itemId, qty))
+                if (!AddBagItem(ch, itemId, qty, isBound: isBound))
                 {
                     ch.CharacterHandler.SendMessage(Service.Ack(rid, false, "Túi đồ đã đầy."));
                     return;
@@ -1095,7 +1288,7 @@ namespace TuTien2D_Server.Application.Handlers.Item
             }
             CharacterDB.Update(ch);
             ch.CharacterHandler.PushState("shop_buy");
-            ch.CharacterHandler.SendMessage(Service.Ack(rid, true, toast: $"Đã mua {label} x{qty}."));
+            ch.CharacterHandler.SendMessage(Service.Ack(rid, true, toast: $"Đã mua {label} ×{qty} (-{total:N0} LT)!"));
         }
     }
 }

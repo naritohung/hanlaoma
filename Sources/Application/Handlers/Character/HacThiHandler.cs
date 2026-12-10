@@ -8,6 +8,7 @@ using TuTien2D_Server.Application.IO;
 using TuTien2D_Server.Application.Main;
 using TuTien2D_Server.Application.Manager;
 using TuTien2D_Server.DatabaseManager;
+using TuTien2D_Server.DatabaseManager.Player;
 using CharModel = TuTien2D_Server.Model.Character.Character;
 
 namespace TuTien2D_Server.Application.Handlers.Character
@@ -32,6 +33,7 @@ namespace TuTien2D_Server.Application.Handlers.Character
             public string Id;
             public int BaseLtValue;
             public int ReqBac;
+            public int DailyQuota;
         }
 
         private sealed class DoiDef
@@ -47,16 +49,61 @@ namespace TuTien2D_Server.Application.Handlers.Character
 
         private static readonly Dictionary<string, ThuMuaDef> ThuMua = new Dictionary<string, ThuMuaDef>(StringComparer.OrdinalIgnoreCase)
         {
-            ["linh_ngu"] = new ThuMuaDef { Id = "linh_ngu", BaseLtValue = 40, ReqBac = 1 },
-            ["linh_ke_can"] = new ThuMuaDef { Id = "linh_ke_can", BaseLtValue = 60, ReqBac = 1 },
-            ["tran_than_thach"] = new ThuMuaDef { Id = "tran_than_thach", BaseLtValue = 120, ReqBac = 1 },
-            ["co_bich_moc"] = new ThuMuaDef { Id = "co_bich_moc", BaseLtValue = 80, ReqBac = 1 },
-            ["pha_canh_dan"] = new ThuMuaDef { Id = "pha_canh_dan", BaseLtValue = 300, ReqBac = 1 },
-            ["ngu_hanh_thao"] = new ThuMuaDef { Id = "ngu_hanh_thao", BaseLtValue = 100, ReqBac = 1 },
-            ["nguu_sung"] = new ThuMuaDef { Id = "nguu_sung", BaseLtValue = 150, ReqBac = 1 },
-            ["nanh_ho"] = new ThuMuaDef { Id = "nanh_ho", BaseLtValue = 150, ReqBac = 1 },
-            ["yeu_dan_cap_1"] = new ThuMuaDef { Id = "yeu_dan_cap_1", BaseLtValue = 100, ReqBac = 1 }
+            ["linh_ngu"] = new ThuMuaDef { Id = "linh_ngu", BaseLtValue = 40, ReqBac = 1, DailyQuota = 150 },
+            ["linh_ke_can"] = new ThuMuaDef { Id = "linh_ke_can", BaseLtValue = 60, ReqBac = 1, DailyQuota = 120 },
+            ["tran_than_thach"] = new ThuMuaDef { Id = "tran_than_thach", BaseLtValue = 120, ReqBac = 1, DailyQuota = 80 },
+            ["co_bich_moc"] = new ThuMuaDef { Id = "co_bich_moc", BaseLtValue = 80, ReqBac = 1, DailyQuota = 100 },
+            ["pha_canh_dan"] = new ThuMuaDef { Id = "pha_canh_dan", BaseLtValue = 300, ReqBac = 1, DailyQuota = 40 },
+            ["ngu_hanh_thao"] = new ThuMuaDef { Id = "ngu_hanh_thao", BaseLtValue = 100, ReqBac = 1, DailyQuota = 100 },
+            ["nguu_sung"] = new ThuMuaDef { Id = "nguu_sung", BaseLtValue = 150, ReqBac = 1, DailyQuota = 80 },
+            ["nanh_ho"] = new ThuMuaDef { Id = "nanh_ho", BaseLtValue = 150, ReqBac = 1, DailyQuota = 80 },
+            ["yeu_dan_cap_1"] = new ThuMuaDef { Id = "yeu_dan_cap_1", BaseLtValue = 100, ReqBac = 1, DailyQuota = 120 }
         };
+
+        private static readonly object QuotaLock = new object();
+        private static int _quotaDayIndex = -1;
+        private static readonly Dictionary<string, int> _dailyBoughtByItem = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+
+        private static int GetRemainingItemQuota(string itemId, long nowMs)
+        {
+            if (!ThuMua.TryGetValue(itemId, out var def)) return 0;
+            int day = GetVnDayIndex(nowMs);
+            lock (QuotaLock)
+            {
+                if (_quotaDayIndex != day)
+                {
+                    _quotaDayIndex = day;
+                    _dailyBoughtByItem.Clear();
+                }
+                int used = _dailyBoughtByItem.TryGetValue(def.Id, out var u) ? u : 0;
+                return Math.Max(0, def.DailyQuota - used);
+            }
+        }
+
+        private static bool TryConsumeItemQuota(string itemId, int qty, long nowMs, out int remainingAfter)
+        {
+            remainingAfter = 0;
+            if (!ThuMua.TryGetValue(itemId, out var def)) return false;
+            int day = GetVnDayIndex(nowMs);
+            lock (QuotaLock)
+            {
+                if (_quotaDayIndex != day)
+                {
+                    _quotaDayIndex = day;
+                    _dailyBoughtByItem.Clear();
+                }
+                int used = _dailyBoughtByItem.TryGetValue(def.Id, out var u) ? u : 0;
+                int rem = Math.Max(0, def.DailyQuota - used);
+                if (qty > rem)
+                {
+                    remainingAfter = rem;
+                    return false;
+                }
+                _dailyBoughtByItem[def.Id] = used + qty;
+                remainingAfter = Math.Max(0, def.DailyQuota - (used + qty));
+                return true;
+            }
+        }
 
         private static readonly Dictionary<string, DoiDef> QuayDoi = new Dictionary<string, DoiDef>(StringComparer.OrdinalIgnoreCase)
         {
@@ -70,7 +117,8 @@ namespace TuTien2D_Server.Application.Handlers.Character
             ["rau_con_bang"] = new DoiDef { Ma = "rau_con_bang", ItemId = "vc_rau_con_bang", Qty = 1, PricePhieu = 200, ReqBac = 1, Bound = true },
             ["phong_song_duc"] = new DoiDef { Ma = "phong_song_duc", ItemId = "phong_song_duc", Qty = 1, PricePhieu = 300, ReqBac = 1, Bound = true },
             ["vay_giao_long"] = new DoiDef { Ma = "vay_giao_long", ItemId = "giao_long_vay", Qty = 1, PricePhieu = 300, ReqBac = 1, Bound = true },
-            ["toai_khong_linh_chi"] = new DoiDef { Ma = "toai_khong_linh_chi", ItemId = "toai_khong_linh_chi", Qty = 1, PricePhieu = 200, ReqBac = 1, Bound = true, OneTime = true }
+            ["toai_khong_linh_chi"] = new DoiDef { Ma = "toai_khong_linh_chi", ItemId = "toai_khong_linh_chi", Qty = 1, PricePhieu = 200, ReqBac = 1, Bound = true, OneTime = true },
+            ["van_hoang_huyet_lan"] = new DoiDef { Ma = "van_hoang_huyet_lan", ItemId = "van_hoang_huyet_lan", Qty = 1, PricePhieu = 150, ReqBac = 1, Bound = true }
         };
 
         // ============================================================
@@ -197,6 +245,85 @@ namespace TuTien2D_Server.Application.Handlers.Character
             return 0;
         }
 
+        private static string GetTenBac(int bac) => bac switch
+        {
+            >= 3 => "Tâm Phúc",
+            2 => "Người Nhà",
+            1 => "Khách Quen",
+            _ => "Mặt Lạ"
+        };
+
+        private static int? GetMocKe(int bac) => bac switch
+        {
+            0 => 100,
+            1 => 500,
+            2 => 1500,
+            _ => null
+        };
+
+        /// <summary>
+        /// Tạo payload chuẩn 100% theo `HacThiUI` (Hắc Thị Tam Giới — Quỷ Nha Lão Nhân):
+        /// gồm `bac`, `tenBac`, `danh`, `mocKe`, `phieu`, `phieuNgay`, `tranNgay`, `tayNai`, `bang` (`id`, `gia`, `bac`, `khoa`, `con`, `co`).
+        /// </summary>
+        private static Dictionary<string, object> BuildShopSnapshot(CharModel ch, JObject ht, long nowMs)
+        {
+            var flags = ItemHandler.EnsureObj(ch.SaveData, "flags");
+            if (flags.Value<bool?>("giao_chuyen_dau") == true && (ht.Value<double?>("danh") ?? 0) < 100)
+                ht["danh"] = 100;
+
+            int bac = GetBacDanh(ht);
+            double danh = Math.Round(ht.Value<double?>("danh") ?? 0, 2);
+            int phieu = CountBagItem(ch, "hac_phieu");
+            int today = GetVnDayIndex(nowMs);
+            var pn = (JObject)ht["phieuNgay"];
+            double usedToday = (pn.Value<int?>("ngay") ?? 0) == today ? Math.Round(pn.Value<double?>("n") ?? 0, 2) : 0;
+            var tayNai = (JObject)ht["tayNai"];
+
+            var bang = ThuMua.Values.Select(t => new
+            {
+                id = t.Id,
+                gia = t.BaseLtValue,
+                bac = t.ReqBac,
+                khoa = bac < t.ReqBac,
+                con = GetRemainingItemQuota(t.Id, nowMs),
+                co = tayNai.Value<int?>(t.Id) ?? 0
+            }).ToArray();
+
+            object choObj = null;
+            if (Claims.TryGetValue(ch.Uid, out var claim))
+            {
+                lock (claim)
+                {
+                    if (claim.Stones > 0 || claim.Items.Count > 0)
+                    {
+                        choObj = new
+                        {
+                            phieu = 0,
+                            stones = claim.Stones,
+                            items = claim.Items.Select(kv => new { id = kv.Key, qty = kv.Value }).ToArray()
+                        };
+                    }
+                }
+            }
+
+            return new Dictionary<string, object>
+            {
+                ["ht"] = ht,
+                ["bac"] = bac,
+                ["tenBac"] = GetTenBac(bac),
+                ["danh"] = danh,
+                ["mocKe"] = GetMocKe(bac),
+                ["phieu"] = phieu,
+                ["phieuNgay"] = usedToday,
+                ["tranNgay"] = DailyPhieuCap,
+                ["tayNai"] = tayNai,
+                ["bang"] = bang,
+                ["kham"] = null,
+                ["cho"] = choObj,
+                ["bayGio"] = nowMs
+            };
+        }
+
         private static int GetVnDayIndex(long nowMs) => (int)((nowMs + VnOffsetMs) / DayMs);
 
         public static bool TryHandle(CharModel ch, int rid, string cmd, JObject args)
@@ -220,19 +347,7 @@ namespace TuTien2D_Server.Application.Handlers.Character
                 case "hacthi.xem":
                 case "hacthi.tayNai":
                     {
-                        var bang = ThuMua.Values.Select(t => new
-                        {
-                            id = t.Id,
-                            gia = t.BaseLtValue,
-                            bac = t.ReqBac
-                        }).ToArray();
-                        h.SendMessage(Service.Ack(rid, true, extra: new Dictionary<string, object>
-                        {
-                            ["ht"] = ht,
-                            ["tayNai"] = ht["tayNai"],
-                            ["bang"] = bang,
-                            ["bayGio"] = nowMs
-                        }));
+                        h.SendMessage(Service.Ack(rid, true, extra: BuildShopSnapshot(ch, ht, nowMs)));
                         return true;
                     }
 
@@ -240,39 +355,51 @@ namespace TuTien2D_Server.Application.Handlers.Character
                     {
                         string buoc = (args.Value<string>("buoc") ?? "").Trim();
                         if (!string.IsNullOrEmpty(buoc)) flags[buoc] = true;
+                        // Khớp chính xác HacThi.CO.GAP_AN_MAY = "gap_an_may_gu" trên client!
+                        if (buoc == "gap_an_may" || buoc == "gap_an_may_gu")
+                        {
+                            flags["gap_an_may"] = true;
+                            flags["gap_an_may_gu"] = true;
+                            flags["hoi_trung_ky"] = true;
+                        }
                         if (buoc == "hoi_hang_tran") flags["hoi_hang_tran_dan"] = true;
                         if (buoc == "nhan_so_sach")
                         {
-                            AddBagItem(ch, "so_sach_quy_nha", 1, bound: true);
+                            if (CountBagItem(ch, "so_sach_quy_nha") < 1)
+                                AddBagItem(ch, "so_sach_quy_nha", 1, bound: true);
                         }
                         QuestHandler.TryAutoAdvance(ch);
                         ch.Dirty = true;
+                        CharacterDB.Update(ch);
                         h.PushState("hacthi_noi");
-                        h.SendMessage(Service.Ack(rid, true, toast: "Đã ghi nhớ tin tức Hắc Thị."));
+                        string noiToast = (buoc == "gap_an_may" || buoc == "gap_an_may_gu")
+                            ? "Đã nhận việc từ Lão Ăn Mày Gù — hãy hạ 3 Hắc Y Tà Tu ở Rừng Mãng Xà, Đầm Lầy và Bãi Đá Hang Gió!"
+                            : "Đã ghi nhớ tin tức Hắc Thị.";
+                        h.SendMessage(Service.Ack(rid, true, toast: noiToast));
                         return true;
                     }
 
                 case "hacthi.amHieu":
                     {
                         string[] pieces = { "manh_giay_am_hieu_1", "manh_giay_am_hieu_2", "manh_giay_am_hieu_3" };
-                        if (ch.Player?.IsAdmin != true)
+                        bool hasAllPieces = pieces.All(p => CountBagItem(ch, p) >= 1);
+                        if (!hasAllPieces && ch.Player?.IsAdmin != true)
                         {
-                            foreach (var p in pieces)
-                            {
-                                if (CountBagItem(ch, p) < 1)
-                                {
-                                    h.SendMessage(Service.Ack(rid, false, why: "Cần đủ 3 mảnh giấy ám hiệu."));
-                                    return true;
-                                }
-                            }
-                            foreach (var p in pieces) RemoveBagItem(ch, p, 1);
+                            h.SendMessage(Service.Ack(rid, false, why: "Cần đủ 3 mảnh giấy ám hiệu (Thượng, Trung, Hạ)."));
+                            return true;
                         }
+                        foreach (var p in pieces) RemoveBagItem(ch, p, 1);
+
+                        flags["gap_an_may"] = true;
+                        flags["gap_an_may_gu"] = true;
                         flags["doc_am_hieu"] = true;
-                        AddBagItem(ch, "quy_dien", 1, bound: true);
+                        if (CountBagItem(ch, "quy_dien") < 1)
+                            AddBagItem(ch, "quy_dien", 1, bound: true);
                         QuestHandler.TryAutoAdvance(ch);
                         ch.Dirty = true;
+                        CharacterDB.Update(ch);
                         h.PushState("hacthi_amhieu");
-                        h.SendMessage(Service.Ack(rid, true, toast: "Đã nhận Quỷ Diện — cửa Hắc Thị đã mở!"));
+                        h.SendMessage(Service.Ack(rid, true, toast: "Đã đọc ám hiệu và nhận Quỷ Diện — cửa Hắc Thị đã mở!"));
                         return true;
                     }
 
@@ -311,8 +438,9 @@ namespace TuTien2D_Server.Application.Handlers.Character
                         }
                         tayNai[itemId] = curItem + qty;
                         ch.Dirty = true;
+                        CharacterDB.Update(ch);
                         h.PushState("hacthi_donggoi");
-                        h.SendMessage(Service.Ack(rid, true, toast: $"Đã đóng ×{qty} vào Tay Nải.", extra: new Dictionary<string, object> { ["tayNai"] = tayNai }));
+                        h.SendMessage(Service.Ack(rid, true, toast: $"Đã đóng ×{qty} vào Tay Nải.", extra: BuildShopSnapshot(ch, ht, nowMs)));
                         return true;
                     }
 
@@ -336,8 +464,9 @@ namespace TuTien2D_Server.Application.Handlers.Character
                         else tayNai[itemId] = cur - qty;
                         AddBagItem(ch, itemId, qty, bound: false);
                         ch.Dirty = true;
+                        CharacterDB.Update(ch);
                         h.PushState("hacthi_gora");
-                        h.SendMessage(Service.Ack(rid, true, toast: $"Đã gỡ ×{qty} về túi.", extra: new Dictionary<string, object> { ["tayNai"] = tayNai }));
+                        h.SendMessage(Service.Ack(rid, true, toast: $"Đã gỡ ×{qty} về túi.", extra: BuildShopSnapshot(ch, ht, nowMs)));
                         return true;
                     }
 
@@ -357,10 +486,15 @@ namespace TuTien2D_Server.Application.Handlers.Character
                         ht["danh"] = Math.Max(100, (ht.Value<double?>("danh") ?? 0) + 100);
                         ht["soChuyen"] = (ht.Value<int?>("soChuyen") ?? 0) + 1;
                         AddBagItem(ch, "hac_phieu", 12, bound: false);
+                        int curPk = flags.Value<int?>("hac_phuc_kich") ?? 0;
                         QuestHandler.TryAutoAdvance(ch);
                         ch.Dirty = true;
+                        CharacterDB.Update(ch);
                         h.PushState("hacthi_giaochuyen");
-                        h.SendMessage(Service.Ack(rid, true, toast: "Giao chuyến đầu thành công! Nhận +12 Hắc Phiếu & lên Khách Quen."));
+                        string msgGiao = curPk < 3
+                            ? $"Đã giao 5 Yêu Đan Cấp 1 cho Quỷ Nha (+12 Hắc Phiếu, lên Khách Quen)! Bây giờ hãy ra Hắc Phong Lĩnh tiêu diệt 3 Tà Tu Phục Kích ({curPk}/3)."
+                            : "Giao chuyến đầu thành công! Nhận +12 Hắc Phiếu & lên Khách Quen.";
+                        h.SendMessage(Service.Ack(rid, true, toast: msgGiao, extra: BuildShopSnapshot(ch, ht, nowMs)));
                         return true;
                     }
 
@@ -374,11 +508,24 @@ namespace TuTien2D_Server.Application.Handlers.Character
                             h.SendMessage(Service.Ack(rid, false, why: "Quỷ Nha không thu mua món này."));
                             return true;
                         }
+                        if (GetBacDanh(ht) < def.ReqBac)
+                        {
+                            h.SendMessage(Service.Ack(rid, false, why: $"Cần đạt {GetTenBac(def.ReqBac)} (giao chuyến đầu trước) mới bán được món này."));
+                            return true;
+                        }
                         var tayNai = (JObject)ht["tayNai"];
                         int cur = tayNai.Value<int?>(itemId) ?? 0;
                         if (cur < qty)
                         {
                             h.SendMessage(Service.Ack(rid, false, why: "Tay Nải không đủ hàng."));
+                            return true;
+                        }
+
+                        if (cmd == "hacthi.ban" && !TryConsumeItemQuota(itemId, qty, nowMs, out int remQuota))
+                        {
+                            h.SendMessage(Service.Ack(rid, false, why: remQuota > 0
+                                ? $"Quỷ Nha hôm nay chỉ còn nhận tối đa {remQuota} món này."
+                                : "Quỷ Nha hôm nay đã nhận đủ món này."));
                             return true;
                         }
 
@@ -389,8 +536,8 @@ namespace TuTien2D_Server.Application.Handlers.Character
 
                         int totalLtVal = def.BaseLtValue * qty;
                         double rawPhieu = Math.Floor(totalLtVal * 0.8 / 20.0 * 100.0) / 100.0;
-                        double grantedPhieu = Math.Min(remaining, rawPhieu);
-                        int ltGain = (int)Math.Floor(totalLtVal * 0.2);
+                        double grantedPhieu = cmd == "hacthi.cong" ? 0 : Math.Min(remaining, rawPhieu);
+                        int ltGain = cmd == "hacthi.cong" ? 0 : (int)Math.Floor(totalLtVal * 0.2);
 
                         if (cur == qty) tayNai.Remove(itemId);
                         else tayNai[itemId] = cur - qty;
@@ -404,11 +551,15 @@ namespace TuTien2D_Server.Application.Handlers.Character
 
                         pn["ngay"] = today;
                         pn["n"] = Math.Round(usedToday + grantedPhieu, 2);
-                        ht["danh"] = Math.Round((ht.Value<double?>("danh") ?? 0) + grantedPhieu * 2.0, 2);
+                        ht["danh"] = Math.Round((ht.Value<double?>("danh") ?? 0) + Math.Max(1.0, rawPhieu * 2.0), 2);
                         ht["soChuyen"] = (ht.Value<int?>("soChuyen") ?? 0) + 1;
                         ch.Dirty = true;
+                        CharacterDB.Update(ch);
                         h.PushState("hacthi_ban");
-                        h.SendMessage(Service.Ack(rid, true, toast: $"Bán thành công! +{grantedPhieu:0.##} Hắc Phiếu, +{ltGain} Linh Thạch."));
+                        string banToast = cmd == "hacthi.cong"
+                            ? $"Đã cống ×{qty} lấy điểm Hắc Thị!"
+                            : $"Bán thành công! +{grantedPhieu:0.##} Hắc Phiếu, +{ltGain} Linh Thạch.";
+                        h.SendMessage(Service.Ack(rid, true, toast: banToast, extra: BuildShopSnapshot(ch, ht, nowMs)));
                         return true;
                     }
 
@@ -441,9 +592,10 @@ namespace TuTien2D_Server.Application.Handlers.Character
                         if (ma == "huyet_ngoc_chi") flags["doi_huyet_ngoc_chi"] = true;
                         QuestHandler.TryAutoAdvance(ch);
                         ch.Dirty = true;
+                        CharacterDB.Update(ch);
                         h.PushState("hacthi_doi");
                         string name = Cache.Gi().Items.TryGetValue(def.ItemId, out var tpl) ? tpl.Name : def.ItemId;
-                        h.SendMessage(Service.Ack(rid, true, toast: $"Đã đổi thành công {name} ×{def.Qty}!"));
+                        h.SendMessage(Service.Ack(rid, true, toast: $"Đã đổi thành công {name} ×{def.Qty}!", extra: BuildShopSnapshot(ch, ht, nowMs)));
                         return true;
                     }
 

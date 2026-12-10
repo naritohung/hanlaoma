@@ -44,12 +44,12 @@ namespace TuTien2D_Server.Application.Manager
             return map.GetZone(zoneId);
         }
 
-        public void JoinMap(CharModel ch, string mapId, int zoneId = 0, int? customX = null, int? customY = null, int? customDir = null)
+        public void JoinMap(CharModel ch, string mapId, int zoneId = 0, int? customX = null, int? customY = null, int? customDir = null, bool forcePrivateSolo = false)
         {
             var map = GetMap(mapId);
             if (map == null) return;
 
-            var targetZone = map.IsPrivateSolo
+            var targetZone = (map.IsPrivateSolo || forcePrivateSolo)
                 ? map.GetOrCreatePrivateZone(ch.Uid)
                 : (zoneId > 0 ? map.GetZone(zoneId) : map.GetBestZone());
             if (targetZone == null) return;

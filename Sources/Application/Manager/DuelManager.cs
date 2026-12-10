@@ -34,6 +34,8 @@ namespace TuTien2D_Server.Application.Manager
         private readonly ConcurrentDictionary<string, DuelInvite> _invites = new();
         private readonly ConcurrentDictionary<string, DuelMatch> _activeByUid = new();
 
+        public bool IsInDuel(string uid) => !string.IsNullOrEmpty(uid) && _activeByUid.ContainsKey(uid);
+
         public bool AreInSameDuel(string uidA, string uidB)
         {
             return _activeByUid.TryGetValue(uidA, out var m) && (m.UidA == uidB || m.UidB == uidB);

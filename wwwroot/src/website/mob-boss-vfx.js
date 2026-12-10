@@ -13,7 +13,7 @@
     yl_tinh_son_ho: { k: 'kim', core: '#fff8db', mid: '#4cd98c', dark: '#1a4224', glow: '#ffe184', rgb: '242,188,62' },
     bach_ho_tuyet: { k: 'bang', core: '#f4fdff', mid: '#6cd2ff', dark: '#12385e', glow: '#bcefff', rgb: '108,210,255' },
     than_thu_xich_long: { k: 'hoa', core: '#fff4cc', mid: '#ff5d1f', dark: '#540e04', glow: '#ffb04a', rgb: '255,93,31' },
-    hoang_cuu_bao: { k: 'huyet', core: '#ffe2e8', mid: '#e0243c', dark: '#3b050d', glow: '#ff7084', rgb: '224,36,60' },
+    hoang_cuu_bao: { k: 'loi', core: '#fffbe0', mid: '#ffb820', dark: '#4a2604', glow: '#ffe478', rgb: '255,184,32' },
     hsg_giao_chu: { k: 'huyet', core: '#ffe2e8', mid: '#d81e3a', dark: '#36040d', glow: '#ff667e', rgb: '216,30,58' },
     hsg_bang_thi: { k: 'bang', core: '#f0fcff', mid: '#58c9ff', dark: '#0d3158', glow: '#b0ecff', rgb: '88,201,255' },
     hsg_thiet_thu: { k: 'tho', core: '#fff0cc', mid: '#d6973c', dark: '#452b0e', glow: '#f5cc78', rgb: '214,151,60' },
@@ -99,7 +99,7 @@
     linh_ho_tran_son: {"cols":4,"fw":256,"fh":184,"sprite":{"w":176,"h":126,"ax":96,"ay":118},"drawScale":1.62,"barY":138,"shadow":{"rx":56,"ry":11},"anims":{"idle":[0,4],"walk":[4,6],"run":[4,6],"attack":[10,4],"attack2":[16,4],"attack3":[11,4],"roar":[14,2],"hurt":[20,2],"die":[20,5],"jump":[10,1],"pounce":[11,2]},"attackAnims":["attack","attack2","attack3"],"clearDirs":false,"clearDeathVfx":true},
     hac_a_cau: {"cols":6,"fw":320,"fh":256,"sprite":{"w":196,"h":156,"ax":98,"ay":146},"drawScale":1.68,"barY":162,"shadow":{"rx":56,"ry":12},"anims":{"idle":[0,4],"walk":[4,6],"run":[4,6],"attack":[10,4],"attack2":[14,4],"attack3":[18,4],"roar":[22,2],"hurt":[24,2],"die":[26,5],"jump":[31,2],"pounce":[33,2]},"attackAnims":["attack","attack2","attack3"],"clearDirs":true,"clearDeathVfx":true},
     song_duc_ma_bao: {"cols":5,"fw":512,"fh":368,"sprite":{"w":238,"h":170,"ax":122,"ay":160},"drawScale":1.72,"barY":172,"shadow":{"rx":64,"ry":13},"anims":{"idle":[0,2],"walk":[2,5],"run":[2,5],"attack":[7,3],"attack2":[10,5],"attack3":[15,5],"roar":[7,3],"hurt":[20,1],"die":[20,5],"jump":[15,2],"pounce":[7,2]},"attackAnims":["attack","attack2","attack3"],"clearDirs":false,"clearDeathVfx":true},
-    nhen_bach_ngoc: {"cols":6,"fw":320,"fh":256,"sprite":{"w":198,"h":160,"ax":99,"ay":148},"drawScale":1.65,"barY":158,"shadow":{"rx":56,"ry":12},"anims":{"idle":[0,6],"walk":[6,6],"run":[6,6],"attack":[12,6],"attack2":[18,6],"attack3":[18,6],"roar":[18,4],"hurt":[24,4],"die":[30,6],"jump":[18,3],"pounce":[12,4]},"attackAnims":["attack","attack2","attack3"],"clearDirs":false,"clearDeathVfx":true},
+    nhen_bach_ngoc: {"cols":4,"fw":288,"fh":224,"sprite":{"w":144,"h":112,"ax":72,"ay":76},"drawScale":1.0,"barY":66,"shadow":{"rx":50,"ry":16},"anims":{"idle":[0,2],"walk":[2,2],"run":[2,2],"attack":[4,2],"attack2":[5,1],"attack3":[4,2],"roar":[5,1],"hurt":[6,1],"die":[7,1],"jump":[5,1],"pounce":[5,1]},"attackAnims":["attack","attack2"],"clearDirs":false,"clearDeathVfx":true,"customFps":{"idle":3,"walk":6,"run":7,"attack":7,"attack2":6,"attack3":7,"roar":6,"hurt":6,"jump":6,"pounce":6}},
     hsg_xa_thi: {"cols":6,"fw":216,"fh":224,"sprite":{"w":112,"h":116,"ax":56,"ay":110},"drawScale":1.38,"barY":126,"anims":{"idle":[0,4],"walk":[4,6],"run":[4,6],"attack":[10,4],"attack2":[14,4],"attack3":[18,4],"roar":[22,2],"hurt":[24,2],"die":[26,5],"jump":[31,2],"pounce":[33,2]},"attackAnims":["attack","attack2","attack3"],"clearDirs":true,"clearDeathVfx":true},
     htd_loi_thu: {"cols":6,"fw":240,"fh":200,"sprite":{"w":144,"h":120,"ax":72,"ay":114},"drawScale":1.48,"barY":134,"anims":{"idle":[0,4],"walk":[4,6],"run":[4,6],"attack":[10,4],"attack2":[14,4],"attack3":[18,4],"roar":[22,2],"hurt":[24,2],"die":[26,5],"jump":[31,2],"pounce":[33,2]},"attackAnims":["attack","attack2","attack3"],"clearDirs":false,"clearDeathVfx":true},
     hsg_giao_chu: {"cols":6,"fw":224,"fh":232,"sprite":{"w":122,"h":126,"ax":61,"ay":120},"drawScale":1.55,"barY":148,"anims":{"idle":[0,4],"walk":[4,6],"run":[4,6],"attack":[10,4],"attack2":[14,4],"attack3":[18,4],"roar":[22,2],"hurt":[24,2],"die":[26,5],"jump":[31,2],"pounce":[33,2]},"attackAnims":["attack","attack2","attack3"],"clearDirs":true,"clearDeathVfx":true},
@@ -143,7 +143,7 @@
   };
 
   function boostSheetFps(sh) {
-    if (!sh || !sh.anims) return;
+    if (!sh || !sh.anims || sh._customFpsLock) return;
     sh.fps = clamp(Math.max(13, Math.round((sh.fps || 8) * 1.45)), 13, 18);
     var af = sh.animFps || (sh.animFps = {});
     af.idle = Math.max(af.idle || 0, 6);
@@ -185,6 +185,11 @@
     if (spec.attackAnims) sh.attackAnims = spec.attackAnims.slice();
     sh.actionDriven = true;
     boostSheetFps(sh);
+    if (spec.customFps) {
+      sh.animFps = Object.assign(sh.animFps || {}, spec.customFps);
+      sh.fps = spec.customFps.run || 7;
+      sh._customFpsLock = true;
+    }
   }
 
   function upgradeEnemyDefs(NS) {
@@ -277,9 +282,11 @@
 
   window.__initMobBossVfx = function (NS) {
     if (!NS || NS.MobBossVFX) return;
+    window.__ns_ = NS;
 
     safe(function () { upgradeEnemyDefs(NS); });
     safe(function () { if (window.__initXichLongDragon) window.__initXichLongDragon(NS); });
+    safe(function () { if (window.__initHoangCuuBao) window.__initHoangCuuBao(NS); });
 
     function findEnemyById(id) {
       var sw = NS.SceneWorld;
@@ -774,6 +781,15 @@
       var lbl = pkt.lbl || '';
       var hint = pkt.hint || '';
 
+      // Đồng bộ trực tiếp hoạt ảnh 12-frame cho Thần Thú · Xích Long (bay phun lửa, quét lửa 90°, chồm đập cánh!)
+      if (mob && (mobType === 'than_thu_xich_long' || (mob.def && mob.def.giaoLong && mob.def.giaoLong.xichLong))) {
+        safe(function () {
+          if (window.__XichLongEngine && window.__XichLongEngine.queueSkill) {
+            window.__XichLongEngine.queueSkill(mob, pkt);
+          }
+        });
+      }
+
       // 0. QUÁI THƯỜNG & BOSS BẬT NHẢY ĐUỔI MỤC TIÊU (`mob_hop`)!
       if (sk === 'mob_hop') {
         if (mob) {
@@ -1048,6 +1064,35 @@
             spawnCustomSheetAt(sk, tx, ty, r, false);
             safe(function () { if (NS.Camera && NS.Camera.shake) NS.Camera.shake(3.6, 0.25); });
             playSfx((CUSTOM_SHEETS[sk] && CUSTOM_SHEETS[sk].sfx) || 'boss_nova', tx, ty, 0.78);
+          }
+        });
+        return;
+      }
+
+      // === CƠ CHẾ RIÊNG XÍCH LONG: ĐẰNG KHÔNG PHẦN ĐỊA (`sky_inferno`) — RỒNG BAY PHUN BIỂN LỬA 3 ĐỢT ===
+      if (mk === 'sky_inferno') {
+        var totalWaves = Math.max(2, Math.min(4, cnt || 3));
+        pushVfx({
+          sub: 'boss_telegraph', sh: 'disk', x: tx, y: ty, r: r, ir: 0, hw: hw, ang: angRad,
+          lbl: lbl, hint: hint, theme: theme, life: Math.max(0.5, wind),
+          onEnd: function () {
+            for (var wi = 0; wi < totalWaves; wi++) {
+              (function (waveIdx) {
+                var delay = waveIdx * 0.44;
+                var fireWave = function () {
+                  spawnCustomSheetAt(sk, tx, ty, r * 0.96, false);
+                  for (var sub = 0; sub < 3; sub++) {
+                    var a = (sub / 3) * TWO_PI + waveIdx * 1.1;
+                    var distSub = r * 0.48;
+                    spawnCustomSheetAt(sk, tx + Math.cos(a) * distSub, ty + Math.sin(a) * distSub * 0.48, r * 0.48, false);
+                  }
+                  safe(function () { if (NS.Camera && NS.Camera.shake) NS.Camera.shake(waveIdx === 0 ? 4.2 : 2.8, 0.25); });
+                  playSfx(waveIdx === 0 ? 'boss_ultimate' : 'boss_nova', tx, ty, waveIdx === 0 ? 0.85 : 0.72);
+                };
+                if (delay <= 0.01) fireWave();
+                else pushVfx({ sub: 'timer_cb', x: tx, y: ty, life: delay, onEnd: fireWave });
+              })(wi);
+            }
           }
         });
         return;
@@ -1576,6 +1621,9 @@
 
     safe(function () {
       if (typeof window.__initVillageDragon === 'function') window.__initVillageDragon(NS);
+      if (typeof window.__initChienBangArenaVFX === 'function') window.__initChienBangArenaVFX(NS);
+      if (typeof window.__initHoangCuuBao === 'function') window.__initHoangCuuBao(NS);
+      if (typeof window.__initHuyetMaCoc === 'function') window.__initHuyetMaCoc(NS);
     });
   };
 })();

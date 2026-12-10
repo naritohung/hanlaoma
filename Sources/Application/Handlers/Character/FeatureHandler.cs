@@ -38,6 +38,8 @@ namespace TuTien2D_Server.Application.Handlers.Character
                 return HuThienHandler.TryHandle(ch, rid, cmd, args);
             if (cmd.StartsWith("lamlang.", StringComparison.OrdinalIgnoreCase))
                 return LamLangHandler.TryHandle(ch, rid, cmd, args);
+            if (cmd.StartsWith("hmc.", StringComparison.OrdinalIgnoreCase))
+                return HuyetMaCocHandler.TryHandle(ch, rid, cmd, args);
             if (cmd.StartsWith("vetnut.", StringComparison.OrdinalIgnoreCase))
                 return VetNutHandler.TryHandle(ch, rid, cmd, args);
             if (cmd.StartsWith("linhthu.", StringComparison.OrdinalIgnoreCase))
@@ -87,24 +89,33 @@ namespace TuTien2D_Server.Application.Handlers.Character
                     HandleSectList(ch, rid, args);
                     return true;
                 case "sect.lap":
-                    ClanHandler.HandleCreateSect(ch, rid, args.Value<string>("ten") ?? args.Value<string>("name"), args.Value<string>("phe"));
+                    ClanHandler.HandleCreateSect(
+                        ch, rid,
+                        args.Value<string>("ten") ?? args.Value<string>("name"),
+                        args.Value<string>("phe"),
+                        args.Value<string>("slogan") ?? args.Value<string>("khauHieu") ?? "",
+                        args.Value<string>("bieuTuong") ?? "kiem");
                     return true;
                 case "sect.xinVao":
                     HandleSectJoin(ch, rid, args.Value<int?>("sectId") ?? args.Value<int?>("id") ?? 0);
                     return true;
                 case "sect.roi":
+                    HandleSectLeave(ch, rid, disband: false);
+                    return true;
                 case "sect.giaiTan":
-                    HandleSectLeave(ch, rid);
+                    HandleSectLeave(ch, rid, disband: true);
                     return true;
                 case "sect.dongGop":
                     HandleSectDonate(ch, rid, args.Value<int?>("so") ?? args.Value<int?>("amount") ?? 100);
+                    return true;
+                case "sect.muaLenh":
+                    ClanHandler.HandleBuySectToken(ch, rid);
                     return true;
                 case "sect.nangCap":
                 case "sect.sua":
                 case "sect.moi":
                 case "sect.traLoiMoi":
                 case "sect.huyDon":
-                case "sect.muaLenh":
                     h.SendMessage(Service.Ack(rid, true, toast: "Đã cập nhật Tông Môn."));
                     ClanHandler.PushSectState(ch, cmd);
                     return true;
@@ -230,7 +241,7 @@ namespace TuTien2D_Server.Application.Handlers.Character
                     HandleHonThinh(ch, rid, "doc");
                     return true;
                 case "hon.luyen":
-                    HandleHonLuyen(ch, rid);
+                    HandleHonLuyen(ch, rid, args);
                     return true;
                 case "hon.traVat":
                     HandleHonTraVat(ch, rid);
@@ -240,30 +251,15 @@ namespace TuTien2D_Server.Application.Handlers.Character
                     return true;
 
                 case "daiphu.thachDau":
-                    {
-                        bool isAdminDp = ch.Player?.IsAdmin == true;
-                        if (!isAdminDp && !Cache.Gi().MeetsRealmRequirement(ch.RealmId, "luyen_khi_10"))
-                        {
-                            h.SendMessage(Service.Ack(rid, false, why: "Cần đạt Luyện Khí Tầng 10 mới có thể thỉnh giáo Đại Phu."));
-                            return true;
-                        }
-                        var fl = ItemHandler.EnsureObj(ch.SaveData, "flags");
-                        // Cờ chính xác của client: Quest.recordDaiPhuWin() chỉ bật khi đang ở GĐ 22
-                        if ((ch.SaveData.Value<int?>("stage") ?? 0) == 22)
-                        {
-                            fl["thang_dai_phu"] = true;
-                            fl["dai_phu_dau_xong"] = true;
-                        }
-                        QuestHandler.TryAutoAdvance(ch);
-                        ch.Dirty = true;
-                        CharacterDB.Update(ch);
-                        h.PushState("daiphu_dau");
-                        h.SendMessage(Service.Ack(rid, true, toast: "Đã tỷ thí thắng Đại Phu ở Sân Đấu!"));
-                        return true;
-                    }
-                case "doilenh.doi":
-                case "tanNien.ban":
+                    DaiPhuDuelHandler.HandleStartBattle(ch, rid);
+                    return true;
                 case "tanNien.mua":
+                    HandleTanNienBuy(ch, rid, args.Value<int?>("n") ?? 1);
+                    return true;
+                case "tanNien.ban":
+                    HandleTanNienFire(ch, rid, args.Value<int?>("n") ?? 1);
+                    return true;
+                case "doilenh.doi":
                 case "huy":
                 case "email.soat":
                     h.SendMessage(Service.Ack(rid, true));
@@ -494,23 +490,14 @@ namespace TuTien2D_Server.Application.Handlers.Character
             object tong = null;
             if (ch.SectId.HasValue && SectManager.Gi().Sects.TryGetValue(ch.SectId.Value, out var s))
             {
-                tong = new
-                {
-                    id = s.Id,
-                    ten = s.Name,
-                    phe = s.Phe,
-                    cap = s.Level,
-                    exp = s.Exp,
-                    khauHieu = s.Slogan,
-                    tongChu = s.LeaderUid,
-                    thanhVien = s.Members.Select(m => new { id = m.Uid, ten = m.Name, chuc = m.Role }).ToList()
-                };
+                tong = ClanHandler.BuildSectPayload(s, ch);
             }
             ch.CharacterHandler.SendMessage(Service.Ack(rid, true, extra: new Dictionary<string, object>
             {
                 ["tong"] = tong,
                 ["chat"] = new List<object>(),
-                ["lap"] = new { du = ch.Stones >= 500, dong = new[] { "Cần 500 Linh Thạch để khai tông lập phái." } }
+                ["phe"] = ClanHandler.BuildPheList(),
+                ["lap"] = ClanHandler.BuildCreateConditions(ch)
             }));
         }
 
@@ -518,24 +505,40 @@ namespace TuTien2D_Server.Application.Handlers.Character
         {
             var tim = (args.Value<string>("tim") ?? "").Trim().ToLowerInvariant();
             var phe = (args.Value<string>("phe") ?? "").Trim().ToLowerInvariant();
+            bool conCho = args.Value<bool?>("conCho") == true;
             var ds = SectManager.Gi().Sects.Values
                 .Where(s => (string.IsNullOrEmpty(tim) || s.Name.ToLowerInvariant().Contains(tim)) &&
-                            (string.IsNullOrEmpty(phe) || s.Phe.ToLowerInvariant() == phe))
-                .Select(s => new
+                            (string.IsNullOrEmpty(phe) || SectDB.NormalizePhe(s.Phe) == SectDB.NormalizePhe(phe)) &&
+                            (!conCho || s.Members.Count < ClanHandler.GetCapMaxMembers(s.Level)))
+                .Select(s =>
                 {
-                    id = s.Id,
-                    ten = s.Name,
-                    phe = s.Phe,
-                    cap = s.Level,
-                    soThanhVien = s.Members.Count,
-                    toiDa = 30,
-                    khauHieu = s.Slogan
+                    int cap = Math.Clamp(s.Level, 1, 3);
+                    int tran = ClanHandler.GetCapMaxMembers(cap);
+                    string normPhe = SectDB.NormalizePhe(s.Phe);
+                    return new
+                    {
+                        id = s.Id,
+                        ten = s.Name,
+                        phe = normPhe,
+                        pheTen = ClanHandler.GetPheName(normPhe),
+                        cap,
+                        capTen = ClanHandler.GetCapName(cap),
+                        bieuTuong = string.IsNullOrWhiteSpace(s.Emblem) ? "kiem" : s.Emblem,
+                        so = s.Members.Count,
+                        soThanhVien = s.Members.Count,
+                        tran,
+                        toiDa = tran,
+                        slogan = s.Slogan ?? "",
+                        khauHieu = s.Slogan ?? "",
+                        daGuiDon = false
+                    };
                 }).ToList();
 
             ch.CharacterHandler.SendMessage(Service.Ack(rid, true, extra: new Dictionary<string, object>
             {
                 ["ds"] = ds,
-                ["list"] = ds
+                ["list"] = ds,
+                ["phe"] = ClanHandler.BuildPheList()
             }));
         }
 
@@ -551,9 +554,18 @@ namespace TuTien2D_Server.Application.Handlers.Character
                 ch.CharacterHandler.SendMessage(Service.Ack(rid, false, "Tông Môn không tồn tại."));
                 return;
             }
+            int maxMem = ClanHandler.GetCapMaxMembers(sect.Level);
+            if (sect.Members.Count >= maxMem)
+            {
+                ch.CharacterHandler.SendMessage(Service.Ack(rid, false, "Tông Môn đã đủ thành viên."));
+                return;
+            }
             ch.SectId = sect.Id;
-            ch.SectRole = "member";
-            sect.Members.Add(new Model.Clan.SectMember { Uid = ch.Uid, Name = ch.Name, Role = "member" });
+            ch.SectRole = "truyen_nhan";
+            sect.Members.RemoveAll(m => m.Uid == ch.Uid);
+            sect.Members.Add(new Model.Clan.SectMember { Uid = ch.Uid, Name = ch.Name, Role = "truyen_nhan", Realm = ch.RealmId });
+            SectDB.Update(sect);
+            Item.ItemHandler.EnsureObj(ch.SaveData, "flags")["co_tong_mon"] = true;
             QuestHandler.TryAutoAdvance(ch);
             CharacterDB.Update(ch);
             ch.CharacterHandler.PushState("sect_join");
@@ -561,22 +573,54 @@ namespace TuTien2D_Server.Application.Handlers.Character
             ch.CharacterHandler.SendMessage(Service.Ack(rid, true, toast: $"Đã gia nhập Tông Môn `{sect.Name}`!"));
         }
 
-        private static void HandleSectLeave(CharModel ch, int rid)
+        private static void HandleSectLeave(CharModel ch, int rid, bool disband = false)
         {
             if (!ch.SectId.HasValue)
             {
                 ch.CharacterHandler.SendMessage(Service.Ack(rid, false, "Ngươi chưa gia nhập Tông Môn nào."));
                 return;
             }
-            if (SectManager.Gi().Sects.TryGetValue(ch.SectId.Value, out var sect))
+            int oldSectId = ch.SectId.Value;
+            if (SectManager.Gi().Sects.TryGetValue(oldSectId, out var sect))
             {
-                sect.Members.RemoveAll(m => m.Uid == ch.Uid);
+                if (disband && sect.LeaderUid == ch.Uid)
+                {
+                    var memberUids = sect.Members.Select(m => m.Uid).ToList();
+                    SectManager.Gi().Sects.TryRemove(oldSectId, out _);
+                    try { SectDB.Delete(oldSectId); } catch { }
+                    foreach (var muid in memberUids)
+                    {
+                        var mc = ClientManager.Gi().GetCharacter(muid);
+                        if (mc != null && mc.Uid != ch.Uid)
+                        {
+                            mc.SectId = null;
+                            mc.SectRole = null;
+                            CharacterDB.Update(mc);
+                            ClanHandler.PushSectState(mc, "disband");
+                            mc.CharacterHandler.PushState("sect_disband");
+                        }
+                    }
+                }
+                else
+                {
+                    sect.Members.RemoveAll(m => m.Uid == ch.Uid);
+                    if (sect.Members.Count == 0)
+                    {
+                        SectManager.Gi().Sects.TryRemove(oldSectId, out _);
+                        try { SectDB.Delete(oldSectId); } catch { }
+                    }
+                    else
+                    {
+                        SectDB.Update(sect);
+                    }
+                }
             }
             ch.SectId = null;
             ch.SectRole = null;
             CharacterDB.Update(ch);
-            ClanHandler.PushSectState(ch, "leave");
-            ch.CharacterHandler.SendMessage(Service.Ack(rid, true, toast: "Đã rời khỏi Tông Môn."));
+            ClanHandler.PushSectState(ch, disband ? "disband" : "leave");
+            ch.CharacterHandler.PushState(disband ? "sect_disband" : "sect_leave");
+            ch.CharacterHandler.SendMessage(Service.Ack(rid, true, toast: disband ? "Đã giải tán Tông Môn." : "Đã rời khỏi Tông Môn."));
         }
 
         private static void HandleSectDonate(CharModel ch, int rid, int amount)
@@ -594,7 +638,12 @@ namespace TuTien2D_Server.Application.Handlers.Character
             }
             ch.Stones -= amount;
             sect.Exp += amount;
+            var mem = sect.Members.FirstOrDefault(m => m.Uid == ch.Uid);
+            if (mem != null) mem.Contribution += amount;
+            SectDB.Update(sect);
             ch.Dirty = true;
+            CharacterDB.Update(ch);
+            ClanHandler.PushSectState(ch, "donate");
             ch.CharacterHandler.PushState("sect_donate");
             ch.CharacterHandler.SendMessage(Service.Ack(rid, true, toast: $"Đã đóng góp {amount} Linh Thạch cho `{sect.Name}`!"));
         }
@@ -648,9 +697,11 @@ namespace TuTien2D_Server.Application.Handlers.Character
 
         private static void HandleAppearanceBuy(CharModel ch, int rid, string field, string value)
         {
+            field = (field ?? "").Trim();
+            value = (value ?? "").Trim();
             if (string.IsNullOrWhiteSpace(field) || string.IsNullOrWhiteSpace(value))
             {
-                ch.CharacterHandler.SendMessage(Service.Ack(rid, false, "Thiếu thông tin ngoại trang."));
+                ch.CharacterHandler.SendMessage(Service.Ack(rid, false, "Thiếu thông tin ngoại hình."));
                 return;
             }
             var allowed = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
@@ -659,17 +710,94 @@ namespace TuTien2D_Server.Application.Handlers.Character
             };
             if (!allowed.Contains(field))
             {
-                ch.CharacterHandler.SendMessage(Service.Ack(rid, false, "Mục ngoại trang không hợp lệ."));
+                ch.CharacterHandler.SendMessage(Service.Ack(rid, false, "Mục ngoại hình không hợp lệ."));
                 return;
             }
-            ch.Appearance ??= new JObject();
-            ch.Appearance[field] = value;
-            ch.Dirty = true;
+
+            const int cost = 100;
+            lock (ch.InventoryLock)
+            {
+                ch.Appearance ??= new JObject();
+                string currentVal = ch.Appearance.Value<string>(field) ?? "";
+                if (string.Equals(currentVal, value, StringComparison.Ordinal))
+                {
+                    ch.CharacterHandler.SendMessage(Service.Ack(rid, false, "Đang dùng mẫu ngoại hình này rồi."));
+                    return;
+                }
+                if (ch.Stones < cost)
+                {
+                    ch.CharacterHandler.SendMessage(Service.Ack(rid, false, $"Không đủ {cost} Linh Thạch để đổi ngoại hình."));
+                    return;
+                }
+                ch.Stones -= cost;
+                ch.Appearance[field] = value;
+                if (string.IsNullOrWhiteSpace(ch.Appearance.Value<string>("name")))
+                    ch.Appearance["name"] = ch.Name;
+                ch.Dirty = true;
+            }
+
             CharacterDB.Update(ch);
             ch.CharacterHandler.PushState("appearance");
-            ch.CharacterHandler.SendMessage(Service.Ack(rid, true, toast: "Đã đổi ngoại trang!", extra: new Dictionary<string, object>
+            ch.BroadcastVisualUpdate();
+            ch.CharacterHandler.SendMessage(Service.Ack(rid, true, toast: $"Đã đổi ngoại hình (-{cost} Linh Thạch)!", extra: new Dictionary<string, object>
             {
+                ["field"] = field,
+                ["value"] = value,
+                ["cost"] = cost,
+                ["stones"] = ch.Stones,
                 ["appearance"] = ch.Appearance
+            }));
+        }
+
+        private static void HandleTanNienBuy(CharModel ch, int rid, int qty)
+        {
+            qty = Math.Clamp(qty <= 0 ? 1 : qty, 1, 50);
+            const int unitPrice = 10_000;
+            long total = (long)unitPrice * qty;
+            lock (ch.InventoryLock)
+            {
+                if (ch.Stones < total)
+                {
+                    ch.CharacterHandler.SendMessage(Service.Ack(rid, false, $"Không đủ Linh Thạch (cần {total:N0})."));
+                    return;
+                }
+                if (!ItemHandler.AddBagItem(ch, "phao_hoa_tan_nien", qty, isBound: true))
+                {
+                    ch.CharacterHandler.SendMessage(Service.Ack(rid, false, "Túi đồ đã đầy."));
+                    return;
+                }
+                ch.Stones -= total;
+                ch.Dirty = true;
+            }
+            CharacterDB.Update(ch);
+            ch.CharacterHandler.PushState("tan_nien_mua");
+            ch.CharacterHandler.SendMessage(Service.Ack(rid, true, toast: $"Đã mua Pháo Hoa Tân Niên ×{qty} (-{total:N0} LT)!"));
+        }
+
+        private static void HandleTanNienFire(CharModel ch, int rid, int qty)
+        {
+            qty = Math.Clamp(qty <= 0 ? 1 : qty, 1, 10);
+            int totalFired = 0;
+            lock (ch.InventoryLock)
+            {
+                if (!ItemHandler.ConsumeBagItem(ch, "phao_hoa_tan_nien", qty, consumeBoundFirst: true))
+                {
+                    ch.CharacterHandler.SendMessage(Service.Ack(rid, false, "Không đủ Pháo Hoa Tân Niên trong túi."));
+                    return;
+                }
+                var flags = ItemHandler.EnsureObj(ch.SaveData, "flags");
+                totalFired = (flags.Value<int?>("tan_nien_2027_ban") ?? 0) + qty;
+                flags["tan_nien_2027_ban"] = totalFired;
+                ch.SaveData["tanNienDiem"] = (ch.SaveData.Value<int?>("tanNienDiem") ?? 0) + qty;
+                ch.Dirty = true;
+            }
+            CharacterDB.Update(ch);
+            ch.CharacterHandler.PushState("tan_nien_ban");
+            ch.Zone?.ZoneHandler.Broadcast(Service.Act(new { id = ch.Uid, k = "phao_hoa_tan_nien", x = ch.X, y = ch.Y, n = qty }));
+            ch.CharacterHandler.SendMessage(Service.Ack(rid, true, toast: $"Đã bắn {qty} quả Pháo Hoa Tân Niên! (Tổng: {totalFired})", extra: new Dictionary<string, object>
+            {
+                ["n"] = qty,
+                ["tong"] = totalFired
             }));
         }
 
@@ -976,15 +1104,39 @@ namespace TuTien2D_Server.Application.Handlers.Character
             new[] { ("chinh_khi", 1000), ("hiep_nghia_lenh", 100), ("tru_ma_lenh", 10), ("thu_hon_6", 5) }
         };
 
-        public static string DetectCurrentDao(CharModel ch)
+        public static string DetectCurrentDao(CharModel ch, string preferredDao = null)
         {
+            if (ch?.SaveData == null) return "";
             var bag = ItemHandler.EnsureObj(ch.SaveData, "bag");
+
+            if (!string.IsNullOrWhiteSpace(preferredDao))
+            {
+                string prefKey = preferredDao.Trim().ToLowerInvariant();
+                if (DaoDefs.TryGetValue(prefKey, out var prefDef) && ItemHandler.GetBagCount(bag, prefDef.VatId) > 0)
+                    return prefDef.Key;
+            }
+
+            string savedDao = (ch.SaveData.Value<string>("dao") ?? "").Trim().ToLowerInvariant();
+            if (!string.IsNullOrEmpty(savedDao) && DaoDefs.TryGetValue(savedDao, out var savedDef) && ItemHandler.GetBagCount(bag, savedDef.VatId) > 0)
+                return savedDef.Key;
+
             foreach (var kv in DaoDefs)
             {
                 if (ItemHandler.GetBagCount(bag, kv.Value.VatId) > 0)
                     return kv.Key;
             }
             return "";
+        }
+
+        public static (string DaoKey, int BayCount) GetDaoKeyAndBayCount(CharModel ch)
+        {
+            if (ch?.SaveData == null) return ("", 0);
+            string daoKey = DetectCurrentDao(ch);
+            if (string.IsNullOrEmpty(daoKey) || !DaoDefs.TryGetValue(daoKey, out var def))
+                return ("", 0);
+            var bag = ItemHandler.EnsureObj(ch.SaveData, "bag");
+            int bayCount = Math.Clamp(ItemHandler.GetBagCount(bag, def.BayId), 0, HON_TRAN_MAX);
+            return (daoKey, bayCount);
         }
 
         public static Dictionary<string, object> BuildHonState(CharModel ch, bool includeAct = false)
@@ -1157,9 +1309,11 @@ namespace TuTien2D_Server.Application.Handlers.Character
                     return;
                 }
 
+                string oldDaoForCb = ch.SaveData.Value<string>("dao") ?? "";
                 ch.Stones -= HON_THINH_COST;
                 ch.SaveData["dao"] = def.Key;
                 ch.SaveData["phe"] = def.Phe;
+                ChienBangHandler.OnChangeDao(ch, oldDaoForCb, def.Key);
                 aoObj = GrantAndEquipDaoRobe(ch, def);
                 QuestHandler.TryAutoAdvance(ch);
                 ch.Dirty = true;
@@ -1182,18 +1336,19 @@ namespace TuTien2D_Server.Application.Handlers.Character
                 }));
         }
 
-        private static void HandleHonLuyen(CharModel ch, int rid)
+        private static void HandleHonLuyen(CharModel ch, int rid, JObject args = null)
         {
             DaoDef def;
             int nextIdx;
             int totalAfter;
+            string preferredDao = args?.Value<string>("dao");
 
             lock (ch.InventoryLock)
             {
-                string curDao = DetectCurrentDao(ch);
+                string curDao = DetectCurrentDao(ch, preferredDao);
                 if (string.IsNullOrEmpty(curDao) || !DaoDefs.TryGetValue(curDao, out def))
                 {
-                    ch.CharacterHandler.SendMessage(Service.Ack(rid, false, "Chưa có tín vật của đạo nào."));
+                    ch.CharacterHandler.SendMessage(Service.Ack(rid, false, "Chưa có tín vật của đạo nào trong túi."));
                     return;
                 }
 
@@ -1219,11 +1374,22 @@ namespace TuTien2D_Server.Application.Handlers.Character
                     }
                 }
 
+                // Trừ toàn bộ nguyên liệu tương ứng khỏi túi đồ (ưu tiên trừ đồ khóa trước)
                 foreach (var (itemId, qty) in reqs)
-                    ItemHandler.ConsumeBagItem(ch, itemId, qty, consumeBoundFirst: true);
+                {
+                    if (!ItemHandler.ConsumeBagItem(ch, itemId, qty, consumeBoundFirst: true))
+                    {
+                        string itemName = Cache.Gi().Items.TryGetValue(itemId, out var it) ? it.Name : itemId;
+                        ch.CharacterHandler.SendMessage(Service.Ack(rid, false, $"Không thể trừ {qty} {itemName} từ túi đồ."));
+                        return;
+                    }
+                }
 
                 ItemHandler.AddBagItem(ch, def.BayId, 1, isBound: true);
+                ch.SaveData["dao"] = def.Key;
+                ch.SaveData["phe"] = def.Phe;
                 totalAfter = ItemHandler.GetBagCount(bag, def.BayId);
+                ch.RecalculateStats(refill: false);
                 ch.Dirty = true;
             }
 
@@ -1232,7 +1398,7 @@ namespace TuTien2D_Server.Application.Handlers.Character
             PushHonState(ch);
 
             ch.CharacterHandler.SendMessage(Service.Ack(rid, true,
-                toast: $"Luyện thành {def.BayName} thứ {nextIdx}/{HON_TRAN_MAX}!",
+                toast: $"Nâng cấp thành công! Đã luyện {def.BayName} thứ {nextIdx}/{HON_TRAN_MAX} (đã trừ nguyên liệu trong túi)!",
                 extra: new Dictionary<string, object>
                 {
                     ["hon"] = BuildHonState(ch),
@@ -1328,8 +1494,10 @@ namespace TuTien2D_Server.Application.Handlers.Character
                     ItemHandler.AddBagItem(ch, newDef.BayId, transferred, isBound: true);
                 }
 
+                string oldDaoSwitch = ch.SaveData.Value<string>("dao") ?? "";
                 ch.SaveData["dao"] = newDef.Key;
                 ch.SaveData["phe"] = newDef.Phe;
+                ChienBangHandler.OnChangeDao(ch, oldDaoSwitch, newDef.Key);
                 var flags = ItemHandler.EnsureObj(ch.SaveData, "flags");
                 flags["doiDaoLuc"] = ServerUtils.CurrentTimeMillis();
                 aoObj = GrantAndEquipDaoRobe(ch, newDef);

@@ -54,20 +54,23 @@ namespace TuTien2D_Server.Application.Main
             }
 
             // Chống spam/flood gói tin (tối đa 45 gói/giây mỗi nhân vật)
-            long nowMs = ServerUtils.CurrentTimeMillis();
-            if (nowMs - ch.PacketWindowStartMs >= 1000)
+            if (AntiCheatDB.Enabled)
             {
-                ch.PacketWindowStartMs = nowMs;
-                ch.PacketCountInWindow = 1;
-            }
-            else
-            {
-                ch.PacketCountInWindow++;
-                if (ch.PacketCountInWindow > 45)
+                long nowMs = ServerUtils.CurrentTimeMillis();
+                if (nowMs - ch.PacketWindowStartMs >= 1000)
                 {
-                    if (ch.PacketCountInWindow == 46)
-                        AntiCheatDB.Log(ch, "packet_flood", $"Exceeded 45 packets/sec (op={msg.Op})");
-                    return;
+                    ch.PacketWindowStartMs = nowMs;
+                    ch.PacketCountInWindow = 1;
+                }
+                else
+                {
+                    ch.PacketCountInWindow++;
+                    if (ch.PacketCountInWindow > 45)
+                    {
+                        if (ch.PacketCountInWindow == 46)
+                            AntiCheatDB.Log(ch, "packet_flood", $"Exceeded 45 packets/sec (op={msg.Op})");
+                        return;
+                    }
                 }
             }
 
@@ -227,7 +230,7 @@ namespace TuTien2D_Server.Application.Main
             }
 
             // Chặn treo nhiều clone/bot từ 1 IP (tối đa 3 phiên hoạt động song song mỗi IP; admin miễn trừ)
-            if (!player.IsAdmin && !string.IsNullOrEmpty(session.IpAddress) &&
+            if (AntiCheatDB.Enabled && !player.IsAdmin && !string.IsNullOrEmpty(session.IpAddress) &&
                 !session.IpAddress.StartsWith("127.") && session.IpAddress != "::1" &&
                 ClientManager.Gi().GetSessionCountByIp(session.IpAddress) > 3)
             {
@@ -293,6 +296,7 @@ namespace TuTien2D_Server.Application.Main
                 Handlers.Character.FeatureHandler.PushHonState(ch);
                 session.SendMessage(Service.RatesConfig(DatabaseManager.RatesConfigStore.BuildClientPayload()));
                 MapManager.Gi().JoinMap(ch, ch.MapId, ch.ZoneId, ch.X, ch.Y, ch.Dir);
+                Handlers.Character.ChienBangHandler.DeliverPendingRewards(ch);
                 Server.Gi().Logger.Print($"[Login] {player.Username} -> character `{ch.Name}` joined {ch.MapId} (Khu {ch.ZoneId})");
             }
             else

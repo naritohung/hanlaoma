@@ -19,12 +19,34 @@ namespace TuTien2D_Server.DatabaseManager.Player
         private const long StrikeWindowMs = 5 * 60 * 1000L; // Điểm vi phạm tự xóa sau 5 phút nếu không tái phạm (tránh cộng dồn lag cả buổi)
         private const long TempLockoutMs = 3 * 60 * 1000L;  // 3 phút khóa tạm sau khi bị auto-kick (lưu RAM, không ghi ban=1 vào bảng users)
 
+        public static volatile bool Enabled = true;
+
         private static readonly ConcurrentDictionary<int, long> _lockedUsers = new();
         private static readonly ConcurrentDictionary<int, (int Strikes, long LastMs)> _strikeWindow = new();
 
+        public static void SetEnabled(bool enabled)
+        {
+            Enabled = enabled;
+            var cfg = Manager.gI();
+            if (cfg != null) cfg.AntiCheatEnabled = enabled;
+            if (!enabled) ClearAllLockouts();
+        }
+
+        public static void ClearAllLockouts()
+        {
+            _lockedUsers.Clear();
+            _strikeWindow.Clear();
+            try
+            {
+                foreach (var ch in ClientManager.Gi().Characters.Values)
+                    ch.AntiCheatStrikes = 0;
+            }
+            catch { }
+        }
+
         public static bool IsUserLockedOut(int userId)
         {
-            if (userId <= 0) return false;
+            if (!Enabled || userId <= 0) return false;
             if (_lockedUsers.TryGetValue(userId, out var untilMs))
             {
                 if (ServerUtils.CurrentTimeMillis() < untilMs) return true;
@@ -42,6 +64,7 @@ namespace TuTien2D_Server.DatabaseManager.Player
 
         public static void Log(CharModel ch, string violation, string detail, int strikeWeight = 1)
         {
+            if (!Enabled) return;
             long now = ServerUtils.CurrentTimeMillis();
             if (ch != null && ch.Player?.IsAdmin != true)
             {

@@ -8,6 +8,7 @@ using TuTien2D_Server.Application.IO;
 using TuTien2D_Server.Application.Main;
 using TuTien2D_Server.Application.Manager;
 using TuTien2D_Server.DatabaseManager;
+using TuTien2D_Server.DatabaseManager.Player;
 using TuTien2D_Server.Model.Map;
 using CharModel = TuTien2D_Server.Model.Character.Character;
 
@@ -417,6 +418,8 @@ namespace TuTien2D_Server.Application.Handlers.Character
                             }
                         }
                         ch.Dirty = true;
+                        QuestHandler.TryAutoAdvance(ch);
+                        CharacterDB.Update(ch);
                         h.PushState("tamma_doidiem");
                         string name = Cache.Gi().Items.TryGetValue(def.ItemId, out var tpl) ? tpl.Name : def.ItemId;
                         h.SendMessage(Service.Ack(rid, true, toast: $"Đã đổi {name} thành công!", extra: new Dictionary<string, object>

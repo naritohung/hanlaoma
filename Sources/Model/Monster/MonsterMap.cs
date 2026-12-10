@@ -95,6 +95,14 @@ namespace TuTien2D_Server.Model.Monster
         public int TamLoWaypoint { get; set; }
         public string TamLoRole { get; set; } // "tru", "nha", "linh", "rong", "baron", "rung"
 
+        // Vận Tiêu (Escort Cart) metadata
+        public bool IsEscortCart { get; set; }
+        public string EscortOwnerUid { get; set; }
+
+        // Quái Biến Dị (vd: Xuyên Sơn Giáp · Biến Dị, Thạch Quy · Biến Dị)
+        public bool BienDi { get; set; }
+        public bool PendingBienDi { get; set; }
+
         public void ResetSkillState()
         {
             AttackTelegraph = false;
@@ -164,7 +172,8 @@ namespace TuTien2D_Server.Model.Monster
                     tg = (!Dead && AttackTelegraph) ? 1 : 0,
                     hp = Math.Max(0, Hp),
                     hm = HpMax,
-                    d = Dead ? 1 : 0
+                    d = Dead ? 1 : 0,
+                    bd = BienDi ? 1 : 0
                 };
             }
 
@@ -180,6 +189,7 @@ namespace TuTien2D_Server.Model.Monster
                 ["hp"] = Math.Max(0, Hp),
                 ["hm"] = HpMax,
                 ["d"] = Dead ? 1 : 0,
+                ["bd"] = BienDi ? 1 : 0,
                 ["av"] = AtkVariant
             };
 

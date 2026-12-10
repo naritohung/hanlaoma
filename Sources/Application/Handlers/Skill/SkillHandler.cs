@@ -32,7 +32,7 @@ namespace TuTien2D_Server.Application.Handlers.Skill
 
             ch.Zone.ZoneHandler.BroadcastExcept(ch.Uid, Service.Act(new { id = ch.Uid, k = "swing", dir = ch.Dir }));
 
-            // 0. Ưu tiên kiểm tra đánh Phân Thân Tâm Ma ("Bóng Quỷ Diện") trong Tâm Cảnh
+            // 0. Ưu tiên kiểm tra đánh Phân Thân Tâm Ma ("Bóng Quỷ Diện") hoặc Nhân Bản Chiến Bảng Đài
             var tamMaClone = Character.TamKiepHandler.GetActiveCloneFor(ch);
             if (tamMaClone != null && (string.IsNullOrEmpty(targetId) || targetId == tamMaClone.Uid || Character.TamKiepHandler.IsTamCanhMap(ch.MapId)))
             {
@@ -41,6 +41,39 @@ namespace TuTien2D_Server.Application.Handlers.Skill
                 {
                     int dmgClone = ComputeDamage(ch, 1.0);
                     Character.TamKiepHandler.ApplyDamageToClone(ch, dmgClone);
+                }
+                return;
+            }
+            var cbClone = Character.ChienBangHandler.GetActiveCloneFor(ch);
+            if (cbClone != null && (string.IsNullOrEmpty(targetId) || targetId == cbClone.Uid || Character.ChienBangHandler.IsChienBangMap(ch.MapId)))
+            {
+                double cDist = Dist(ch.X, ch.Y, cbClone.X, cbClone.Y);
+                if (cDist <= 220)
+                {
+                    int dmgClone = ComputeDamage(ch, 1.0);
+                    Character.ChienBangHandler.ApplyDamageToClone(ch, dmgClone);
+                }
+                return;
+            }
+            var dpClone = Character.DaiPhuDuelHandler.GetActiveCloneFor(ch);
+            if (dpClone != null && (string.IsNullOrEmpty(targetId) || targetId == dpClone.Uid || Character.DaiPhuDuelHandler.IsSanDauMap(ch.MapId)))
+            {
+                double cDist = Dist(ch.X, ch.Y, dpClone.X, dpClone.Y);
+                if (cDist <= 220)
+                {
+                    int dmgClone = ComputeDamage(ch, 1.0);
+                    Character.DaiPhuDuelHandler.ApplyDamageToClone(ch, dmgClone);
+                }
+                return;
+            }
+            var dhClone = Character.TournamentHandler.GetActiveCloneFor(ch);
+            if (dhClone != null && (string.IsNullOrEmpty(targetId) || targetId == dhClone.Uid || Character.TournamentHandler.IsDaiHoiArenaMap(ch.MapId)))
+            {
+                double cDist = Dist(ch.X, ch.Y, dhClone.X, dhClone.Y);
+                if (cDist <= 220)
+                {
+                    int dmgClone = ComputeDamage(ch, 1.0);
+                    Character.TournamentHandler.ApplyDamageToClone(ch, dmgClone);
                 }
                 return;
             }
@@ -232,15 +265,20 @@ namespace TuTien2D_Server.Application.Handlers.Skill
             int aimY = (int)Math.Round(ch.Y + uy * visualRange);
             string resolvedTargetId = targetId;
 
-            // 0. Phân Thân Tâm Ma ("Bóng Quỷ Diện") trong Tâm Cảnh
+            // 0. Phân Thân Tâm Ma / Nhân Bản Chiến Bảng / Đại Phu Sân Đấu / Thí Sinh Đại Hội Tu Tiên
             var tamMaClone = Character.TamKiepHandler.GetActiveCloneFor(ch);
-            if (tamMaClone != null && Dist(ch.X, ch.Y, tamMaClone.X, tamMaClone.Y) <= hitRange &&
-                (!isDirectional || !hasAimVec || InAimPath(tamMaClone.X, tamMaClone.Y, 0.15)))
+            var cbSkillClone = tamMaClone == null ? Character.ChienBangHandler.GetActiveCloneFor(ch) : null;
+            var dpSkillClone = (tamMaClone == null && cbSkillClone == null) ? Character.DaiPhuDuelHandler.GetActiveCloneFor(ch) : null;
+            var dhSkillClone = (tamMaClone == null && cbSkillClone == null && dpSkillClone == null) ? Character.TournamentHandler.GetActiveCloneFor(ch) : null;
+            var activeClone = tamMaClone ?? cbSkillClone ?? dpSkillClone ?? dhSkillClone;
+            int cloneKind = tamMaClone != null ? 0 : cbSkillClone != null ? 1 : dpSkillClone != null ? 2 : dhSkillClone != null ? 3 : -1;
+            if (activeClone != null && Dist(ch.X, ch.Y, activeClone.X, activeClone.Y) <= hitRange &&
+                (!isDirectional || !hasAimVec || InAimPath(activeClone.X, activeClone.Y, 0.15)))
             {
-                hitClone = tamMaClone;
-                aimX = tamMaClone.X;
-                aimY = tamMaClone.Y;
-                resolvedTargetId = tamMaClone.Uid;
+                hitClone = activeClone;
+                aimX = activeClone.X;
+                aimY = activeClone.Y;
+                resolvedTargetId = activeClone.Uid;
             }
 
             // 1. PvP Duel / DoSat target
@@ -319,21 +357,57 @@ namespace TuTien2D_Server.Application.Handlers.Skill
                 : 0;
 
             var castZone = ch.Zone;
+            string casterDao = Character.FeatureHandler.DetectCurrentDao(ch);
+            double skillDaoMul = casterDao switch
+            {
+                "chinh" => 1.10, // Kiếm Tâm: sát thương chiêu +10%
+                "doc"   => 1.05, // Hủ Kim: sát thương chiêu độc +5%
+                "hop"   => 1.05, // Mị Tâm: sát thương chiêu mê hoặc +5%
+                _       => 1.00
+            };
+            void ApplySkillLifesteal(int dealtDmg, bool isPvp)
+            {
+                if (dealtDmg <= 0 || ch.Downed) return;
+                double ls = casterDao switch
+                {
+                    "huyet" => 0.08,                  // Huyết Ma: hút 8% sát thương chiêu thành Khí Huyết
+                    "ma"    => isPvp ? 0.15 : 0.03,   // Phệ Hồn: hút 3% (PvP 15%)
+                    _       => 0.0
+                };
+                if (ls > 0 && ch.Hp < ch.HpMax)
+                    ch.Hp = Math.Min(ch.HpMax, ch.Hp + Math.Max(1, (int)Math.Round(dealtDmg * ls)));
+            }
             void ApplyHits()
             {
                 if (ch.Downed || ch.Zone != castZone) return;
                 if (hitClone != null && !hitClone.Downed)
                 {
-                    Character.TamKiepHandler.ApplyDamageToClone(ch, ComputeDamage(ch, mult));
+                    int cloneDmg = ComputeDamage(ch, mult * skillDaoMul);
+                    if (cloneKind == 1)
+                        Character.ChienBangHandler.ApplyDamageToClone(ch, cloneDmg);
+                    else if (cloneKind == 2)
+                        Character.DaiPhuDuelHandler.ApplyDamageToClone(ch, cloneDmg);
+                    else if (cloneKind == 3)
+                        Character.TournamentHandler.ApplyDamageToClone(ch, cloneDmg);
+                    else
+                        Character.TamKiepHandler.ApplyDamageToClone(ch, cloneDmg);
+                    ApplySkillLifesteal(cloneDmg, isPvp: false);
                 }
                 if (hitFoe != null && !hitFoe.Downed && hitFoe.Zone == castZone)
                 {
-                    ApplyPvpDamage(ch, hitFoe, ComputeDamage(ch, mult));
+                    double pvpDaoMul = casterDao == "ma" ? 1.35 : skillDaoMul;
+                    int pvpDmg = ComputeDamage(ch, mult * pvpDaoMul);
+                    ApplyPvpDamage(ch, hitFoe, pvpDmg);
+                    ApplySkillLifesteal(pvpDmg, isPvp: true);
                 }
                 foreach (var mob in hitMobs)
                 {
                     if (!mob.Dead && ch.Zone == castZone)
-                        castZone.MonsterHandler.DamageMonster(ch, mob, ComputeDamage(ch, mult));
+                    {
+                        int mobDmg = ComputeDamage(ch, mult * skillDaoMul);
+                        castZone.MonsterHandler.DamageMonster(ch, mob, mobDmg);
+                        ApplySkillLifesteal(mobDmg, isPvp: false);
+                    }
                 }
             }
 
@@ -357,40 +431,250 @@ namespace TuTien2D_Server.Application.Handlers.Skill
             ch.Player?.Session?.SendMessage(Service.SkillRes(skillId, ok: 1, hits: hits));
         }
 
-        public static bool UseTalisman(CharModel ch, string itemId, out string error)
+        public static bool UseTalisman(
+            CharModel ch,
+            Item.ItemHandler.TalismanShopDef tdef,
+            double? aimX, double? aimY,
+            double? dirX, double? dirY,
+            out object fxObj,
+            out object warpObj,
+            out string toast,
+            out string error)
         {
+            fxObj = null;
+            warpObj = null;
+            toast = null;
             error = null;
+
             if (ch == null || ch.Zone == null || ch.Downed)
             {
                 error = "Không thể dùng phù lúc này.";
                 return false;
             }
-            if (!Cache.Gi().Talismans.TryGetValue(itemId, out var tal))
+            if (tdef == null)
             {
                 error = "Phù chú không hợp lệ.";
                 return false;
             }
-            long now = ServerUtils.CurrentTimeMillis();
-            if (ch.TalismanCooldowns.TryGetValue(itemId, out var readyAt) && now < readyAt)
+            if (!string.IsNullOrEmpty(tdef.MinRealm) && !Cache.Gi().MeetsRealmRequirement(ch.RealmId, tdef.MinRealm))
             {
-                error = "Phù chú đang hồi chiêu.";
+                string reqName = Cache.Gi().GetRealm(tdef.MinRealm)?.Name ?? tdef.MinRealm;
+                error = $"Cần đạt {reqName} mới dùng được {tdef.Name}.";
                 return false;
             }
 
-            ch.TalismanCooldowns[itemId] = now + (long)(Math.Max(2, tal.Cooldown) * 1000);
-            if (tal.RestoreMp > 0) ch.Mp = Math.Min(ch.MpMax, ch.Mp + tal.RestoreMp);
-            if (tal.Shield > 0)
+            long now = ServerUtils.CurrentTimeMillis();
+            if (ch.TalismanCooldowns.TryGetValue(tdef.ItemId, out var readyAt) && now < readyAt)
             {
-                ch.ShieldHp = tal.Shield;
-                ch.ShieldUntilMs = now + (long)(Math.Max(3, tal.Duration) * 1000);
+                int secLeft = Math.Max(1, (int)Math.Ceiling((readyAt - now) / 1000.0));
+                error = $"{tdef.Name} đang hồi chiêu ({secLeft}s).";
+                return false;
             }
-            if (tal.SpeedMult > 1.0 && tal.Duration > 0)
+            if (tdef.SpCost > 0 && ch.Sp < tdef.SpCost)
             {
-                ch.SpeedBuffMult = tal.SpeedMult;
-                ch.SpeedBuffUntilMs = now + (long)(tal.Duration * 1000);
+                error = $"Thần Thức không đủ (cần {tdef.SpCost}).";
+                return false;
             }
 
-            ch.Zone.ZoneHandler.Broadcast(Service.Act(new { id = ch.Uid, k = itemId, x = ch.X, y = ch.Y }));
+            // Kiểm tra điều kiện đặc thù trước khi tiêu phù
+            if (tdef.ItemId == "phu_thanh_tam" && ch.Mp >= ch.MpMax)
+            {
+                error = "Linh Lực đang đầy.";
+                return false;
+            }
+            if (tdef.ItemId == "phu_toc_hanh" && ch.SpeedBuffUntilMs > now && ch.SpeedBuffMult > 1.0)
+            {
+                error = "Tốc Hành đang còn hiệu lực.";
+                return false;
+            }
+
+            // Chuẩn hóa hướng
+            double ux = dirX ?? 0.0;
+            double uy = dirY ?? 0.0;
+            double uLen = Math.Sqrt(ux * ux + uy * uy);
+            if (uLen > 1e-4)
+            {
+                ux /= uLen;
+                uy /= uLen;
+            }
+            else
+            {
+                // Fallback theo hướng mặt hiện tại
+                ux = ch.Dir == 3 ? -1 : ch.Dir == 2 ? 1 : 0;
+                uy = ch.Dir == 1 ? -1 : ch.Dir == 0 ? 1 : 0;
+                if (ux == 0 && uy == 0) uy = 1;
+            }
+
+            if (tdef.SpCost > 0) ch.Sp = Math.Max(0, ch.Sp - tdef.SpCost);
+            ch.TalismanCooldowns[tdef.ItemId] = now + (long)(Math.Max(2, tdef.CooldownSec) * 1000);
+
+            int baseAtk = Math.Max(3, ch.GetAttackPower());
+            var zone = ch.Zone;
+
+            void DamageTargetsInCircle(double cx, double cy, double radius, int dmg, bool singleNearest = false)
+            {
+                var mobs = zone.Monsters
+                    .Where(m => !m.Dead && Dist(cx, cy, m.X, m.Y) <= radius)
+                    .OrderBy(m => Dist(cx, cy, m.X, m.Y))
+                    .ToList();
+                if (singleNearest && mobs.Count > 1) mobs = mobs.Take(1).ToList();
+                foreach (var mob in mobs)
+                    zone.MonsterHandler.DamageMonster(ch, mob, Math.Max(1, dmg));
+
+                foreach (var foe in zone.Characters.Values)
+                {
+                    if (foe.Uid == ch.Uid || foe.Downed) continue;
+                    if (!CanAttackPlayer(ch, foe, now)) continue;
+                    if (Dist(cx, cy, foe.X, foe.Y) <= radius)
+                    {
+                        ApplyPvpDamage(ch, foe, Math.Max(1, dmg));
+                        if (singleNearest) break;
+                    }
+                }
+            }
+
+            switch (tdef.ItemId)
+            {
+                case "phu_thanh_tam":
+                    ch.Mp = Math.Min(ch.MpMax, ch.Mp + 50);
+                    fxObj = new { k = "phu_thanh_tam", x = ch.X, y = ch.Y };
+                    toast = "Thanh Tâm Phù · hồi 50 Linh Lực";
+                    break;
+
+                case "phu_kim_giap":
+                    ch.ShieldHp = Math.Max(ch.ShieldHp, 20);
+                    ch.ShieldUntilMs = now + 10_000;
+                    fxObj = new { k = "phu_kim_giap", x = ch.X, y = ch.Y };
+                    toast = "Kim Giáp Phù · 20 hộ thuẫn trong 10 giây";
+                    break;
+
+                case "phu_toc_hanh":
+                    ch.SpeedBuffMult = 1.3;
+                    ch.SpeedBuffUntilMs = now + 8_000;
+                    fxObj = new { k = "phu_toc_hanh", x = ch.X, y = ch.Y };
+                    toast = "Tốc Hành Phù · chạy nhanh thêm 30% trong 8 giây";
+                    break;
+
+                case "phu_kim_long":
+                    {
+                        int shieldAmt = Math.Max(60, baseAtk * 6);
+                        ch.ShieldHp = Math.Max(ch.ShieldHp, shieldAmt);
+                        ch.ShieldUntilMs = now + 12_000;
+                        fxObj = new { k = "phu_kim_long", x = ch.X, y = ch.Y };
+                        toast = $"Kim Long Phù · {shieldAmt} hộ thuẫn trong 12 giây";
+                        break;
+                    }
+
+                case "phu_han_bang":
+                    {
+                        double tx = aimX ?? (ch.X + ux * 80);
+                        double ty = aimY ?? (ch.Y + uy * 80);
+                        double d = Dist(ch.X, ch.Y, tx, ty);
+                        if (d > 128 && d > 1e-4)
+                        {
+                            tx = ch.X + (tx - ch.X) / d * 128;
+                            ty = ch.Y + (ty - ch.Y) / d * 128;
+                        }
+                        int dmg = Math.Max(2, (int)Math.Round(baseAtk * 0.8));
+                        DamageTargetsInCircle(tx, ty, 44, dmg, singleNearest: true);
+                        fxObj = new { k = "phu_han_bang", ox = ch.X, oy = ch.Y, x = (int)Math.Round(tx), y = (int)Math.Round(ty) };
+                        toast = "Hàn Băng Phù · đóng băng mục tiêu!";
+                        break;
+                    }
+
+                case "phu_loi_dong":
+                    {
+                        double tx = aimX ?? (ch.X + ux * 120);
+                        double ty = aimY ?? (ch.Y + uy * 120);
+                        double d = Dist(ch.X, ch.Y, tx, ty);
+                        if (d > 296 && d > 1e-4)
+                        {
+                            tx = ch.X + (tx - ch.X) / d * 296;
+                            ty = ch.Y + (ty - ch.Y) / d * 296;
+                        }
+                        int dmg = Math.Max(5, (int)Math.Round(baseAtk * 1.4));
+                        DamageTargetsInCircle(tx, ty, 48, dmg, singleNearest: false);
+                        fxObj = new { k = "phu_loi_bao", ox = ch.X, oy = ch.Y, x = (int)Math.Round(tx), y = (int)Math.Round(ty), r = 24, t = 0.15 };
+                        toast = "Lôi Động Phù · thiên lôi giáng xuống!";
+                        break;
+                    }
+
+                case "phu_hoa":
+                    {
+                        double tx = ch.X + ux * 112;
+                        double ty = ch.Y + uy * 112;
+                        // Nếu có quái gần trên đường bay thì nổ tại vị trí quái đầu tiên
+                        var hitMob = zone.Monsters
+                            .Where(m => !m.Dead)
+                            .Select(m =>
+                            {
+                                double mx = m.X - ch.X, my = m.Y - ch.Y;
+                                double proj = mx * ux + my * uy;
+                                double perp = Math.Abs(mx * (-uy) + my * ux);
+                                return (mob: m, proj, perp);
+                            })
+                            .Where(x => x.proj >= 0 && x.proj <= 136 && x.perp <= 28)
+                            .OrderBy(x => x.proj)
+                            .FirstOrDefault();
+                        if (hitMob.mob != null) { tx = hitMob.mob.X; ty = hitMob.mob.Y; }
+
+                        int dmg = Math.Max(4, (int)Math.Round(baseAtk * 1.2));
+                        DamageTargetsInCircle(tx, ty, 44, dmg, singleNearest: false);
+                        fxObj = new { k = "phu_hoa_no", x = (int)Math.Round(tx), y = (int)Math.Round(ty), r = 24 };
+                        toast = "Hoả Phù · bùng nổ liệt diễm!";
+                        break;
+                    }
+
+                case "phu_tho_don":
+                    {
+                        int oldX = ch.X, oldY = ch.Y;
+                        int tile = Cache.Gi().TileSize;
+                        int maxW = Math.Max(tile * 4, zone.Map.Cols * tile - 12);
+                        int maxH = Math.Max(tile * 4, zone.Map.Rows * tile - 12);
+                        int newX = Math.Clamp((int)Math.Round(oldX + ux * 128), 12, maxW);
+                        int newY = Math.Clamp((int)Math.Round(oldY + uy * 128), 12, maxH);
+                        ch.X = newX;
+                        ch.Y = newY;
+                        ch.LastMoveAtMs = now;
+                        warpObj = new { x = newX, y = newY, ep = ch.MapEpoch };
+                        fxObj = new { k = "phu_tho_don", x0 = oldX, y0 = oldY, x = newX, y = newY };
+                        toast = "Thổ Độn Phù · độn thổ tức thì!";
+                        break;
+                    }
+
+                case "phu_kim_o":
+                    {
+                        int dmg = Math.Max(18, baseAtk * 6);
+                        foreach (var mob in zone.Monsters)
+                        {
+                            if (mob.Dead) continue;
+                            double mx = mob.X - ch.X, my = mob.Y - ch.Y;
+                            double proj = mx * ux + my * uy;
+                            double perp = Math.Abs(mx * (-uy) + my * ux);
+                            if (proj >= -16 && proj <= 316 && perp <= 40)
+                                zone.MonsterHandler.DamageMonster(ch, mob, dmg);
+                        }
+                        foreach (var foe in zone.Characters.Values)
+                        {
+                            if (foe.Uid == ch.Uid || foe.Downed || !CanAttackPlayer(ch, foe, now)) continue;
+                            double fx = foe.X - ch.X, fy = foe.Y - ch.Y;
+                            double proj = fx * ux + fy * uy;
+                            double perp = Math.Abs(fx * (-uy) + fy * ux);
+                            if (proj >= -16 && proj <= 316 && perp <= 40)
+                                ApplyPvpDamage(ch, foe, dmg);
+                        }
+                        fxObj = new { k = "phu_kim_o", x = ch.X, y = ch.Y, dx = (int)Math.Round(ux * 1000), dy = (int)Math.Round(uy * 1000), d = 300 };
+                        toast = "Kim Ô Phù · Kim Ô liệt diễm xuyên phá!";
+                        break;
+                    }
+
+                default:
+                    fxObj = new { k = tdef.ItemId, x = ch.X, y = ch.Y };
+                    toast = $"Đã dùng {tdef.Name}!";
+                    break;
+            }
+
+            zone.ZoneHandler.Broadcast(Service.Act(new { id = ch.Uid, k = tdef.ItemId, x = ch.X, y = ch.Y }));
             return true;
         }
 
@@ -409,14 +693,14 @@ namespace TuTien2D_Server.Application.Handlers.Skill
             return Math.Max(1, finalDmg);
         }
 
-        private static bool CanAttackPlayer(CharModel attacker, CharModel victim, long now)
+        internal static bool CanAttackPlayer(CharModel attacker, CharModel victim, long now)
         {
             if (DuelManager.Gi().AreInSameDuel(attacker.Uid, victim.Uid)) return true;
             if (attacker.Zone?.Map?.Safe == true) return false;
             return attacker.DoSatUntilMs > now || victim.DoSatUntilMs > now;
         }
 
-        private static void ApplyPvpDamage(CharModel attacker, CharModel victim, int dmg)
+        internal static void ApplyPvpDamage(CharModel attacker, CharModel victim, int dmg)
         {
             // Kiểm tra hộ thuẫn phù chú trước
             long now = ServerUtils.CurrentTimeMillis();

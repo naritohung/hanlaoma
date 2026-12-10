@@ -609,9 +609,11 @@ async function loadSnapshot() {
   $('#kpiCommVal').textContent = `${data.usersCount} tài khoản`;
   $('#kpiCommSub').textContent = `${data.charsCount} nhân vật · ${data.sectsCount} tông môn`;
   $('#kpiRateTag').textContent = `x${data.expUp} / x${data.stoneUp}`;
+  const acOn = data.antiCheatEnabled !== false;
   $('#kpiBossVal').textContent = `${data.bossAlive} / ${data.bossTotal} Boss sống`;
-  $('#kpiBossSub').textContent = `Giftcode: ${data.giftCount} · Anti-Cheat: ${data.anticheatCount}`;
+  $('#kpiBossSub').textContent = `Giftcode: ${data.giftCount} · Anti-Cheat: ${acOn ? 'BẬT' : 'TẮT'} (${data.anticheatCount})`;
   $('#lblCmdRates').textContent = `EXP & Linh Thạch (x${data.expUp} / x${data.stoneUp})`;
+  renderAntiCheatToggle(acOn);
   $('#snapUpdated').textContent = 'Cập nhật ' + new Date().toLocaleTimeString('vi-VN');
   $('#subMeta').textContent = `Local IPC · ${data.database}`;
 
@@ -761,10 +763,45 @@ $('#btnCancelMaintLive').onclick = async () => {
   if (data.ok) { showToast(data.message); loadSnapshot(); }
 };
 
+function renderAntiCheatToggle(enabled) {
+  const btn = $('#cmdToggleAntiCheat');
+  const lbl = $('#lblCmdAntiCheat');
+  if (!btn || !lbl) return;
+  btn.classList.toggle('on', !!enabled);
+  btn.classList.toggle('off', !enabled);
+  lbl.textContent = enabled ? 'Anti-Cheat: Đang BẬT' : 'Anti-Cheat: Đang TẮT';
+  btn.title = enabled
+    ? 'Anti-Cheat đang BẬT — bấm để TẮT và gỡ toàn bộ khóa tạm'
+    : 'Anti-Cheat đang TẮT — bấm để BẬT lại hệ thống chống gian lận';
+}
+
 $('#cmdKickAll').onclick = async () => {
   if (!confirm('Ngắt kết nối toàn bộ người chơi đang online?')) return;
   const { data } = await api('/api/admin/kick-all', { method: 'POST', body: '{}' });
   if (data.ok) { showToast(data.message); loadSnapshot(); }
+};
+
+$('#cmdToggleAntiCheat').onclick = async () => {
+  const curOn = lastSnap ? lastSnap.antiCheatEnabled !== false : true;
+  const next = !curOn;
+  const btn = $('#cmdToggleAntiCheat');
+  if (btn) btn.disabled = true;
+  try {
+    const { data } = await api('/api/admin/anticheat/toggle', {
+      method: 'POST',
+      body: JSON.stringify({ enabled: next }),
+    });
+    if (data && data.ok) {
+      if (lastSnap) lastSnap.antiCheatEnabled = !!data.enabled;
+      renderAntiCheatToggle(!!data.enabled);
+      showToast(data.message || (data.enabled ? 'Đã BẬT Anti-Cheat!' : 'Đã TẮT Anti-Cheat!'));
+      loadSnapshot();
+    } else {
+      showToast((data && data.error) || 'Không thể đổi trạng thái Anti-Cheat.');
+    }
+  } finally {
+    if (btn) btn.disabled = false;
+  }
 };
 
 // Danh mục đầy đủ 43 mốc Nhiệm Vụ Chính Tuyến (GĐ 0..42) & Level / Cảnh giới gợi ý

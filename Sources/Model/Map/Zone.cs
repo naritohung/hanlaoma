@@ -15,6 +15,9 @@ namespace TuTien2D_Server.Model.Map
         public int Qty { get; set; } = 1;
         public int X { get; set; }
         public int Y { get; set; }
+        public int OriginX { get; set; }
+        public int OriginY { get; set; }
+        public bool IsBoss { get; set; }
         public string OwnerUid { get; set; }
         public long ExpireAtMs { get; set; }
 
@@ -26,6 +29,9 @@ namespace TuTien2D_Server.Model.Map
             n = Qty,
             x = X,
             y = Y,
+            ox = OriginX > 0 ? (object)OriginX : null,
+            oy = OriginY > 0 ? (object)OriginY : null,
+            boss = IsBoss ? 1 : 0,
             owner = OwnerUid
         };
     }

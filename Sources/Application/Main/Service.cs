@@ -127,21 +127,23 @@ namespace TuTien2D_Server.Application.Main
         }
 
         public static Message Map(string mapId, int khu, int soKhu, int ep, int x, int y, int dir,
-            List<object> players, List<object> mobs, List<object> loots)
+            List<object> players, List<object> mobs, List<object> loots, int? hat = null)
         {
-            return new Message(CMD.SV_MAP, new
+            var body = new JObject
             {
-                mapId,
-                khu,
-                soKhu,
-                ep,
-                x,
-                y,
-                dir,
-                p = players,
-                e = mobs,
-                l = loots
-            });
+                ["mapId"] = mapId,
+                ["khu"] = khu,
+                ["soKhu"] = soKhu,
+                ["ep"] = ep,
+                ["x"] = x,
+                ["y"] = y,
+                ["dir"] = dir,
+                ["p"] = JToken.FromObject(players ?? new List<object>()),
+                ["e"] = JToken.FromObject(mobs ?? new List<object>()),
+                ["l"] = JToken.FromObject(loots ?? new List<object>())
+            };
+            if (hat.HasValue) body["hat"] = hat.Value;
+            return new Message(CMD.SV_MAP, body);
         }
 
         public static Message Snap(long serverTimeMs, List<object> players, List<object> mobs)
